@@ -1,0 +1,1793 @@
+{
+  "schema_version": 1,
+  "models": {
+    "depth_da3_small_fp16": {
+      "model_path": "depth/da3_small/fp16/DA3-SMALL-raw.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "data_path": "depth/da3_small/fp16",
+          "rtol": 0.05,
+          "atol": 0.1,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "data_path": "depth/da3_small/fp16",
+          "rtol": 0.05,
+          "atol": 0.1,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-175",
+            "mr-176"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_centerpoint_dynq": {
+      "model_path": "detection/centerpoint/dynq/centerpoint.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "data_path": "detection/centerpoint/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "data_path": "detection/centerpoint/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-178"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_centerpoint_fp16": {
+      "model_path": "detection/centerpoint/fp16/centerpoint.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "data_path": "detection/centerpoint/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": true,
+          "skip_reason": "Independent CPU reference is unavailable: Non-zero status code returned while running ScatterElements node. Name:'/ScatterElements' Status Message: CPU execution provider: MLFloat16 data type is not supported with ScatterElements opset 16 when reduction is 'add'.",
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "data_path": "detection/centerpoint/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": true,
+          "skip_reason": "Independent CPU reference is unavailable: Non-zero status code returned while running ScatterElements node. Name:'/ScatterElements' Status Message: CPU execution provider: MLFloat16 data type is not supported with ScatterElements opset 16 when reduction is 'add'.",
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": true,
+          "skip_reason": "Generated-input preflight is unavailable because CPU reference execution is unsupported"
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": true,
+          "skip_reason": "Generated-input preflight is unavailable because CPU reference execution is unsupported"
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": true,
+          "skip_reason": "Generated-input preflight is unavailable because CPU reference execution is unsupported"
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": true,
+          "skip_reason": "Generated-input preflight is unavailable because CPU reference execution is unsupported"
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-185"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": true,
+          "skip_reason": "Generated-input preflight is unavailable because CPU reference execution is unsupported"
+        }
+      ]
+    },
+    "segmentation_mobilesam_decoder_points2_fp16": {
+      "model_path": "segmentation/mobilesam_decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "data_path": "segmentation/mobilesam_decoder_points2/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "data_path": "segmentation/mobilesam_decoder_points2/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-170"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_rfdetr_nano_fp16": {
+      "model_path": "detection/rfdetr_nano/fp16/rfdetr-nano.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "data_path": "detection/rfdetr_nano/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "data_path": "detection/rfdetr_nano/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-172",
+            "mr-173"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "emotion_lstm_dynq": {
+      "model_path": "classification/emotion_lstm/dynq/emotion_lstm_affwild2_final.q.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "data_path": "classification/emotion_lstm/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "data_path": "classification/emotion_lstm/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-195"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "emotion_lstm_ordinary_fp32": {
+      "model_path": "classification/emotion_lstm_ordinary/fp32/emotion_lstm_ordinary.fp32.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "data_path": "classification/emotion_lstm_ordinary/fp32",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "data_path": "classification/emotion_lstm_ordinary/fp32",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "emotion_lstm_ordinary_fp16": {
+      "model_path": "classification/emotion_lstm_ordinary/fp16/emotion_lstm_ordinary.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "data_path": "classification/emotion_lstm_ordinary/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "data_path": "classification/emotion_lstm_ordinary/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-196"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_deeplabv3plus_mobilenetv3large_fp32": {
+      "model_path": "segmentation/deeplabv3plus_mobilenetv3large/fp32/deeplabv3plus_mobilenetv3large.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_mobilenetv3large/fp32",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_mobilenetv3large/fp32",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_deeplabv3plus_mobilenetv3large_fp16": {
+      "model_path": "segmentation/deeplabv3plus_mobilenetv3large/fp16/deeplabv3plus_mobilenetv3large.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_mobilenetv3large/fp16",
+          "rtol": 0.005,
+          "atol": 0.001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_mobilenetv3large/fp16",
+          "rtol": 0.005,
+          "atol": 0.001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_deeplabv3plus_resnet50_fp32": {
+      "model_path": "segmentation/deeplabv3plus_resnet50/fp32/deeplabv3plus_resnet50.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_resnet50/fp32",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_resnet50/fp32",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_deeplabv3plus_resnet50_int8": {
+      "model_path": "segmentation/deeplabv3plus_resnet50/int8/deeplabv3plus_resnet50.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_resnet50/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "data_path": "segmentation/deeplabv3plus_resnet50/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-190"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "action_stgcn_dynq": {
+      "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "action/stgcn/dynq",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "action/stgcn/dynq",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8s_worldv2_dynq": {
+      "model_path": "detection/yolov8s-worldv2/dynq/yolov8s-worldv2.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "detection/yolov8s-worldv2/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "detection/yolov8s-worldv2/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_yoloe_v8s_seg_dynq": {
+      "model_path": "segmentation/yoloe-v8s-seg/dynq/yoloe-v8s-seg.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "segmentation/yoloe-v8s-seg/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "data_path": "segmentation/yoloe-v8s-seg/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "recent-model-fixes",
+            "mr-188"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    }
+  }
+}
