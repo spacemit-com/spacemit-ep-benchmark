@@ -78,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional ci_accuracy_test output directory or results.json path",
     )
     parser.add_argument("--board-host", default="")
+    parser.add_argument("--board-model", default="", help="Board model name (e.g. SpacemiT K3 Pico ITX)")
+    parser.add_argument("--os-distro", default="", help="Board OS distro/version (e.g. Bianbu 4.0.1)")
+    parser.add_argument("--kernel", default="", help="Board Linux kernel version (e.g. 6.18.3-generic)")
     parser.add_argument("--gp-clock-mhz", type=int, default=None)
     parser.add_argument("--ai-clock-mhz", type=int, default=None)
     parser.add_argument("--ort-version", default="")
@@ -242,6 +245,12 @@ def main(argv: list[str] | None = None) -> int:
             writer.writeheader()
             writer.writerows(acc_rows)
 
+    device_info = (run_info.get("devices") or {}).get(target) or {}
+    board_host = args.board_host or device_info.get("hostname", "")
+    board_model = args.board_model or device_info.get("model", "")
+    os_distro = args.os_distro or device_info.get("os_distro", "")
+    kernel = args.kernel or device_info.get("kernel", "")
+
     meta: dict[str, Any] = {
         "schema_version": 1,
         "ep_commit": ep_commit,
@@ -252,7 +261,10 @@ def main(argv: list[str] | None = None) -> int:
         "os": args.os_name,
         "backend": backend,
         "board": {
-            "host": args.board_host,
+            "host": board_host,
+            "model": board_model,
+            "os_distro": os_distro,
+            "kernel": kernel,
             "gp_clock_mhz": args.gp_clock_mhz,
             "ai_clock_mhz": args.ai_clock_mhz,
         },

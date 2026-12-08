@@ -51,6 +51,40 @@ def _row_latency(row: dict[str, str]) -> float | None:
     return None
 
 
+def _format_os_env(meta: dict[str, Any]) -> str:
+    os_name = meta.get("os") or "—"
+    board = meta.get("board") or {}
+    parts: list[str] = []
+    if board.get("os_distro"):
+        parts.append(str(board["os_distro"]))
+    if board.get("kernel"):
+        parts.append(f"kernel {board['kernel']}")
+    if parts:
+        return f"{os_name} ({', '.join(parts)})"
+    return str(os_name)
+
+
+def _format_board_env(meta: dict[str, Any]) -> str:
+    board = meta.get("board") or {}
+    parts: list[str] = []
+    if board.get("host"):
+        parts.append(f"`{board['host']}`")
+    if board.get("model"):
+        parts.append(str(board["model"]))
+    if board.get("os_distro"):
+        parts.append(str(board["os_distro"]))
+    if board.get("kernel"):
+        parts.append(f"Kernel `{board['kernel']}`")
+    clocks: list[str] = []
+    if board.get("gp_clock_mhz"):
+        clocks.append(f"GP {board['gp_clock_mhz']} MHz")
+    if board.get("ai_clock_mhz"):
+        clocks.append(f"AI {board['ai_clock_mhz']} MHz")
+    if clocks:
+        parts.append(" / ".join(clocks))
+    return " · ".join(parts) if parts else "—"
+
+
 def rebuild(
     results_dir: Path = DEFAULT_RESULTS_DIR,
     index_file: Path = DEFAULT_INDEX_FILE,
@@ -91,6 +125,7 @@ def rebuild(
                 "run_date": meta.get("run_date", ""),
                 "target": meta.get("target", ""),
                 "os": meta.get("os", ""),
+                "board": meta.get("board", {}),
                 "backend": meta.get("backend", ""),
                 "cases_sha256": meta.get("cases_sha256", ""),
                 "models_manifest_sha256": meta.get("models_manifest_sha256", ""),
@@ -112,7 +147,7 @@ def rebuild(
     else:
         history_lines.extend(
             [
-                "| Run Date | EP Commit | Ref | Target | OS | Backend | Pass / Planned | Fail | Err | Cases SHA256 | Record |",
+                "| Run Date | EP Commit | Ref | Target | OS Env | Backend | Pass / Planned | Fail | Err | Cases SHA256 | Record |",
                 "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |",
             ]
         )
@@ -124,13 +159,13 @@ def rebuild(
             cases_sha = meta.get("cases_sha256", "")
             short_cases = cases_sha[:10] if cases_sha else "—"
             history_lines.append(
-                "| {run_date} | `{sha}` | {ref} | {target} | {os_name} | `{backend}` | "
+                "| {run_date} | `{sha}` | {ref} | {target} | {os_env} | `{backend}` | "
                 "{passed} / {planned} | {failed} | {errored} | `{cases_sha}` | `{run_dir}` |".format(
                     run_date=meta.get("run_date", "—"),
                     sha=short_sha,
                     ref=meta.get("ep_branch_or_tag") or "—",
                     target=meta.get("target", "—"),
-                    os_name=meta.get("os", "—"),
+                    os_env=_format_os_env(meta),
                     backend=meta.get("backend", "—"),
                     passed=summary.get("passed", 0),
                     planned=summary.get("planned", 0),
@@ -170,6 +205,7 @@ def rebuild(
             f"- **EP Commit**: `{latest_meta.get('ep_commit', '')}` ({latest_meta.get('ep_branch_or_tag') or '—'})",
             f"- **Run Date**: `{latest_meta.get('run_date', '')}`",
             f"- **OS / Target / Backend**: `{latest_meta.get('os', '')}` / `{target}` / `{backend}`",
+            f"- **Board / OS Env**: {_format_board_env(latest_meta)}",
             f"- **Cases SHA256**: `{latest_meta.get('cases_sha256', '')}`",
             f"- **Models Manifest SHA256**: `{latest_meta.get('models_manifest_sha256', '')}`",
             f"- **Record**: `{latest['run_dir']}`",

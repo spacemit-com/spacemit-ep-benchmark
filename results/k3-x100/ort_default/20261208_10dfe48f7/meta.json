@@ -9,8 +9,11 @@
   "backend": "ort_default",
   "board": {
     "host": "k3-dev-007",
-    "gp_clock_mhz": null,
-    "ai_clock_mhz": null
+    "model": "SpacemiT K3 Pico ITX",
+    "os_distro": "Bianbu 4.0.1 (Resolute Raccoon)",
+    "kernel": "6.18.3-generic",
+    "gp_clock_mhz": 2400,
+    "ai_clock_mhz": 2000
   },
   "deps": {
     "onnxruntime": "1.31.1+spacemit.a0",

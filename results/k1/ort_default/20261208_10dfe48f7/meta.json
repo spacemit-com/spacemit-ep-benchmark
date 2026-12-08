@@ -9,7 +9,10 @@
   "backend": "ort_default",
   "board": {
     "host": "k1-dev-002",
-    "gp_clock_mhz": null,
+    "model": "spacemit k1-x MUSE-Pi board",
+    "os_distro": "Bianbu 2.2 (Noble Numbat)",
+    "kernel": "6.6.63",
+    "gp_clock_mhz": 1800,
     "ai_clock_mhz": null
   },
   "deps": {
