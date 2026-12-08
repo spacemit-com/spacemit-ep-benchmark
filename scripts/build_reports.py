@@ -40,6 +40,22 @@ def _load_perf_rows(perf_csv: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(stream))
 
 
+def _tail_latency_metric(rows: list[dict[str, str]]) -> str:
+    has_p95 = any(row.get("p95_latency_ms") for row in rows)
+    has_p90 = any(row.get("p90_latency_ms") for row in rows)
+    if has_p95 and has_p90:
+        return "p95_latency_ms / p90_latency_ms"
+    if has_p95:
+        return "p95_latency_ms"
+    if has_p90:
+        return "p90_latency_ms"
+    return "—"
+
+
+def _row_tail_latency(row: dict[str, str]) -> str:
+    return row.get("p95_latency_ms") or row.get("p90_latency_ms") or ""
+
+
 def _row_latency(row: dict[str, str]) -> float | None:
     for key in ("p50_latency_ms", "avg_latency_ms"):
         raw = row.get(key, "")
@@ -49,6 +65,40 @@ def _row_latency(row: dict[str, str]) -> float | None:
             except ValueError:
                 continue
     return None
+
+
+def _format_os_env(meta: dict[str, Any]) -> str:
+    os_name = meta.get("os") or "—"
+    board = meta.get("board") or {}
+    parts: list[str] = []
+    if board.get("os_distro"):
+        parts.append(str(board["os_distro"]))
+    if board.get("kernel"):
+        parts.append(f"kernel {board['kernel']}")
+    if parts:
+        return f"{os_name} ({', '.join(parts)})"
+    return str(os_name)
+
+
+def _format_board_env(meta: dict[str, Any]) -> str:
+    board = meta.get("board") or {}
+    parts: list[str] = []
+    if board.get("host"):
+        parts.append(f"`{board['host']}`")
+    if board.get("model"):
+        parts.append(str(board["model"]))
+    if board.get("os_distro"):
+        parts.append(str(board["os_distro"]))
+    if board.get("kernel"):
+        parts.append(f"Kernel `{board['kernel']}`")
+    clocks: list[str] = []
+    if board.get("gp_clock_mhz"):
+        clocks.append(f"GP {board['gp_clock_mhz']} MHz")
+    if board.get("ai_clock_mhz"):
+        clocks.append(f"AI {board['ai_clock_mhz']} MHz")
+    if clocks:
+        parts.append(" / ".join(clocks))
+    return " · ".join(parts) if parts else "—"
 
 
 def rebuild(
@@ -91,6 +141,7 @@ def rebuild(
                 "run_date": meta.get("run_date", ""),
                 "target": meta.get("target", ""),
                 "os": meta.get("os", ""),
+                "board": meta.get("board", {}),
                 "backend": meta.get("backend", ""),
                 "cases_sha256": meta.get("cases_sha256", ""),
                 "models_manifest_sha256": meta.get("models_manifest_sha256", ""),
@@ -112,7 +163,7 @@ def rebuild(
     else:
         history_lines.extend(
             [
-                "| Run Date | EP Commit | Ref | Target | OS | Backend | Pass / Planned | Fail | Err | Cases SHA256 | Record |",
+                "| Run Date | EP Commit | Ref | Target | OS Env | Backend | Pass / Planned | Fail | Err | Cases SHA256 | Record |",
                 "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |",
             ]
         )
@@ -124,13 +175,13 @@ def rebuild(
             cases_sha = meta.get("cases_sha256", "")
             short_cases = cases_sha[:10] if cases_sha else "—"
             history_lines.append(
-                "| {run_date} | `{sha}` | {ref} | {target} | {os_name} | `{backend}` | "
+                "| {run_date} | `{sha}` | {ref} | {target} | {os_env} | `{backend}` | "
                 "{passed} / {planned} | {failed} | {errored} | `{cases_sha}` | `{run_dir}` |".format(
                     run_date=meta.get("run_date", "—"),
                     sha=short_sha,
                     ref=meta.get("ep_branch_or_tag") or "—",
                     target=meta.get("target", "—"),
-                    os_name=meta.get("os", "—"),
+                    os_env=_format_os_env(meta),
                     backend=meta.get("backend", "—"),
                     passed=summary.get("passed", 0),
                     planned=summary.get("planned", 0),
@@ -162,6 +213,7 @@ def rebuild(
         if prev is not None:
             prev_map = {r["case_key"]: r for r in _load_perf_rows(prev["abs_dir"] / "perf.csv")}
 
+        tail_metric = _tail_latency_metric(latest_rows)
         lines = [
             f"# Latest Benchmark: `{target}` / `{backend}`",
             "",
@@ -170,6 +222,8 @@ def rebuild(
             f"- **EP Commit**: `{latest_meta.get('ep_commit', '')}` ({latest_meta.get('ep_branch_or_tag') or '—'})",
             f"- **Run Date**: `{latest_meta.get('run_date', '')}`",
             f"- **OS / Target / Backend**: `{latest_meta.get('os', '')}` / `{target}` / `{backend}`",
+            f"- **Board / OS Env**: {_format_board_env(latest_meta)}",
+            f"- **Tail Latency Metric (`P95/P90`)**: `{tail_metric}`",
             f"- **Cases SHA256**: `{latest_meta.get('cases_sha256', '')}`",
             f"- **Models Manifest SHA256**: `{latest_meta.get('models_manifest_sha256', '')}`",
             f"- **Record**: `{latest['run_dir']}`",
@@ -181,7 +235,7 @@ def rebuild(
         lines.extend(
             [
                 "",
-                "| Model | Dtype | Config | Status | Acc | P50 (ms) | Avg (ms) | P95 (ms) | Throughput (req/s) | RSS (MiB) | vs Prev P50 |",
+                "| Model | Dtype | Config | Status | Acc | P50 (ms) | Avg (ms) | P95/P90 (ms) | Throughput (req/s) | RSS (MiB) | vs Prev P50 |",
                 "| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
@@ -198,7 +252,7 @@ def rebuild(
                     elif row.get("case_sha256") != prev_row.get("case_sha256"):
                         delta_str += " [CASE]"
             lines.append(
-                "| {model} | {dtype} | {cfg} | {status} | {acc} | {p50} | {avg} | {p95} | {tput} | {rss} | {delta} |".format(
+                "| {model} | {dtype} | {cfg} | {status} | {acc} | {p50} | {avg} | {tail} | {tput} | {rss} | {delta} |".format(
                     model=row["model_id"],
                     dtype=row["data_type"],
                     cfg=row["config_id"],
@@ -206,7 +260,7 @@ def rebuild(
                     acc=row.get("accuracy_status") or "—",
                     p50=_fmt_num(row.get("p50_latency_ms", "")),
                     avg=_fmt_num(row.get("avg_latency_ms", "")),
-                    p95=_fmt_num(row.get("p95_latency_ms", "")),
+                    tail=_fmt_num(_row_tail_latency(row)),
                     tput=_fmt_num(row.get("throughput_rps", "")),
                     rss=_fmt_num(row.get("working_set_mib", ""), 1),
                     delta=delta_str,

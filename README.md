@@ -85,7 +85,12 @@ python3 scripts/ingest_ci_run.py \
   --backend ort_default \
   --perf-results <ci_perf_output_dir> \
   --acc-results <ci_acc_output_dir> \
-  --board-host k3-ci-01 \
+  --board-host k3-dev-007 \
+  --board-model "SpacemiT K3 Pico ITX" \
+  --os-distro "Bianbu 4.0.1 (Resolute Raccoon)" \
+  --kernel "6.18.3-generic" \
+  --gp-clock-mhz 2400 \
+  --ai-clock-mhz 2000 \
   --artifact-ref <pipeline_url_or_nfs_path>
 ```
 

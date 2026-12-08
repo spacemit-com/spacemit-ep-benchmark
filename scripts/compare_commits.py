@@ -48,6 +48,10 @@ def _latency(row: dict[str, str], metric: str) -> float | None:
     raw = row.get(metric, "")
     if not raw and metric == "p50_latency_ms":
         raw = row.get("avg_latency_ms", "")
+    elif not raw and metric == "p95_latency_ms":
+        raw = row.get("p90_latency_ms", "")
+    elif not raw and metric == "p90_latency_ms":
+        raw = row.get("p95_latency_ms", "")
     if not raw:
         return None
     try:
@@ -67,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--metric",
         default="p50_latency_ms",
-        choices=("p50_latency_ms", "avg_latency_ms", "p95_latency_ms"),
+        choices=("p50_latency_ms", "avg_latency_ms", "p95_latency_ms", "p90_latency_ms"),
     )
     parser.add_argument("--min-delta-pct", type=float, default=0.0, help="Only print |delta%| >= threshold")
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
