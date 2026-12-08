@@ -31,6 +31,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6m/fp16",
+          "bundle_path": "detection/yolov6m/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6m/fp16",
+          "bundle_path": "detection/yolov6m/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -93,13 +125,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6m/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6m/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolov6m_fp32": {
       "model_path": "detection/yolov6m/fp32/yolov6m.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -221,6 +282,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6m/int8",
+          "bundle_path": "detection/yolov6m/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6m/int8",
+          "bundle_path": "detection/yolov6m/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -281,6 +374,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6m/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6m/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -316,6 +437,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6n/fp16",
+          "bundle_path": "detection/yolov6n/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6n/fp16",
+          "bundle_path": "detection/yolov6n/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -378,13 +531,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6n/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6n/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolov6n_fp32": {
       "model_path": "detection/yolov6n/fp32/yolov6n.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -506,6 +688,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6n/int8",
+          "bundle_path": "detection/yolov6n/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6n/int8",
+          "bundle_path": "detection/yolov6n/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -566,6 +780,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6n/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6n/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -601,6 +843,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6s/fp16",
+          "bundle_path": "detection/yolov6s/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6s/fp16",
+          "bundle_path": "detection/yolov6s/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -663,13 +937,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6s/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6s/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolov6s_fp32": {
       "model_path": "detection/yolov6s/fp32/yolov6s.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -791,6 +1094,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6s/int8",
+          "bundle_path": "detection/yolov6s/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov6s/int8",
+          "bundle_path": "detection/yolov6s/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -851,6 +1186,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6s/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov6s/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -886,6 +1249,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8m/fp16",
+          "bundle_path": "detection/yolov8m/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8m/fp16",
+          "bundle_path": "detection/yolov8m/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -946,6 +1341,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8m/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8m/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }

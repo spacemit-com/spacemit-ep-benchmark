@@ -174,8 +174,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -189,8 +188,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -221,8 +219,7 @@
           "rtol": 0.0001,
           "atol": 0.0001,
           "repeat": 1,
-          "skip": true,
-          "skip_reason": "Prebuilt EPC bundle not yet available in modelzoo; compile on demand when running epc_tile"
+          "skip": false
         }
       ],
       "performance": [
@@ -312,8 +309,7 @@
           "mode": "times",
           "iterations": 100,
           "samples": 3,
-          "skip": true,
-          "skip_reason": "Prebuilt EPC bundle not yet available in modelzoo; compile on demand when running epc_tile"
+          "skip": false
         }
       ]
     },
@@ -647,8 +643,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -662,8 +657,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -940,8 +934,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -955,8 +948,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1233,8 +1225,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -1248,8 +1239,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1526,8 +1516,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -1541,8 +1530,21 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/mobilenet_v3_large/fp32",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1599,6 +1601,18 @@
           "id": "k3_t8",
           "target": "k3",
           "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -1641,6 +1655,20 @@
           "repeat": 2,
           "skip": false,
           "cosine": 0.999
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/mobilenet_v3_large/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
         }
       ],
       "performance": [
@@ -1696,6 +1724,18 @@
           "id": "k3_t8",
           "target": "k3",
           "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -1722,8 +1762,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -1737,8 +1776,21 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/mobilenet_v3_small/fp32",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1795,6 +1847,18 @@
           "id": "k3_t8",
           "target": "k3",
           "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -1837,6 +1901,20 @@
           "repeat": 2,
           "skip": false,
           "cosine": 0.999
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/mobilenet_v3_small/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
         }
       ],
       "performance": [
@@ -1899,6 +1977,18 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "k3-x100_t4",
+          "target": "k3-x100",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
@@ -1918,8 +2008,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -1933,8 +2022,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],

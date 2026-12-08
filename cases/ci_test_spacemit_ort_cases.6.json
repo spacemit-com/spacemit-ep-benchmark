@@ -4,7 +4,8 @@
     "detection_yolov8m_fp32": {
       "model_path": "detection/yolov8m/fp32/yolov8m.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -17,8 +18,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -31,8 +31,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -128,6 +127,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8m/int8",
+          "bundle_path": "detection/yolov8m/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8m/int8",
+          "bundle_path": "detection/yolov8m/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -188,6 +219,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8m/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8m/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -223,6 +282,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8n/fp16",
+          "bundle_path": "detection/yolov8n/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8n/fp16",
+          "bundle_path": "detection/yolov8n/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -285,13 +376,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8n/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8n/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolov8n_fp32": {
       "model_path": "detection/yolov8n/fp32/yolov8n.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -304,8 +424,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -318,8 +437,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -415,6 +533,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8n/int8",
+          "bundle_path": "detection/yolov8n/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8n/int8",
+          "bundle_path": "detection/yolov8n/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -475,6 +625,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8n/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8n/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -510,6 +688,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8s/fp16",
+          "bundle_path": "detection/yolov8s/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8s/fp16",
+          "bundle_path": "detection/yolov8s/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -572,13 +782,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8s/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8s/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolov8s_fp32": {
       "model_path": "detection/yolov8s/fp32/yolov8s.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -591,8 +830,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -605,8 +843,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -702,6 +939,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8s/int8",
+          "bundle_path": "detection/yolov8s/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolov8s/int8",
+          "bundle_path": "detection/yolov8s/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -764,6 +1033,34 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8s/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolov8s/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
@@ -783,8 +1080,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -797,8 +1093,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -880,8 +1175,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -894,8 +1188,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -977,8 +1270,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -991,8 +1283,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -1074,8 +1365,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -1088,8 +1378,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -1171,8 +1460,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -1185,8 +1473,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -1268,8 +1555,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -1279,102 +1565,6 @@
           "executors": 1,
           "timeout_seconds": 300,
           "data_path": "segmentation/yolov8s/int8",
-          "rtol": 0.01,
-          "atol": 0.001,
-          "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
-        }
-      ],
-      "performance": [
-        {
-          "id": "k1_t1",
-          "target": "k1",
-          "threads": 1,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "mode": "times",
-          "iterations": 10,
-          "samples": 3,
-          "skip": false
-        },
-        {
-          "id": "k1_t4",
-          "target": "k1",
-          "threads": 4,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "mode": "times",
-          "iterations": 10,
-          "samples": 3,
-          "skip": false
-        },
-        {
-          "id": "k3_t1",
-          "target": "k3",
-          "threads": 1,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "mode": "times",
-          "iterations": 10,
-          "samples": 3,
-          "skip": false
-        },
-        {
-          "id": "k3_t4",
-          "target": "k3",
-          "threads": 4,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "mode": "times",
-          "iterations": 10,
-          "samples": 3,
-          "skip": false
-        },
-        {
-          "id": "k3_t8",
-          "target": "k3",
-          "threads": 8,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "mode": "times",
-          "iterations": 10,
-          "samples": 3,
-          "skip": false
-        }
-      ]
-    },
-    "detection_yolov8s_320_int8": {
-      "model_path": "detection/yolov8s/int8/320/yolov8s.320.q.onnx",
-      "data_type": "int8",
-      "skip": false,
-      "accuracy": [
-        {
-          "id": "k1_t4",
-          "target": "k1",
-          "threads": 4,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "data_path": "detection/yolov8s/int8/320",
-          "rtol": 0.01,
-          "atol": 0.001,
-          "repeat": 2,
-          "skip": false
-        },
-        {
-          "id": "k3_t8",
-          "target": "k3",
-          "threads": 8,
-          "concurrency": 1,
-          "executors": 1,
-          "timeout_seconds": 300,
-          "data_path": "detection/yolov8s/int8/320",
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
