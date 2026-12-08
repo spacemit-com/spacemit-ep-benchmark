@@ -17,8 +17,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -32,8 +31,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -213,8 +211,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -228,8 +225,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -409,8 +405,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -424,8 +419,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -508,8 +502,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -523,8 +516,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -607,8 +599,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -622,8 +613,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -803,8 +793,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -818,8 +807,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -902,8 +890,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -917,8 +904,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1098,8 +1084,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         },
         {
@@ -1113,8 +1098,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant",
+          "skip": false,
           "cosine": 0.999
         }
       ],
@@ -1375,9 +1359,9 @@
         }
       ]
     },
-    "detection_yolo11n_fp16": {
-      "model_path": "detection/yolo11n/fp16/yolo11n.fp16.onnx",
-      "data_type": "fp16",
+    "v100_gpu64_5ms_fp32": {
+      "model_path": "classification/v100_gpu64_5ms/fp32/v100_gpu64_5ms.onnx",
+      "data_type": "fp32",
       "skip": false,
       "accuracy": [
         {
@@ -1387,12 +1371,12 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "detection/yolo11n/fp16",
-          "rtol": 0.01,
-          "atol": 0.001,
+          "data_path": "classification/v100_gpu64_5ms/fp32",
+          "rtol": 0,
+          "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false,
+          "cosine": 0.999
         },
         {
           "id": "k3_t8",
@@ -1401,12 +1385,12 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "detection/yolo11n/fp16",
-          "rtol": 0.01,
-          "atol": 0.001,
+          "data_path": "classification/v100_gpu64_5ms/fp32",
+          "rtol": 0,
+          "atol": 0,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false,
+          "cosine": 0.999
         }
       ],
       "performance": [
@@ -1472,10 +1456,360 @@
         }
       ]
     },
+    "v100_gpu64_5ms_fp16": {
+      "model_path": "classification/v100_gpu64_5ms/fp16/v100_gpu64_5ms.f16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/v100_gpu64_5ms/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/v100_gpu64_5ms/fp16",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        }
+      ]
+    },
+    "v100_gpu64_5ms_int8": {
+      "model_path": "classification/v100_gpu64_5ms/int8/v100_gpu64_5ms.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/v100_gpu64_5ms/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "classification/v100_gpu64_5ms/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "skip": false,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        }
+      ]
+    },
+    "detection_yolo11n_fp16": {
+      "model_path": "detection/yolo11n/fp16/yolo11n.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/fp16",
+          "rtol": 0.01,
+          "atol": 0.001,
+          "repeat": 2,
+          "skip": false
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/fp16",
+          "rtol": 0.01,
+          "atol": 0.001,
+          "repeat": 2,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/fp16",
+          "bundle_path": "detection/yolo11n/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/fp16",
+          "bundle_path": "detection/yolo11n/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t1",
+          "target": "k1",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo11n/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo11n/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        }
+      ]
+    },
     "detection_yolo11n_fp32": {
       "model_path": "detection/yolo11n/fp32/yolo11n.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -1488,8 +1822,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -1502,8 +1835,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         }
       ],
       "performance": [
@@ -1585,8 +1917,7 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
         },
         {
           "id": "k3_t8",
@@ -1599,8 +1930,39 @@
           "rtol": 0.01,
           "atol": 0.001,
           "repeat": 2,
-          "skip": true,
-          "skip_reason": "Golden input/output data is not yet available for this model variant"
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/int8",
+          "bundle_path": "detection/yolo11n/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo11n/int8",
+          "bundle_path": "detection/yolo11n/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -1661,6 +2023,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo11n/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo11n/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }
@@ -1696,6 +2086,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo12m/fp16",
+          "bundle_path": "detection/yolo12m/fp16/epc_model_k3_t4",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo12m/fp16",
+          "bundle_path": "detection/yolo12m/fp16/epc_model_k3_t8",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -1758,13 +2180,42 @@
           "iterations": 10,
           "samples": 3,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo12m/fp16/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo12m/fp16/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
         }
       ]
     },
     "detection_yolo12m_fp32": {
       "model_path": "detection/yolo12m/fp32/yolo12m.onnx",
       "data_type": "fp32",
-      "skip": false,
+      "skip": true,
+      "skip_reason": "K1/K3 only test fp16/int8/dynq for detection_yolo*; skip fp32 variant",
       "accuracy": [
         {
           "id": "k1_t4",
@@ -1886,6 +2337,38 @@
           "atol": 0.001,
           "repeat": 2,
           "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo12m/int8",
+          "bundle_path": "detection/yolo12m/int8/epc_model_k3_t4",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "data_path": "detection/yolo12m/int8",
+          "bundle_path": "detection/yolo12m/int8/epc_model_k3_t8",
+          "rtol": 0,
+          "atol": 0,
+          "cosine": 0.99,
+          "repeat": 1,
+          "skip": false
         }
       ],
       "performance": [
@@ -1946,6 +2429,34 @@
           "timeout_seconds": 300,
           "mode": "times",
           "iterations": 10,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t4",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo12m/int8/epc_model_k3_t4",
+          "mode": "times",
+          "iterations": 100,
+          "samples": 3,
+          "skip": false
+        },
+        {
+          "id": "epc_tile_k3_t8",
+          "backend": "epc_tile",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "bundle_path": "detection/yolo12m/int8/epc_model_k3_t8",
+          "mode": "times",
+          "iterations": 100,
           "samples": 3,
           "skip": false
         }

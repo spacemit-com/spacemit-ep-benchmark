@@ -21,7 +21,7 @@ DEFAULT_INDEX_FILE = REPO_ROOT / "index" / "commits.jsonl"
 DEFAULT_REPORTS_DIR = REPO_ROOT / "reports"
 
 SUITES = ("accuracy", "performance")
-TARGETS = ("k1", "k3")
+TARGETS = ("k1", "k3", "k3-x100")
 VALID_BACKENDS = ("ort_default", "epc_tile", "epc_mlir")
 EPC_BACKENDS = ("epc_tile", "epc_mlir")
 REQUIRED_BUNDLE_FILES = ("model.json", "model.so", "weights.safetensors")
