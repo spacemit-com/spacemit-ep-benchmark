@@ -57,6 +57,7 @@ PERF_CSV_COLUMNS = [
     "status",
     "avg_latency_ms",
     "p50_latency_ms",
+    "p90_latency_ms",
     "p95_latency_ms",
     "min_latency_ms",
     "max_latency_ms",

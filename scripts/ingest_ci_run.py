@@ -219,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
                 "status": status,
                 "avg_latency_ms": _metric_str(metrics, "avg_latency_ms"),
                 "p50_latency_ms": _metric_str(metrics, "p50_latency_ms"),
+                "p90_latency_ms": _metric_str(metrics, "p90_latency_ms"),
                 "p95_latency_ms": _metric_str(metrics, "p95_latency_ms"),
                 "min_latency_ms": _metric_str(metrics, "min_latency_ms"),
                 "max_latency_ms": _metric_str(metrics, "max_latency_ms"),
