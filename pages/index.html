@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpacemiT EP · Benchmark 看板</title>
+  <style>$styles</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#overview">SpacemiT <span>EP</span></a>
+      <nav aria-label="页面导航">
+        <a href="#overview">总览</a><a href="#trends">历史趋势</a><a href="#records">用例明细</a>
+      </nav>
+    </div>
+  </header>
+  <main id="overview" class="wrap">
+    <div class="intro">
+      <div><h1>Benchmark 看板</h1><p id="scope"></p></div>
+      <div class="stamp" id="latest-stamp" hidden><span>最近跑分 · UTC</span><strong id="latest-time"></strong></div>
+    </div>
+    <noscript><p>请启用 JavaScript 以查看交互式跑分报告。</p></noscript>
+    <div id="dashboard" hidden>
+      <section id="totals" aria-label="各分组最新结果合计"></section>
+      <div class="overview-grid">
+        <section class="panel latest-panel" aria-labelledby="latest-title">
+          <h2 id="latest-title">最新跑分</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="各分组最新跑分">
+            <table>
+              <thead><tr><th>平台 / 后端</th><th>EP 提交 / 跑分时间（UTC）</th><th class="num">性能通过</th><th class="num">精度通过</th></tr></thead>
+              <tbody id="latest-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel digest" aria-labelledby="digest-title">
+          <h2 id="digest-title">本期摘要</h2><ul id="digest-list"></ul>
+        </section>
+      </div>
+
+      <section id="trends" class="panel" aria-labelledby="trend-title">
+        <div class="section-head"><h2 id="trend-title">历史趋势</h2><span id="run-count" class="muted"></span></div>
+        <div class="controls trend-controls">
+          <label>平台 / 后端<select id="group"></select></label>
+          <label>指标<select id="metric"></select></label>
+          <label id="case-label">模型 / 配置<select id="case"></select></label>
+        </div>
+        <figure>
+          <div class="plot-head"><strong id="plot-title"></strong><span id="plot-value"></span></div>
+          <svg id="chart" role="img" aria-labelledby="plot-title plot-note" width="100%" height="190"></svg>
+          <figcaption id="plot-note" aria-live="polite"></figcaption>
+        </figure>
+        <details class="points">
+          <summary>查看历史测点</summary>
+          <div class="scroll"><table>
+            <thead><tr><th>跑分时间（UTC）</th><th>EP 提交</th><th class="num">指标值</th></tr></thead>
+            <tbody id="point-rows"></tbody>
+          </table></div>
+        </details>
+      </section>
+
+      <section id="records" class="panel" aria-labelledby="records-title">
+        <div class="section-head"><h2 id="records-title">用例明细</h2><label>归档记录<select id="record"></select></label></div>
+        <details class="metadata">
+          <summary>归档与运行环境 <span id="record-meta"></span></summary>
+          <dl id="record-fields"></dl>
+        </details>
+        <div class="controls detail-controls">
+          <div class="suite" role="group" aria-label="测试类型">
+            <button type="button" id="show-performance" aria-pressed="true">性能</button>
+            <button type="button" id="show-accuracy" aria-pressed="false">精度</button>
+          </div>
+          <label>状态<select id="status"></select></label>
+          <label>查找用例<input id="query" type="search" placeholder="模型、数据类型或配置"></label>
+        </div>
+        <p id="row-count" class="muted" aria-live="polite"></p>
+        <div class="scroll case-table" tabindex="0" role="region" aria-label="用例明细表">
+          <table><thead id="detail-head"></thead><tbody id="detail-rows"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script id="archive" type="application/json">$archive</script>
+  <script>$script</script>
+</body>
+</html>

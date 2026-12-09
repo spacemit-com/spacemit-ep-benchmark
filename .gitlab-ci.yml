@@ -1,0 +1,22 @@
+.benchmark-dashboard:
+  tags:
+    - 92_13_host
+  script:
+    - python3 scripts/validate.py
+    - python3 -m unittest discover -s tests -p test_build_pages.py -v
+    - python3 scripts/build_pages.py
+  artifacts:
+    paths:
+      - public/
+
+check-dashboard:
+  extends: .benchmark-dashboard
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+pages:
+  extends: .benchmark-dashboard
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

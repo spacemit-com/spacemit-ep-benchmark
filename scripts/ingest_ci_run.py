@@ -12,6 +12,7 @@ import re
 import sys
 from typing import Any
 
+from build_pages import DEFAULT_PAGE, build_page
 from build_reports import rebuild
 from common import (
     ACC_CSV_COLUMNS,
@@ -283,6 +284,14 @@ def main(argv: list[str] | None = None) -> int:
     write_json(out_dir / "meta.json", meta)
 
     rebuild(args.results_dir, args.index_file, args.reports_dir)
+    if args.results_dir.resolve() == DEFAULT_RESULTS_DIR:
+        try:
+            build_page(args.results_dir, DEFAULT_PAGE)
+        except (OSError, ValueError, KeyError) as error:
+            print(
+                f"WARNING: run archived, but dashboard refresh failed ({error}). Retry with scripts/build_pages.py.",
+                file=sys.stderr,
+            )
     print(f"Ingested {len(perf_rows)} perf case(s) into {out_dir}")
     return 0
 
