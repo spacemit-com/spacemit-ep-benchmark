@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "e8caa080ab03b5a288026a5d8b18ba9e91f1663d95db187f2dfc7756a8b74bd0",
+  "manifest_sha256": "aa4659ed69530248a97072bb3ba587ffb561ccc1137baa0d585838d3b4cae121",
   "model_count": 135,
   "models": {
     "action_stgcn_dynq": {
@@ -924,21 +924,21 @@
       "golden_files": 2
     },
     "emotion_lstm_ordinary_fp16": {
-      "model_path": "classification/emotion_lstm_ordinary/fp16/emotion_lstm_ordinary.fp16.onnx",
+      "model_path": "classification/emotion_lstm/fp16/emotion_lstm_ordinary.fp16.onnx",
       "data_type": "fp16",
       "onnx_sha256": "99fde42bb2bee36e7a8065d3ff939a1c09cc8683f5e78d3050fd43d8728ae99a",
       "onnx_bytes": 5786317,
-      "data_path": "classification/emotion_lstm_ordinary/fp16",
+      "data_path": "classification/emotion_lstm/fp16",
       "golden_sha256": "57a4aed48bbf24116d18c2621f26c3b226d925ba304420a57e790ba47769039e",
       "golden_datasets": 1,
       "golden_files": 2
     },
     "emotion_lstm_ordinary_fp32": {
-      "model_path": "classification/emotion_lstm_ordinary/fp32/emotion_lstm_ordinary.fp32.onnx",
+      "model_path": "classification/emotion_lstm/fp32/emotion_lstm_ordinary.fp32.onnx",
       "data_type": "fp32",
       "onnx_sha256": "2e1e1400a4a8ff4e8c50c89589a5ca6d053b79a085a37e6f40cfc16d6fa68fce",
       "onnx_bytes": 11570919,
-      "data_path": "classification/emotion_lstm_ordinary/fp32",
+      "data_path": "classification/emotion_lstm/fp32",
       "golden_sha256": "4d9f272c1c727276bf17dd576d22660537d7b99d110f5663ad75eb61de9c9a14",
       "golden_datasets": 1,
       "golden_files": 2
