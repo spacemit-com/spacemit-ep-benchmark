@@ -127,3 +127,5 @@ python3 scripts/build_pages.py
 - 在用例明细中选择历史归档、切换性能或精度、按模型与状态筛选。性能行的“模型精度”沿用入库时的模型级结果。精度页展示独立的精度用例和诊断信息。
 
 可使用 `--results-dir` 读取其他归档目录，或用 `--output` 指定目标 HTML 文件。
+
+GitLab 会在 MR 流水线中校验归档、运行看板测试并生成 `public/index.html`，可从 `check-dashboard` 作业下载预览。合入默认分支后，`pages` 作业重新校验并发布最新归档。项目成员可从 **Deploy → Pages** 打开站点。
