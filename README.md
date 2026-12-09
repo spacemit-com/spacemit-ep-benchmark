@@ -22,12 +22,14 @@ spacemit-ep-benchmark/
 ├── reports/
 │   ├── history.md                          # 自动生成的跨 commit 汇总表
 │   └── latest_<target>_<backend>.md        # 自动生成的最新性能表及相对上一基线的变化
+├── pages/                                  # 本地与 GitLab Pages 共用的看板模板
 └── scripts/                                # 零外部依赖的 Python 维护脚本
     ├── common.py                           # 公共校验与 SHA-256 计算（与 ci_test 保持一致）
     ├── update_manifests.py                 # 刷新 manifests/cases.sha256.json 与 models.sha256.json
     ├── validate.py                         # 校验 cases schema、manifest 一致性及 modelzoo 资产
     ├── ingest_ci_run.py                    # 将 ci_perf_test / ci_accuracy_test 产物归档入库
     ├── build_reports.py                    # 重建 index/commits.jsonl 与 reports/*.md
+    ├── build_pages.py                      # 从 results/ 生成可离线打开的单文件 HTML 看板
     └── compare_commits.py                  # 对比两个 commit 或两个 backend 的性能差异
 ```
 
@@ -94,7 +96,7 @@ python3 scripts/ingest_ci_run.py \
   --artifact-ref <pipeline_url_or_nfs_path>
 ```
 
-入库会自动刷新 `index/commits.jsonl` 与 `reports/` 下的 Markdown 报告。
+入库会自动刷新 `index/commits.jsonl` 与 `reports/` 下的 Markdown 报告。使用仓库默认的 `results/` 归档时，同时更新本地看板 `public/index.html`。
 
 ### 4. 对比两个 commit（或两个 backend）的性能差异
 
@@ -111,3 +113,17 @@ python3 scripts/compare_commits.py \
 ```
 
 对比表会自动标注模型或用例定义发生变更的项（`MODEL CHANGED` / `CASE CHANGED`）以及精度失败项（`ACC FAIL`）。
+
+### 5. 打开最新跑分和历史趋势看板
+
+在仓库根目录运行以下命令，然后用浏览器直接打开 `public/index.html`。页面内嵌了数据、样式和脚本，可离线查看，也可以作为 GitLab Pages 的静态产物。默认入库流程会更新此文件。拉取其他人提交的新结果后，重新运行生成命令即可更新本地副本。
+
+```bash
+python3 scripts/build_pages.py
+```
+
+- 首页按平台、后端和操作系统分别取时间最新的一次跑分，总结合计性能与精度状态，并列出可比用例中最大的 P50 上升和下降。通过率以对应 CSV 的全部用例为分母，包含跳过项。精度统计来自各运行的 `accuracy.csv`，缺失时显示“未记录”。
+- 历史趋势可切换分组通过率或单个配置的 P50、平均、P90、P95、吞吐量和工作集内存。横轴按跑分时间（UTC）先后等距排列，每个点对应一次归档。单用例曲线仅连接相邻两次都成功、指标有效、用例及模型摘要已知，且模型、用例、Bundle、线程配置、已记录的板型、系统和频率一致的测点。缺失的指标留空。
+- 在用例明细中选择历史归档、切换性能或精度、按模型与状态筛选。性能行的“模型精度”沿用入库时的模型级结果。精度页展示独立的精度用例和诊断信息。
+
+可使用 `--results-dir` 读取其他归档目录，或用 `--output` 指定目标 HTML 文件。
