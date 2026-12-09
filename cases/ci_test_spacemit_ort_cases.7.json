@@ -736,7 +736,7 @@
       ]
     },
     "emotion_lstm_ordinary_fp32": {
-      "model_path": "classification/emotion_lstm_ordinary/fp32/emotion_lstm_ordinary.fp32.onnx",
+      "model_path": "classification/emotion_lstm/fp32/emotion_lstm_ordinary.fp32.onnx",
       "data_type": "fp32",
       "skip": false,
       "accuracy": [
@@ -751,7 +751,7 @@
             "recent-model-fixes",
             "mr-196"
           ],
-          "data_path": "classification/emotion_lstm_ordinary/fp32",
+          "data_path": "classification/emotion_lstm/fp32",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -768,7 +768,7 @@
             "recent-model-fixes",
             "mr-196"
           ],
-          "data_path": "classification/emotion_lstm_ordinary/fp32",
+          "data_path": "classification/emotion_lstm/fp32",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -854,7 +854,7 @@
       ]
     },
     "emotion_lstm_ordinary_fp16": {
-      "model_path": "classification/emotion_lstm_ordinary/fp16/emotion_lstm_ordinary.fp16.onnx",
+      "model_path": "classification/emotion_lstm/fp16/emotion_lstm_ordinary.fp16.onnx",
       "data_type": "fp16",
       "skip": false,
       "accuracy": [
@@ -869,7 +869,7 @@
             "recent-model-fixes",
             "mr-196"
           ],
-          "data_path": "classification/emotion_lstm_ordinary/fp16",
+          "data_path": "classification/emotion_lstm/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -886,7 +886,7 @@
             "recent-model-fixes",
             "mr-196"
           ],
-          "data_path": "classification/emotion_lstm_ordinary/fp16",
+          "data_path": "classification/emotion_lstm/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,

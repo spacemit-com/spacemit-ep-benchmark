@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "8a322904139b2aa2b4f702642a9f6bbb5054329768d1ec41caf6fca222a7b707",
+  "cases_sha256": "4598cfd8f2cfdbe5eb5c107ced9f06f7e72bdf1c3ec26f7175819044a28f0f18",
   "model_count": 135,
   "case_count": {
     "accuracy": 374,
@@ -60,7 +60,7 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
-      "sha256": "5eb4c73e02074d8687cc5b9ac960160d6a3516e095a480e451441e99e67970de",
+      "sha256": "e6dd4488975bea5221ac9abafd09e2e11ac79642e86610ad3bde2d040a412331",
       "model_count": 15
     }
   ],
@@ -1062,32 +1062,32 @@
     },
     "emotion_lstm_ordinary_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
-      "model_path": "classification/emotion_lstm_ordinary/fp16/emotion_lstm_ordinary.fp16.onnx",
+      "model_path": "classification/emotion_lstm/fp16/emotion_lstm_ordinary.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "2e85788258da52485cc10036e751e78b55156302fc612f732a13fcecf0bb83bf",
+      "config_sha256": "94d2e8c5f82e3758208990bc02853abab34afbf7ae1aa884739b29d58d7e08a7",
       "case_keys": {
-        "emotion_lstm_ordinary_fp16__accuracy__k1_t4": "b7c1f2e0c5b71c1efc4acafc43bc143affdb8cb629c5faed69a86f29b7eb4416",
-        "emotion_lstm_ordinary_fp16__accuracy__k3_t8": "b4ba20c422d2f907d29e42a6dd0b6e87ef7b93a7687b4356afac091e7475aea5",
-        "emotion_lstm_ordinary_fp16__performance__k1_t1": "808ffc89c293fc5e45494d64dd64e50c5f16fed8648bd7c077d4ed8d197f7b13",
-        "emotion_lstm_ordinary_fp16__performance__k1_t4": "b80f35a96512b24b4d7ce52e529e14a1e3f54b233a89c95b843e7dbef280e9e9",
-        "emotion_lstm_ordinary_fp16__performance__k3_t1": "05748901efc4cadd0f77ea7f895430667caae5d8723b972af1cc9f41baf19daa",
-        "emotion_lstm_ordinary_fp16__performance__k3_t4": "b8ebbc49930dae4a9fe8ae5079732c5f7481e151fe3b9caec9253032adf4f52c",
-        "emotion_lstm_ordinary_fp16__performance__k3_t8": "42b30d3dadcc7eaf9c23b3c45b55ab26f73eb024844b73aba5d269cad0e2b0b0"
+        "emotion_lstm_ordinary_fp16__accuracy__k1_t4": "b493ae2907446d4c1285ce1e54b545213004331c06b0b6f27916d12b34b15154",
+        "emotion_lstm_ordinary_fp16__accuracy__k3_t8": "f53367386e970e2827a38dd29c84e404df3563d148a9f31358c97f57532d15c5",
+        "emotion_lstm_ordinary_fp16__performance__k1_t1": "a037d9554d0861bb352afbcaae597db30f4abbda6080affbb52296e36bc31c36",
+        "emotion_lstm_ordinary_fp16__performance__k1_t4": "b2821f79cffaac76389041bd13a07b1d4918d48bba4d519d6893c4d74ad2a84c",
+        "emotion_lstm_ordinary_fp16__performance__k3_t1": "9258ddeb2e0322dbe73abd524c2cfb827cf3e0d05ff696f3accf791b69fab98f",
+        "emotion_lstm_ordinary_fp16__performance__k3_t4": "53231ae640b2c280b75c6ebd9b7bbe4526a7a73e5e4dbd8bf8103a3f885010ee",
+        "emotion_lstm_ordinary_fp16__performance__k3_t8": "3b0cd72f083049fdd12794d3c05195ce7826127cf926658eddd54992c16bfba4"
       }
     },
     "emotion_lstm_ordinary_fp32": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
-      "model_path": "classification/emotion_lstm_ordinary/fp32/emotion_lstm_ordinary.fp32.onnx",
+      "model_path": "classification/emotion_lstm/fp32/emotion_lstm_ordinary.fp32.onnx",
       "data_type": "fp32",
-      "config_sha256": "23c7ca3ef83b2c2101b50bba3a1f1215ef62aece6c80389c6e91ed20937c1f70",
+      "config_sha256": "28b4d23ad87ce1af1dde9e23b1e0233eb48cc11ce378e27730c608f34fecab67",
       "case_keys": {
-        "emotion_lstm_ordinary_fp32__accuracy__k1_t4": "5ad7ffa576d947075a896fa867fb8defb9741bc634f9faec6ed29bea431adb29",
-        "emotion_lstm_ordinary_fp32__accuracy__k3_t8": "970175c1dc0be789f3c09f28c06361af70a8a592d765730151b8a9476ba2b1a7",
-        "emotion_lstm_ordinary_fp32__performance__k1_t1": "8e7dfac1280f6d0fc624c768990b65d13c8e924f650778df8090921b9d648bcc",
-        "emotion_lstm_ordinary_fp32__performance__k1_t4": "8a80cb8810a78a2559d037a8f3f287c81745bb8f5f2af235a80f171dea093fea",
-        "emotion_lstm_ordinary_fp32__performance__k3_t1": "c25df50cf21953448297eccc64899b16abd53541c6bfd9d992a425f4b5478ee4",
-        "emotion_lstm_ordinary_fp32__performance__k3_t4": "a40c733861217d67c86716e89fc20978f07f9a3ead724679ed223ede5886d727",
-        "emotion_lstm_ordinary_fp32__performance__k3_t8": "a9ab860e0f78c6c98c05ac5cacfdfdd72470812b64d5814d8077be5eb979070b"
+        "emotion_lstm_ordinary_fp32__accuracy__k1_t4": "370cb757cfb99e89256cfbcb30615c7a992423e4a59dba9fcdba1dd50fe29f87",
+        "emotion_lstm_ordinary_fp32__accuracy__k3_t8": "ee1de4016a8242d4ab190015d143165f260662dfa3dbf80f125c868139527e4c",
+        "emotion_lstm_ordinary_fp32__performance__k1_t1": "d02efc732a03448464888353a70c0eb72270da19d2bb535d0655e13c55674a1c",
+        "emotion_lstm_ordinary_fp32__performance__k1_t4": "485b6113206c3a308aabde6e4fe44f4a41699c07f4017173bcf352583c6bb05a",
+        "emotion_lstm_ordinary_fp32__performance__k3_t1": "8fb188903d22080c3fbb8c73eb74f61a0adeeab185e76648c12f74ce83f46047",
+        "emotion_lstm_ordinary_fp32__performance__k3_t4": "de95f5710bcf79409752a792fd7490efe84ee3ed38c39cab51d59dbc91984daf",
+        "emotion_lstm_ordinary_fp32__performance__k3_t8": "19c419cf9458b45d7d8cd953f415e9e6bcfecda96931335ac75e42b476735e2e"
       }
     },
     "inception_resnet_v2_fp16": {
