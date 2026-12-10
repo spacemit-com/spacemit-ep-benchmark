@@ -1788,6 +1788,195 @@
           "samples": 3
         }
       ]
+    },
+    "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
+      "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "data_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
+      "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "data_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.985
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t1",
+          "target": "k3",
+          "threads": 1,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "input_shapes": {
+            "hidden_states": [
+              1,
+              128,
+              896
+            ],
+            "attention_mask": [
+              1,
+              1,
+              128,
+              128
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "input_shapes": {
+            "hidden_states": [
+              1,
+              128,
+              896
+            ],
+            "attention_mask": [
+              1,
+              1,
+              128,
+              128
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "qwen3-asr",
+            "mr-291"
+          ],
+          "input_shapes": {
+            "hidden_states": [
+              1,
+              128,
+              896
+            ],
+            "attention_mask": [
+              1,
+              1,
+              128,
+              128
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
     }
   }
 }
