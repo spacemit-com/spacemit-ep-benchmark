@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "4598cfd8f2cfdbe5eb5c107ced9f06f7e72bdf1c3ec26f7175819044a28f0f18",
-  "model_count": 135,
+  "cases_sha256": "56ebf9320c91887708ec87ac771cb363f0bef10d4f14e797709b03e1df9fa826",
+  "model_count": 137,
   "case_count": {
-    "accuracy": 374,
-    "performance": 779
+    "accuracy": 376,
+    "performance": 785
   },
   "backend_case_count": {
     "epc_tile": {
@@ -13,8 +13,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 286,
-      "performance": 691
+      "accuracy": 288,
+      "performance": 697
     }
   },
   "files": [
@@ -60,8 +60,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
-      "sha256": "e6dd4488975bea5221ac9abafd09e2e11ac79642e86610ad3bde2d040a412331",
-      "model_count": 15
+      "sha256": "545ded96c3178f5b6453ef27cabe556d2e57fdfefe23df8827617435b95b13be",
+      "model_count": 17
     }
   ],
   "models": {
@@ -2011,6 +2011,30 @@
         "shufflenet_v2_x1_0_int8__performance__k3_t1": "be7bd618e2f03ce8a1ae4e2adfdbfaba2a391673be526432712d83d89d2ad942",
         "shufflenet_v2_x1_0_int8__performance__k3_t4": "fd914f0dbe0f184411f697c04356c7b3324604b6b848e10203c5007b8ba4b773",
         "shufflenet_v2_x1_0_int8__performance__k3_t8": "d1bd8a7297158e6e8c74d5d3edd0725d107b05f4e99930602491dcac562fb41d"
+      }
+    },
+    "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
+      "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
+      "data_type": "dynq",
+      "config_sha256": "e459d7b93da07d03aece54451226d1bc48a428808ecf79614d275299f18334dd",
+      "case_keys": {
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__accuracy__k3_t8": "9519f35c388800930336d8c3557278a93384d564649fb6e131e820e441e52794",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t1": "609345df8904d857bf2c70e1e1d1a2a760c694568fe4b345235197f0f77b3bf3",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t4": "ef400eb23c9bfd62249cc1c6af02ae67e4beba064f74638faf02d223d2a43149",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t8": "32bc9fa228c85b7a5a6ee0548764804f9d36beb3c6e8eb7e77e9ddbeb48e8fca"
+      }
+    },
+    "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
+      "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
+      "data_type": "dynq",
+      "config_sha256": "00f2cdfe14673cd9ee42877834d82d08aa9426c6c78f482923befa3dfc7dcaa1",
+      "case_keys": {
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__accuracy__k3_t8": "251cb73783f9554113317414c2cd42ac56260af3f0c91a408b746651601dfa55",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t1": "683ee44fc107bfc69eaf52d68413a8a966ba5f09b05b461391ddd9207d2be26c",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t4": "d228ace9127bfc4d052ad1949ac44ef6a427476b85f8cd20a4f03e4e8e410ace",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t8": "9d2667bf6080181c59d96ffbbe693ede0dcebdccff45bafa85bc08aafbff029d"
       }
     },
     "squeezenet1.0_fp16": {
