@@ -1826,6 +1826,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "mode": "times",
           "iterations": 10,
           "samples": 3
@@ -1842,6 +1843,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "mode": "times",
           "iterations": 10,
           "samples": 3
@@ -1858,6 +1860,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "mode": "times",
           "iterations": 10,
           "samples": 3
@@ -1901,6 +1904,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "input_shapes": {
             "hidden_states": [
               1,
@@ -1930,6 +1934,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "input_shapes": {
             "hidden_states": [
               1,
@@ -1959,6 +1964,7 @@
             "qwen3-asr",
             "mr-291"
           ],
+          "use_dataset_inputs": true,
           "input_shapes": {
             "hidden_states": [
               1,
@@ -1970,6 +1976,388 @@
               1,
               128,
               128
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_matcha_acoustic_dynq": {
+      "model_path": "speech/matcha_acoustic/dynq/model-steps-3.q.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "data_path": "speech/matcha_acoustic/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t2",
+          "target": "k3",
+          "threads": 2,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "data_path": "speech/matcha_acoustic/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "data_path": "speech/matcha_acoustic/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "data_path": "speech/matcha_acoustic/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_length": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t2",
+          "target": "k3",
+          "threads": 2,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_length": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_length": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "matcha"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_length": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_sensevoice_dynq": {
+      "model_path": "speech/sensevoice/dynq/model_quant_optimized.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "data_path": "speech/sensevoice/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t2",
+          "target": "k3",
+          "threads": 2,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "data_path": "speech/sensevoice/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "data_path": "speech/sensevoice/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "data_path": "speech/sensevoice/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              50,
+              560
+            ],
+            "x_length": [
+              1
+            ],
+            "language": [
+              1
+            ],
+            "text_norm": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t2",
+          "target": "k3",
+          "threads": 2,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              50,
+              560
+            ],
+            "x_length": [
+              1
+            ],
+            "language": [
+              1
+            ],
+            "text_norm": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              50,
+              560
+            ],
+            "x_length": [
+              1
+            ],
+            "language": [
+              1
+            ],
+            "text_norm": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "sensevoice"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              50,
+              560
+            ],
+            "x_length": [
+              1
+            ],
+            "language": [
+              1
+            ],
+            "text_norm": [
+              1
             ]
           },
           "mode": "times",

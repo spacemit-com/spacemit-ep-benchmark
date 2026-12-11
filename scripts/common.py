@@ -43,7 +43,7 @@ _COMMON_FIELDS = {
 }
 _SUITE_FIELDS = {
     "accuracy": {"data_path", "rtol", "atol", "cosine", "repeat"},
-    "performance": {"mode", "iterations", "duration_seconds", "samples"},
+    "performance": {"mode", "iterations", "duration_seconds", "samples", "use_dataset_inputs"},
 }
 
 PERF_CSV_COLUMNS = [
@@ -215,6 +215,11 @@ def _validate_case(config: dict[str, Any], suite: str, context: str) -> None:
                 raise BenchmarkConfigError(f"{context}.cosine must be in [-1, 1]")
         _positive_int(normalized["repeat"], f"{context}.repeat")
     else:
+        if "use_dataset_inputs" in normalized:
+            if not isinstance(normalized["use_dataset_inputs"], bool):
+                raise BenchmarkConfigError(f"{context}.use_dataset_inputs must be boolean")
+            if normalized["backend"] != "ort_default":
+                raise BenchmarkConfigError(f"{context}.use_dataset_inputs is only valid for ort_default performance")
         _positive_int(normalized["samples"], f"{context}.samples")
         if normalized["mode"] == "times":
             if "duration_seconds" in normalized:
