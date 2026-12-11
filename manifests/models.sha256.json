@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "df3bbe00cbb52ad10470bae0f3b49a48a8b57bc495c831aaba9b1ff54663908a",
-  "model_count": 137,
+  "manifest_sha256": "d784fec77226797d42bf79cb0f1c349ed269f5144b48d6c9e21c42e7bc2a2b55",
+  "model_count": 139,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -1603,15 +1603,25 @@
       "golden_datasets": 5,
       "golden_files": 10
     },
+    "speech_matcha_acoustic_dynq": {
+      "model_path": "speech/matcha_acoustic/dynq/model-steps-3.q.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "1ca8d6d1d251730c21569566c5ee01287052b520be145c7baf911a6ed3738030",
+      "onnx_bytes": 35049799,
+      "data_path": "speech/matcha_acoustic/dynq",
+      "golden_sha256": "7759da6aafc990fcc5f07caa04b00d928ad70568b6c0af0184c4e3ca7280a524",
+      "golden_datasets": 5,
+      "golden_files": 45
+    },
     "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
       "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
       "data_type": "dynq",
       "onnx_sha256": "6b2f1ba0887d323a6b4e0bca9f53df3186e3c4087e4471e17f02512dcac65fdc",
       "onnx_bytes": 176861927,
       "data_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq",
-      "golden_sha256": "35ab25d019c76cb3c3c8e4833b1f192327ec73e306901785c43b2eba2133ab8e",
-      "golden_datasets": 3,
-      "golden_files": 9
+      "golden_sha256": "76bcc37af83b9a8d504935903f75b5108d4495b472338cbecb3b19663b9267f6",
+      "golden_datasets": 5,
+      "golden_files": 25
     },
     "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
       "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
@@ -1619,9 +1629,19 @@
       "onnx_sha256": "d158d11928ef8a21987862b144b6856a7c6e609613b36602792f64616f8fab48",
       "onnx_bytes": 11099295,
       "data_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq",
-      "golden_sha256": "2cce0db2708f7d7632ef3e2de0df21f9e86ddda6eebbdb6e4ae8ed5ead58e38c",
-      "golden_datasets": 2,
-      "golden_files": 4
+      "golden_sha256": "8a01741f3d45d6f76df950ba44ed37b8f774e6302b6f1e3545424205439c20bb",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "speech_sensevoice_dynq": {
+      "model_path": "speech/sensevoice/dynq/model_quant_optimized.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "0b808be086d8e6a74972b0b04cebaeb0a948d528b2b15d6d42074ae101183c8d",
+      "onnx_bytes": 238347869,
+      "data_path": "speech/sensevoice/dynq",
+      "golden_sha256": "dbc04e4ec32fb2a4bcce09aabe7fe39b0576834b3311414f3402486714233c46",
+      "golden_datasets": 5,
+      "golden_files": 45
     },
     "squeezenet1.0_fp16": {
       "model_path": "classification/squeezenet1.0/fp16/squeezenet1.0.fp16.onnx",

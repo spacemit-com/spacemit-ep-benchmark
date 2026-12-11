@@ -43,6 +43,13 @@ spacemit-ep-benchmark/
 | `epc_tile` | AOT EPC（TileCompiler 导出 bundle + `epc_model_runner` / `epc_test_runner`） |
 | `epc_mlir` | AOT EPC（spine_mlir 导出 bundle） |
 
+`ort_default` 性能用例可设置 `use_dataset_inputs: true`，由 `onnxruntime_perf_test` 读取
+ONNX 同目录下 `test_case_N` 中的 TensorProto 输入。`input_shapes` 用于选择匹配的数据集。
+Matcha 声学模型与 SenseVoice 使用各自的 `test_case_0` 计时。
+Qwen3-ASR 前端由 ORT 从五个同形状的 log-Mel 样本中取输入，后端使用长度为 128 的 `test_case_1`。
+四个模型的精度测试各使用五组 NPY 样本。
+运行这些性能用例需要支持 `use_dataset_inputs` 的 `spacemit-ep/test/ci_test`。
+
 `epc_tile` / `epc_mlir` 用例在 `cases/` 中通过 `bundle_path` 指定 modelzoo 中的预编译 bundle 相对路径（例如 `classification/resnet50/fp16/epc_model_k3_t4`）：
 - modelzoo 已存在该 bundle 时，`skip: false`，`manifests/models.sha256.json` 记录其 `bundle_sha256` 并由 `validate.py` 校验存在性；
 - modelzoo 暂缺该 bundle 时，`skip: true`（附 `skip_reason`）；当测试时显式启用或 `bundle_path` 目录不存在时，由 `test/ci_test` 通过 `--epc-cli` 从 `model_path` 现编现测。

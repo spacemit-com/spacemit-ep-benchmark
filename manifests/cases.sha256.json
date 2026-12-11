@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "56ebf9320c91887708ec87ac771cb363f0bef10d4f14e797709b03e1df9fa826",
-  "model_count": 137,
+  "cases_sha256": "1e77e1f8eeeb5aff51b37903c5974ec7f0ab10bd93ad7e273d98ce079e001e0c",
+  "model_count": 139,
   "case_count": {
-    "accuracy": 376,
-    "performance": 785
+    "accuracy": 384,
+    "performance": 793
   },
   "backend_case_count": {
     "epc_tile": {
@@ -13,8 +13,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 288,
-      "performance": 697
+      "accuracy": 296,
+      "performance": 705
     }
   },
   "files": [
@@ -60,8 +60,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
-      "sha256": "545ded96c3178f5b6453ef27cabe556d2e57fdfefe23df8827617435b95b13be",
-      "model_count": 17
+      "sha256": "d5841b53229d6f161ea6c90220810a4d3c0ebbd8b058832b5cde026d7532e7ff",
+      "model_count": 19
     }
   ],
   "models": {
@@ -2013,28 +2013,60 @@
         "shufflenet_v2_x1_0_int8__performance__k3_t8": "d1bd8a7297158e6e8c74d5d3edd0725d107b05f4e99930602491dcac562fb41d"
       }
     },
+    "speech_matcha_acoustic_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
+      "model_path": "speech/matcha_acoustic/dynq/model-steps-3.q.onnx",
+      "data_type": "dynq",
+      "config_sha256": "51f3aacd9a80a3904fc39f9bbd63d261f77750d17ae57c85341260fc2a249b7d",
+      "case_keys": {
+        "speech_matcha_acoustic_dynq__accuracy__k1_t4": "8bb783fc913af32290c29885f8ac7691e80dbf75454fd23808bf6aa32f17baa2",
+        "speech_matcha_acoustic_dynq__accuracy__k3_t2": "1458deb14ce61d88e7262b9ff605d9e2ddebb25c76e3878a291e9f4115ffdd8a",
+        "speech_matcha_acoustic_dynq__accuracy__k3_t4": "5f4f9d26753d8f6874cb44610a1f1938c7cb683cdc2d017c2453e4adcd153aef",
+        "speech_matcha_acoustic_dynq__accuracy__k3_t8": "958992ced53cca0e4dc552694cb3de9921229cf3a1f7afbfb3dc2715bef3f38a",
+        "speech_matcha_acoustic_dynq__performance__k1_t4": "0b7180bc2857677d63aa41e460f1a12d5c815d94846402b04914989bda2d920a",
+        "speech_matcha_acoustic_dynq__performance__k3_t2": "a548686990ac2bf2f7800bf8e5c6892d0d9d0a9f5406b9e73a6b00ca9fe89a23",
+        "speech_matcha_acoustic_dynq__performance__k3_t4": "d88e79d3214cf0525ef6db6d7cf803a2041b1e77177af0fdbb9bb77b0321bf7c",
+        "speech_matcha_acoustic_dynq__performance__k3_t8": "369f13dad97ef2b4722c51763ea2dc5f804f070bec957f6e340527367353d8c0"
+      }
+    },
     "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
       "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "e459d7b93da07d03aece54451226d1bc48a428808ecf79614d275299f18334dd",
+      "config_sha256": "372abe7ea51f742f171fe778abe2340edbf2799ae174c1969d21b5779e43e079",
       "case_keys": {
         "speech_qwen3_asr_0.6b_encoder_backend_dynq__accuracy__k3_t8": "9519f35c388800930336d8c3557278a93384d564649fb6e131e820e441e52794",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t1": "609345df8904d857bf2c70e1e1d1a2a760c694568fe4b345235197f0f77b3bf3",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t4": "ef400eb23c9bfd62249cc1c6af02ae67e4beba064f74638faf02d223d2a43149",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t8": "32bc9fa228c85b7a5a6ee0548764804f9d36beb3c6e8eb7e77e9ddbeb48e8fca"
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t1": "2729f5c7e969170fa266b255396b36e2dc7014387a30287d44b9bac8e4cdeb74",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t4": "e8cf8f5a611d1605415a249e5284a282ba8e05ef9f161c1e0325a7d1dd1668fa",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t8": "f79b6e8adf528319b1cc36e369ca79cdd82e294a29b359f58ea22ad3051df196"
       }
     },
     "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
       "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "00f2cdfe14673cd9ee42877834d82d08aa9426c6c78f482923befa3dfc7dcaa1",
+      "config_sha256": "5f2ae9d9ffc7359789b2833008faf17990d556fed47979eab94ca921e35ca5fe",
       "case_keys": {
         "speech_qwen3_asr_0.6b_encoder_frontend_dynq__accuracy__k3_t8": "251cb73783f9554113317414c2cd42ac56260af3f0c91a408b746651601dfa55",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t1": "683ee44fc107bfc69eaf52d68413a8a966ba5f09b05b461391ddd9207d2be26c",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t4": "d228ace9127bfc4d052ad1949ac44ef6a427476b85f8cd20a4f03e4e8e410ace",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t8": "9d2667bf6080181c59d96ffbbe693ede0dcebdccff45bafa85bc08aafbff029d"
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t1": "bacf4d373065ad24cdf48b1169955854c14af61d424b506a8a3aad766934b99f",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t4": "d056739e2e133ee6499e0190a700d42e693f2d97462555885a129406d4d32772",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t8": "09962f06542440cb1b673bac60ceb0148972f09288291f245cc783c5ec4dcbc3"
+      }
+    },
+    "speech_sensevoice_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
+      "model_path": "speech/sensevoice/dynq/model_quant_optimized.onnx",
+      "data_type": "dynq",
+      "config_sha256": "c73d116a9b5122d1ff4e1c0c44d488eb703f623c1d12046367481c39dbd6975d",
+      "case_keys": {
+        "speech_sensevoice_dynq__accuracy__k1_t4": "59fc4890608e1af73f99aadb8c953ad8becde75feb550f12bf4d61c631baabb2",
+        "speech_sensevoice_dynq__accuracy__k3_t2": "b1355c68819392bc545a9d40081d28f4b7ac83a193e12be8c3cc3777a74b277d",
+        "speech_sensevoice_dynq__accuracy__k3_t4": "a989465f3ce609f722e3bae94b36c4fdace2272743168d1c57f04b6b096c7b9d",
+        "speech_sensevoice_dynq__accuracy__k3_t8": "f64c00b64eca7069c7240ad489c2d4b0c5149941fc7a3fabfae1a4c4a754336e",
+        "speech_sensevoice_dynq__performance__k1_t4": "518186495429309e6e78bb0d549ea090c905a7887df79cacc60caaa41869c96f",
+        "speech_sensevoice_dynq__performance__k3_t2": "6265bba203148cdcac91fb4d7fe5018ef89dfff690303185d5eb5a2d96af3850",
+        "speech_sensevoice_dynq__performance__k3_t4": "d32b2b0e6d97e9c578606602ff9fc14f45b931ce241d74e0a06d88211e6e8fe0",
+        "speech_sensevoice_dynq__performance__k3_t8": "1f77ef47b8d1eab6dde0c4ba675f787af7c5b27bd8bb9dee2d648e53840d3753"
       }
     },
     "squeezenet1.0_fp16": {
