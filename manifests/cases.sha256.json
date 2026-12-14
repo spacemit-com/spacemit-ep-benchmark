@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "1e77e1f8eeeb5aff51b37903c5974ec7f0ab10bd93ad7e273d98ce079e001e0c",
+  "cases_sha256": "2cf42fe824dfc13fbd89966b4e7cb28769ad83f6caa03ed59093aa61b89423ea",
   "model_count": 139,
   "case_count": {
     "accuracy": 384,
@@ -40,7 +40,7 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.3.json",
-      "sha256": "33a90757ba0b6a36be8046ae4c88b307d8e4222859ce010ece6f9c523194861f",
+      "sha256": "3ea8ad66188ca0fc88ddafba696b2a1f432c1d05814fce9664115928deb1543b",
       "model_count": 23
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
-      "sha256": "d5841b53229d6f161ea6c90220810a4d3c0ebbd8b058832b5cde026d7532e7ff",
+      "sha256": "00c866e4c0b293a2fa026fabc05afd6fbc5520488384d8fcdc8ba3942bf2722b",
       "model_count": 19
     }
   ],
@@ -69,10 +69,10 @@
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "b428d3b4df999cbae71d5c12c7acc446986dc9b94f54efdca90f27eea1ebbb14",
+      "config_sha256": "362d13ce5f0c98e5f1e8fc635531a91a2438de2cedb0872b8d75ddfe485c39d9",
       "case_keys": {
-        "action_stgcn_dynq__accuracy__k1_t4": "bdd91dee2b205030c5fd2e5a274be6c56dc2e65519474483fb2be5728213f251",
-        "action_stgcn_dynq__accuracy__k3_t8": "b3dc5a4574b64866f881a1041ad829f412b1235e869afb8d36e7471b19d2c5f8",
+        "action_stgcn_dynq__accuracy__k1_t4": "be563e3d281261cc04729056ebfa7f2985852545efc899ea884dd9b7d784ba47",
+        "action_stgcn_dynq__accuracy__k3_t8": "fab975bb09c959255b39250a51333df316c7daa2ffba4f22510d1c5cb98a4dac",
         "action_stgcn_dynq__performance__k1_t1": "72f92c2a176b9334ad502b421bc0029dabd33eeb2c22dc83bf3b7366b06097be",
         "action_stgcn_dynq__performance__k1_t4": "2c20012d80289dbdc0cd818306d21ebda1ded44072bb58771034266faecc3933",
         "action_stgcn_dynq__performance__k3_t1": "d8bc5db191758b21f31d19d6c2fbb0d263d35bf7fac0f6c7d04987875afb56de",
@@ -129,10 +129,10 @@
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
       "model_path": "detection/centerpoint/dynq/centerpoint.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "382cbeb947b0724e6540347baf3dd42a64af561ffa4114eedd9f03989082cd5e",
+      "config_sha256": "4d3178142b3049ba0738d432e49c169b6f827fd5edb3dab1c0ac9bb831662d34",
       "case_keys": {
-        "detection_centerpoint_dynq__accuracy__k1_t4": "b05f210b231080cd7f045cf0425342a8744fbee1a6d66aaa89fb1a0b4cf9e677",
-        "detection_centerpoint_dynq__accuracy__k3_t8": "bcfb6f2e5da2bea58d9ea4b563bbaa1f89787c2fd5788585b0e096a8d4d4fd9d",
+        "detection_centerpoint_dynq__accuracy__k1_t4": "2f205b54b0d19003f969b549a44cd5298682b9c3d7c16a883de95fe72ac66bbf",
+        "detection_centerpoint_dynq__accuracy__k3_t8": "db0e57e85e8bd8b28f9166e6b22fd92e5ec681cde1e8270d5ef229292bf0d873",
         "detection_centerpoint_dynq__performance__k1_t1": "e359bcadb8e94806bbe7ab5dcb476a81062c527f01eb181d6dbde340f2cf8721",
         "detection_centerpoint_dynq__performance__k1_t4": "afbda6d41e81378bfefb29f306e7f19ed69f339ed96ac4a6f35badc84b193ad8",
         "detection_centerpoint_dynq__performance__k3_t1": "4c9df0c6c925732f9269086e60f729136621f11880a1c8c4bb4d8e65c081f08c",
@@ -1334,9 +1334,9 @@
       "source_file": "cases/ci_test_spacemit_ort_cases.3.json",
       "model_path": "classification/mnasnet1_0/int8/mnasnet1_0.q.onnx",
       "data_type": "int8",
-      "config_sha256": "4b6de6475dcb632e95d1aa2a4aa4086dca936040bced95897325fbe423d4e39f",
+      "config_sha256": "a6b2cf2c2a7d73550658918f0e03c879c5b5c82a2f638242a190bad9c8fa67fa",
       "case_keys": {
-        "mnasnet1_0_int8__accuracy__k1_t4": "7006177bb48f57942d549ac604016fb3d9f6cba26ea369847a677a7a48517d29",
+        "mnasnet1_0_int8__accuracy__k1_t4": "671726088b206f2a8330460b7b639c950801e046d13abe3a628f1b3fa99b8fc7",
         "mnasnet1_0_int8__accuracy__k3_t8": "a5dc55c865c97577a74930323bb8397b4adf1812c5a45c7faed399d6edb0b89e",
         "mnasnet1_0_int8__performance__k1_t1": "4224adcf6b0d2e201d6a7469837cea34ce3625845c1101eac008787536e8241c",
         "mnasnet1_0_int8__performance__k1_t4": "91af395eaf2e4704b97aad9ae1d5c9ffb0db68283efedea0a7e6e7b8f2bf2359",
