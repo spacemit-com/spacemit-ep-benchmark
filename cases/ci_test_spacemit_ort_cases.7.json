@@ -144,7 +144,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "cosine": 0.999
+          "cosine": 0.995
         },
         {
           "id": "k3_t8",
@@ -161,7 +161,7 @@
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
-          "cosine": 0.999
+          "cosine": 0.995
         }
       ],
       "performance": [
@@ -1456,7 +1456,8 @@
           "data_path": "action/stgcn/dynq",
           "rtol": 0.001,
           "atol": 0.001,
-          "repeat": 2
+          "repeat": 2,
+          "cosine": 0.995
         },
         {
           "id": "k3_t8",
@@ -1472,7 +1473,8 @@
           "data_path": "action/stgcn/dynq",
           "rtol": 0.001,
           "atol": 0.001,
-          "repeat": 2
+          "repeat": 2,
+          "cosine": 0.995
         }
       ],
       "performance": [

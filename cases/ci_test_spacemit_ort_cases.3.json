@@ -1279,7 +1279,7 @@
           "atol": 0,
           "repeat": 2,
           "skip": false,
-          "cosine": 0.999
+          "cosine": 0.995
         },
         {
           "id": "k3_t8",

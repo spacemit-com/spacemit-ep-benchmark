@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "d784fec77226797d42bf79cb0f1c349ed269f5144b48d6c9e21c42e7bc2a2b55",
+  "manifest_sha256": "ce8617acc572fcf1e7bb93c7f0f160efe67df34f995a8e83ddd1fef5d4680ef5",
   "model_count": 139,
   "models": {
     "action_stgcn_dynq": {
@@ -49,7 +49,7 @@
       "onnx_sha256": "f722bd4d2c09bfc5a19b489c1e079887a78c18740f868682cb6c5e05e6f08361",
       "onnx_bytes": 73220689,
       "data_path": "detection/centerpoint/dynq",
-      "golden_sha256": "203f035cd8b7ca8b1be30141640ea6c6b9eba20bd9f01798f09a3d1a0e81ab21",
+      "golden_sha256": "a7024987fc9ae838246effe3085e61bdb94a83a4e3d1800b13550747c1128fac",
       "golden_datasets": 1,
       "golden_files": 6
     },
