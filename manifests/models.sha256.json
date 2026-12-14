@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "ce8617acc572fcf1e7bb93c7f0f160efe67df34f995a8e83ddd1fef5d4680ef5",
+  "manifest_sha256": "177b6fdd84dcf29cc5cf07f0302ab2669a763c87bc314d74f7e001ae5cb0a6d6",
   "model_count": 139,
   "models": {
     "action_stgcn_dynq": {
@@ -329,7 +329,7 @@
       "onnx_sha256": "b8e7ef66eeb25703c0a858ca3a8ee31dbf550dd99da0ff2479453fa5e455c56e",
       "onnx_bytes": 5466836,
       "data_path": "detection/yolov5n/fp16",
-      "golden_sha256": "c2f9d9b616372088dced7f3565ae9e2e9b06079d99792690d61ccb473e65fd82",
+      "golden_sha256": "0bc340e7fb1629a19f969a4474695d09bb0bd2ee77fac3ba4555aead574e7ee8",
       "golden_datasets": 5,
       "golden_files": 20,
       "bundles": {
