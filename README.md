@@ -54,6 +54,18 @@ Qwen3-ASR 前端由 ORT 从五个同形状的 log-Mel 样本中取输入，后�
 - modelzoo 已存在该 bundle 时，`skip: false`，`manifests/models.sha256.json` 记录其 `bundle_sha256` 并由 `validate.py` 校验存在性；
 - modelzoo 暂缺该 bundle 时，`skip: true`（附 `skip_reason`）；当测试时显式启用或 `bundle_path` 目录不存在时，由 `test/ci_test` 通过 `--epc-cli` 从 `model_path` 现编现测。
 
+`epc_mlir` 精度用例覆盖 ResNet18、ResNet50、MobileNetV2 和 EfficientNet-B0 的 FP32、FP16 变体，
+以及 YOLOv5n FP16。K1 为一线程和四线程，K3 为四线程和八线程。K3 的 ViT-B/16 FP16 两档用例默认跳过，
+因为 MLIR 参考流水线在 `test_case_4` 上的余弦相似度为 0.99875，低于 0.999。
+这些用例运行时从 ONNX 现编。调用
+`spacemit-ep/test/ci_test/ci_accuracy_test.py --backend epc_mlir` 时按板型传 `--target k1` 或 `--target k3`，并通过
+`--epc-cli` 指定启用了 `--with-spine-mlir` 的 x86_64 编译工具。板端运行包需包含 `epc_test_runner`。
+
+上述六个模型的 FP16 变体均有 `epc_mlir` 性能用例，K1 为一线程和四线程，K3 为四线程和八线程。使用
+`spacemit-ep/test/ci_test/ci_perf_test.py --backend epc_mlir`，按板型传 `--target k1` 或 `--target k3`，提供同样的
+`--epc-cli` 和包含 `epc_model_runner` 的板端运行包。每个配置预热 10 次，计时 5 次，
+采集 1 轮。ViT-B/16 FP16 的性能用例独立启用，每轮超时在 K1 为 7200 秒，在 K3 为 2400 秒。
+
 ## 常用命令
 
 ### 1. 修改用例后更新 SHA-256 清单
