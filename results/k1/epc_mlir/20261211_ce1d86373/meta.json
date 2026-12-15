@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ep_commit": "ce1d8637393fc1f6dd632883aa3f5777228e60e6",
+  "ep_branch_or_tag": "agent/test/epc-mlir-resnet50",
+  "ep_commit_date": "2026-12-10T17:47:11+08:00",
+  "run_date": "2026-12-11T02:35:31Z",
+  "target": "k1",
+  "os": "linux",
+  "backend": "epc_mlir",
+  "board": {
+    "host": "k1-dev-002",
+    "model": "spacemit k1-x MUSE-Pi board",
+    "os_distro": "Bianbu 2.2",
+    "kernel": "6.6.63",
+    "gp_clock_mhz": null,
+    "ai_clock_mhz": null
+  },
+  "deps": {
+    "onnxruntime": "1.31.1+spacemit.a0",
+    "spine_runtime": "0.7.2-16-g9de19b5",
+    "spine_kernel": "a0ea37ba4572"
+  },
+  "cases_sha256": "c0f7f0741301583ad2a60bcc52e0ccddacf93ca713a3ef085e1e9fba8311b94e",
+  "models_manifest_sha256": "d33ebf2e8fce5d597d0fe6454164d4ab8c0f286233ee3ca12b46e4351d63f7ae",
+  "summary": {
+    "planned": 4,
+    "passed": 4,
+    "warned": 0,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "accuracy_summary": null,
+  "artifact_ref": ""
+}
