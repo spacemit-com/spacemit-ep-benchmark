@@ -1,0 +1,94 @@
+name: CI
+
+# Mirrors the GitLab pipeline in .gitlab-ci.yml:
+#   check - validate cases/manifests, run the dashboard tests, build the
+#           offline dashboard and upload it as an artifact (every push and PR)
+#   pages - publish the same dashboard to GitHub Pages (push to main only)
+#
+# GitHub Pages needs a public repository on the free organisation plan, so the
+# pages job is gated on the PAGES_ENABLED repository variable. Set it to "true"
+# after enabling Pages (Settings -> Pages -> Source: GitHub Actions).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate cases, manifests and dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # The scripts import only the standard library, so there is no
+      # dependency install step.
+      - name: Validate cases and manifests
+        run: python3 scripts/validate.py
+
+      - name: Run dashboard tests
+        run: python3 -m unittest discover -s tests -p test_build_pages.py -v
+
+      - name: Build dashboard
+        run: python3 scripts/build_pages.py
+
+      # The page is one self-contained HTML file; upload it so it can be
+      # downloaded and opened offline.
+      - name: Upload dashboard
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-dashboard
+          path: public/index.html
+          if-no-files-found: error
+
+  pages:
+    name: Publish dashboard to GitHub Pages
+    if: github.event_name != 'pull_request' && vars.PAGES_ENABLED == 'true'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build dashboard
+        run: python3 scripts/build_pages.py
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
