@@ -375,7 +375,7 @@
       ]
     },
     "segmentation_mobilesam_decoder_points2_fp16": {
-      "model_path": "segmentation/mobilesam_decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
+      "model_path": "segmentation/mobilesam/decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
       "data_type": "fp16",
       "skip": false,
       "accuracy": [
@@ -390,7 +390,7 @@
             "recent-model-fixes",
             "mr-170"
           ],
-          "data_path": "segmentation/mobilesam_decoder_points2/fp16",
+          "data_path": "segmentation/mobilesam/decoder_points2/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -407,7 +407,7 @@
             "recent-model-fixes",
             "mr-170"
           ],
-          "data_path": "segmentation/mobilesam_decoder_points2/fp16",
+          "data_path": "segmentation/mobilesam/decoder_points2/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -1792,7 +1792,7 @@
       ]
     },
     "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
-      "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
       "data_type": "dynq",
       "skip": false,
       "accuracy": [
@@ -1808,7 +1808,7 @@
             "qwen3-asr",
             "mr-291"
           ],
-          "data_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq",
+          "data_path": "speech/qwen3_asr_0.6b/encoder_frontend/dynq",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -1870,7 +1870,7 @@
       ]
     },
     "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
-      "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
       "data_type": "dynq",
       "skip": false,
       "accuracy": [
@@ -1886,7 +1886,7 @@
             "qwen3-asr",
             "mr-291"
           ],
-          "data_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq",
+          "data_path": "speech/qwen3_asr_0.6b/encoder_backend/dynq",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
