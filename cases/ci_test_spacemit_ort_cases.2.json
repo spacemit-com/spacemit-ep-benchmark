@@ -487,7 +487,7 @@
       ]
     },
     "avtrack_deit_depth6_fp16": {
-      "model_path": "classification/avtrack_deit_depth6/fp16/avtrack_deit_depth6.fp16.onnx",
+      "model_path": "tracking/avtrack_deit_depth6/fp16/avtrack_deit_depth6.fp16.onnx",
       "data_type": "fp16",
       "skip": false,
       "accuracy": [
@@ -498,7 +498,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/avtrack_deit_depth6/fp16",
+          "data_path": "tracking/avtrack_deit_depth6/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -512,7 +512,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/avtrack_deit_depth6/fp16",
+          "data_path": "tracking/avtrack_deit_depth6/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -584,7 +584,7 @@
       ]
     },
     "lightglue_fp16": {
-      "model_path": "classification/lightglue/fp16/lightglue.fp16.onnx",
+      "model_path": "matching/lightglue/fp16/lightglue.fp16.onnx",
       "data_type": "fp16",
       "skip": false,
       "accuracy": [
@@ -595,7 +595,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/lightglue/fp16",
+          "data_path": "matching/lightglue/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -609,7 +609,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/lightglue/fp16",
+          "data_path": "matching/lightglue/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -681,7 +681,7 @@
       ]
     },
     "mixformer_v2_fp16": {
-      "model_path": "classification/mixformer_v2/fp16/mixformer_v2.fp16.onnx",
+      "model_path": "tracking/mixformer_v2/fp16/mixformer_v2.fp16.onnx",
       "data_type": "fp16",
       "skip": false,
       "accuracy": [
@@ -692,7 +692,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/mixformer_v2/fp16",
+          "data_path": "tracking/mixformer_v2/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -706,7 +706,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/mixformer_v2/fp16",
+          "data_path": "tracking/mixformer_v2/fp16",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
