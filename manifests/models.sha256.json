@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "177b6fdd84dcf29cc5cf07f0302ab2669a763c87bc314d74f7e001ae5cb0a6d6",
+  "manifest_sha256": "d45c5a60f58c207b7159293180db488c6c49280b360c1c6ceb9e616f8b311fc4",
   "model_count": 139,
   "models": {
     "action_stgcn_dynq": {
@@ -1494,11 +1494,11 @@
       "golden_files": 2
     },
     "segmentation_mobilesam_decoder_points2_fp16": {
-      "model_path": "segmentation/mobilesam_decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
+      "model_path": "segmentation/mobilesam/decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
       "data_type": "fp16",
       "onnx_sha256": "e05fe88e43f6a89e32b84ba7d7ce406bdba01e1ee41e498cafdccd830ed8c2b8",
       "onnx_bytes": 8688628,
-      "data_path": "segmentation/mobilesam_decoder_points2/fp16",
+      "data_path": "segmentation/mobilesam/decoder_points2/fp16",
       "golden_sha256": "1728a3b6a7a7acce17f2069d547b7ff0a3fd2a900fdd746024b1d7b5a734382c",
       "golden_datasets": 2,
       "golden_files": 14
@@ -1614,21 +1614,21 @@
       "golden_files": 45
     },
     "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
-      "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
       "data_type": "dynq",
       "onnx_sha256": "6b2f1ba0887d323a6b4e0bca9f53df3186e3c4087e4471e17f02512dcac65fdc",
       "onnx_bytes": 176861927,
-      "data_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq",
+      "data_path": "speech/qwen3_asr_0.6b/encoder_backend/dynq",
       "golden_sha256": "76bcc37af83b9a8d504935903f75b5108d4495b472338cbecb3b19663b9267f6",
       "golden_datasets": 5,
       "golden_files": 25
     },
     "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
-      "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
       "data_type": "dynq",
       "onnx_sha256": "d158d11928ef8a21987862b144b6856a7c6e609613b36602792f64616f8fab48",
       "onnx_bytes": 11099295,
-      "data_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq",
+      "data_path": "speech/qwen3_asr_0.6b/encoder_frontend/dynq",
       "golden_sha256": "8a01741f3d45d6f76df950ba44ed37b8f774e6302b6f1e3545424205439c20bb",
       "golden_datasets": 5,
       "golden_files": 15

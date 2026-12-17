@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "816679ce075f345ffa2933a969240b451d478d340ad2f6c5ecfaebbc87263d3f",
+  "cases_sha256": "cdf8afd482297ee797931f9c7a0d601960f398f26ffb3b6df670bd22a57e79fb",
   "model_count": 139,
   "case_count": {
     "accuracy": 422,
@@ -64,7 +64,7 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
-      "sha256": "00c866e4c0b293a2fa026fabc05afd6fbc5520488384d8fcdc8ba3942bf2722b",
+      "sha256": "17a737ce70fff2309b604d692c5c08f83bb5ca292fbc743014b9c7160c74c075",
       "model_count": 19
     }
   ],
@@ -1910,17 +1910,17 @@
     },
     "segmentation_mobilesam_decoder_points2_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
-      "model_path": "segmentation/mobilesam_decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
+      "model_path": "segmentation/mobilesam/decoder_points2/fp16/mobilesam_decoder_sim.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "f207e383812be2b1813a6dd2a2ac460719fc99b432ee5664f0882a0e9e36d9f2",
+      "config_sha256": "27177bc7eb9fcd801b8d4b872c23272d099160b2179c72b6c2488e5267dc07c2",
       "case_keys": {
-        "segmentation_mobilesam_decoder_points2_fp16__accuracy__k1_t4": "587944ea5ed9b07d4ef4a4dd71abb667c4d991f97427b5b47f660cf9a2fd87ec",
-        "segmentation_mobilesam_decoder_points2_fp16__accuracy__k3_t8": "d993a4146c67324e48d1a4a7fd1b6dec1ebbd459c0abca42fac76081d1a6ef7a",
-        "segmentation_mobilesam_decoder_points2_fp16__performance__k1_t1": "62fb2c1b143efdecb2ff37b2e693606b05dba75a417275ba9ed48f7ed98b47dd",
-        "segmentation_mobilesam_decoder_points2_fp16__performance__k1_t4": "10900f89191d7490932cf0318efa9cd294b88e3974a8beaed0d6642668e513b0",
-        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t1": "67d076ab024323a65a08de62e03879d1df5f6d16f0e0277a4f4b738b46ec9709",
-        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t4": "a91735aad24100a522dea0879134098ac2e0b0b8547293425d8b04dc4ae48b3d",
-        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t8": "bcdcdeea1c812ec6259178499ecb4769d93154479f1bcf21e33c3b6313313137"
+        "segmentation_mobilesam_decoder_points2_fp16__accuracy__k1_t4": "a249bfacb1b077f66a42213a293e1fd1681dccb055aa01459027f044633c17d6",
+        "segmentation_mobilesam_decoder_points2_fp16__accuracy__k3_t8": "a18fc8c920631c8cea046dfa26cb630272f014ba44002e482e140a90c7734e71",
+        "segmentation_mobilesam_decoder_points2_fp16__performance__k1_t1": "5ce9f000d02243a7e7ff402c2bf916a7f220045d28abdd24a87b68de85d46d44",
+        "segmentation_mobilesam_decoder_points2_fp16__performance__k1_t4": "1c0c67b4b2cd41e96436b9e57c6692f298acad06d24b40b0d5d7f32f57ed18c7",
+        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t1": "3cfca43a0ad9fda7e2640ba8b3e12372e8c169be80b93a6724cd2b0cc6870ef1",
+        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t4": "b8654dde4846234c42449a1b5400efe958ebd35e896cecefeaef8fd54a06994a",
+        "segmentation_mobilesam_decoder_points2_fp16__performance__k3_t8": "d72caa64013cfa693a664a1854151f6f5bf93c3a0d6c267fcf80fc7b1c026cb2"
       }
     },
     "segmentation_yoloe_v8s_seg_dynq": {
@@ -2091,26 +2091,26 @@
     },
     "speech_qwen3_asr_0.6b_encoder_backend_dynq": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
-      "model_path": "speech/qwen3_asr_0.6b_encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_backend/dynq/qwen3_asr_0.6b_encoder_backend.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "372abe7ea51f742f171fe778abe2340edbf2799ae174c1969d21b5779e43e079",
+      "config_sha256": "1b8393fde3cf8a1e0a3fe836caa2be579525ed9439cbc5adacaa8dd928d60fea",
       "case_keys": {
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__accuracy__k3_t8": "9519f35c388800930336d8c3557278a93384d564649fb6e131e820e441e52794",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t1": "2729f5c7e969170fa266b255396b36e2dc7014387a30287d44b9bac8e4cdeb74",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t4": "e8cf8f5a611d1605415a249e5284a282ba8e05ef9f161c1e0325a7d1dd1668fa",
-        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t8": "f79b6e8adf528319b1cc36e369ca79cdd82e294a29b359f58ea22ad3051df196"
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__accuracy__k3_t8": "ab9839a97ce72d688d108e357359e9537d9a449e1f73b02d4d456663388f4e68",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t1": "8e4b4497d196f737bb54ab450a0a0f71c1f062330cea959e81e706685fc77504",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t4": "9a62127c2541425a135dcaddbd8e67ebd1af7b8eabc3670420fc1f4957b3444d",
+        "speech_qwen3_asr_0.6b_encoder_backend_dynq__performance__k3_t8": "94fccf626b79998746de0673f2e260b54b1d5e8f87db7931d7cb704ab68ff50c"
       }
     },
     "speech_qwen3_asr_0.6b_encoder_frontend_dynq": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
-      "model_path": "speech/qwen3_asr_0.6b_encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
+      "model_path": "speech/qwen3_asr_0.6b/encoder_frontend/dynq/qwen3_asr_0.6b_encoder_frontend.dynq.onnx",
       "data_type": "dynq",
-      "config_sha256": "5f2ae9d9ffc7359789b2833008faf17990d556fed47979eab94ca921e35ca5fe",
+      "config_sha256": "084e7f616e642c74426922cabd82aa1bb2d792f3bd36a4c499b4cc335b75d00a",
       "case_keys": {
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__accuracy__k3_t8": "251cb73783f9554113317414c2cd42ac56260af3f0c91a408b746651601dfa55",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t1": "bacf4d373065ad24cdf48b1169955854c14af61d424b506a8a3aad766934b99f",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t4": "d056739e2e133ee6499e0190a700d42e693f2d97462555885a129406d4d32772",
-        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t8": "09962f06542440cb1b673bac60ceb0148972f09288291f245cc783c5ec4dcbc3"
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__accuracy__k3_t8": "20983d5ffcc07686935f78ccef382edeb61bf15e2a68c558c3b0f3f7aa16357f",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t1": "8ac577c2d2e071829a414c2a169a47ca1a27ae0e2ca14e80d7b691d9ae31cbdc",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t4": "d9e1c9e44d086272c6fba8571c41a17e8e7f33b3a8634828e0f5cd08f6c8538c",
+        "speech_qwen3_asr_0.6b_encoder_frontend_dynq__performance__k3_t8": "1ecc9e62d881b6159b199e63fcf7b66031430ca599fee3ca504e1742435298de"
       }
     },
     "speech_sensevoice_dynq": {

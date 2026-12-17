@@ -33,6 +33,34 @@ spacemit-ep-benchmark/
     └── compare_commits.py                  # 对比两个 commit 或两个 backend 的性能差异
 ```
 
+## Modelzoo 模型目录
+
+`model_path`、`data_path` 和 `bundle_path` 相对 `MODELZOO_ROOT`。单个模型沿用
+`<任务>/<模型族>/<精度>/`。同一模型的多个组件或需要独立管理的输入变体，可在精度前增加一层目录。
+
+```text
+speech/qwen3_asr_0.6b/
+├── encoder_frontend/dynq/
+│   ├── qwen3_asr_0.6b_encoder_frontend.dynq.onnx
+│   └── test_case_0/ … test_case_4/
+└── encoder_backend/dynq/
+    ├── qwen3_asr_0.6b_encoder_backend.dynq.onnx
+    └── test_case_0/ … test_case_4/
+
+segmentation/mobilesam/
+├── decoder_dynamic/fp16/
+│   └── mobilesam_decoder_sim.fp16.onnx
+└── decoder_points2/fp16/
+    ├── mobilesam_decoder_sim.fp16.onnx
+    └── test_case_0/ … test_case_1/
+```
+
+MobileSAM 的两个 ONNX 文件同名，输入的提示点数量不同。原始模型接受动态点数，仅作来源留存。
+基准用例 `segmentation_mobilesam_decoder_points2_fp16` 使用固定两点版及其配套参考输出。
+
+每个精度目录只放一个 ONNX。迁移目录时保留 `model_id` 和配置 `id`，
+同步更新用例路径和两份 SHA-256 清单。路径参与用例摘要计算，已归档的跑分记录保留原有摘要。
+
 ## 运行模式（`backend`）命名约定
 
 `results/<target>/<backend>/...` 与 `meta.json` 中的 `backend` 显式区分执行模式：
