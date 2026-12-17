@@ -139,3 +139,5 @@ python3 scripts/build_pages.py
 可使用 `--results-dir` 读取其他归档目录，或用 `--output` 指定目标 HTML 文件。
 
 GitLab 会在 MR 流水线中校验归档、运行看板测试并生成 `public/index.html`，可从 `check-dashboard` 作业下载预览。合入默认分支后，`pages` 作业重新校验并发布最新归档。项目成员可从 **Deploy → Pages** 打开站点。
+
+GitHub 镜像的流水线定义在 `.github/workflows/ci.yml`，步骤与 GitLab 相同：`check` 作业在每次 push 和 PR 上校验归档、跑看板测试、生成 `public/index.html` 并作为 `benchmark-dashboard` artifact 上传；`pages` 作业在推送到 `main` 后把同一份页面发布到 GitHub Pages（需要仓库设置 `PAGES_ENABLED` 变量为 `true` 并开启 Pages，私有仓库需相应套餐）。
