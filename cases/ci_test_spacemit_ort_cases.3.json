@@ -293,7 +293,7 @@
       ]
     },
     "arcface_mobilefacenet_int8": {
-      "model_path": "classification/arcface_mobilefacenet/int8/arcface_mobilefacenet_cut.q.onnx",
+      "model_path": "face_recognition/arcface_mobilefacenet/int8/arcface_mobilefacenet_cut.q.onnx",
       "data_type": "int8",
       "skip": false,
       "accuracy": [
@@ -304,7 +304,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/arcface_mobilefacenet/int8",
+          "data_path": "face_recognition/arcface_mobilefacenet/int8",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,
@@ -318,7 +318,7 @@
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
-          "data_path": "classification/arcface_mobilefacenet/int8",
+          "data_path": "face_recognition/arcface_mobilefacenet/int8",
           "rtol": 0,
           "atol": 0,
           "repeat": 2,

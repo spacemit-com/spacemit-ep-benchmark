@@ -2,13 +2,16 @@
 
 `spacemit-ep` 整模型测试集合（cases）、模型/用例 SHA-256 锁定清单以及按 commit 归档的性能/精度基准仓库。
 
+[模型速查](cases/README.md)按任务列出模型来源、输入输出、参数量和单次前向计算量。同一模型的不同精度共用一个条目。
+
 ## 目录结构
 
 ```text
 spacemit-ep-benchmark/
 ├── cases/                                  # 统一测试用例定义（直接兼容 spacemit-ep/test/ci_test）
+│   ├── README.md                            # 模型速查与计算量统计口径
 │   ├── ci_test_spacemit_ort_cases.json     # 入口文件（schema_version: 1）
-│   └── ci_test_spacemit_ort_cases.<N>.json # 数字分片（0 ~ 7，同模型下按 backend 区分 ort_default / epc_tile）
+│   └── ci_test_spacemit_ort_cases.<N>.json # 数字分片（0 ~ 7，同一模型下用 backend 区分执行模式）
 ├── manifests/                              # SHA-256 锁定清单（配置 + 资产分离）
 │   ├── cases.sha256.json                   # 整套 cases_sha256、分片与逐 case 配置摘要
 │   └── models.sha256.json                  # 逐 model_id 对应的 ONNX、golden 与预编译 EPC bundle 摘要
@@ -35,31 +38,11 @@ spacemit-ep-benchmark/
 
 ## Modelzoo 模型目录
 
-`model_path`、`data_path` 和 `bundle_path` 相对 `MODELZOO_ROOT`。单个模型沿用
-`<任务>/<模型族>/<精度>/`。同一模型的多个组件或需要独立管理的输入变体，可在精度前增加一层目录。
+`model_path`、`data_path` 和 `bundle_path` 均相对 `MODELZOO_ROOT`，按 `<任务>/<模型族>/<精度>/` 组织；多组件或独立输入变体可在精度前增加一层目录（`<任务>/<模型族>/<组件或变体>/<精度>/`）。
 
-```text
-speech/qwen3_asr_0.6b/
-├── encoder_frontend/dynq/
-│   ├── qwen3_asr_0.6b_encoder_frontend.dynq.onnx
-│   └── test_case_0/ … test_case_4/
-└── encoder_backend/dynq/
-    ├── qwen3_asr_0.6b_encoder_backend.dynq.onnx
-    └── test_case_0/ … test_case_4/
-
-segmentation/mobilesam/
-├── decoder_dynamic/fp16/
-│   └── mobilesam_decoder_sim.fp16.onnx
-└── decoder_points2/fp16/
-    ├── mobilesam_decoder_sim.fp16.onnx
-    └── test_case_0/ … test_case_1/
-```
-
-MobileSAM 的两个 ONNX 文件同名，输入的提示点数量不同。原始模型接受动态点数，仅作来源留存。
-基准用例 `segmentation_mobilesam_decoder_points2_fp16` 使用固定两点版及其配套参考输出。
-
-每个精度目录只放一个 ONNX。迁移目录时保留 `model_id` 和配置 `id`，
-同步更新用例路径和两份 SHA-256 清单。路径参与用例摘要计算，已归档的跑分记录保留原有摘要。
+- 每个精度目录只放一个 ONNX 文件，同目录存放 `test_case_N/` 样本与可选预编译 EPC bundle。
+- 按 `model_id` 从 `cases/` 读取路径，不要由目录名反推或拼接 ID。
+- 调整目录时保留 `model_id` 和配置 `id`，同步更新用例路径及两份 SHA-256 清单。各任务模型目录见 [模型速查](cases/README.md)。
 
 ## 运行模式（`backend`）命名约定
 
@@ -71,28 +54,8 @@ MobileSAM 的两个 ONNX 文件同名，输入的提示点数量不同。原始�
 | `epc_tile` | AOT EPC（TileCompiler 导出 bundle + `epc_model_runner` / `epc_test_runner`） |
 | `epc_mlir` | AOT EPC（spine_mlir 导出 bundle） |
 
-`ort_default` 性能用例可设置 `use_dataset_inputs: true`，由 `onnxruntime_perf_test` 读取
-ONNX 同目录下 `test_case_N` 中的 TensorProto 输入。`input_shapes` 用于选择匹配的数据集。
-Matcha 声学模型与 SenseVoice 使用各自的 `test_case_0` 计时。
-Qwen3-ASR 前端由 ORT 从五个同形状的 log-Mel 样本中取输入，后端使用长度为 128 的 `test_case_1`。
-四个模型的精度测试各使用五组 NPY 样本。
-运行这些性能用例需要支持 `use_dataset_inputs` 的 `spacemit-ep/test/ci_test`。
-
-`epc_tile` / `epc_mlir` 用例在 `cases/` 中通过 `bundle_path` 指定 modelzoo 中的预编译 bundle 相对路径（例如 `classification/resnet50/fp16/epc_model_k3_t4`）：
-- modelzoo 已存在该 bundle 时，`skip: false`，`manifests/models.sha256.json` 记录其 `bundle_sha256` 并由 `validate.py` 校验存在性；
-- modelzoo 暂缺该 bundle 时，`skip: true`（附 `skip_reason`）；当测试时显式启用或 `bundle_path` 目录不存在时，由 `test/ci_test` 通过 `--epc-cli` 从 `model_path` 现编现测。
-
-`epc_mlir` 精度用例覆盖 ResNet18、ResNet50、MobileNetV2 和 EfficientNet-B0 的 FP32、FP16 变体，
-以及 YOLOv5n FP16。K1 为一线程和四线程，K3 为四线程和八线程。K3 的 ViT-B/16 FP16 两档用例默认跳过，
-因为 MLIR 参考流水线在 `test_case_4` 上的余弦相似度为 0.99875，低于 0.999。
-这些用例运行时从 ONNX 现编。调用
-`spacemit-ep/test/ci_test/ci_accuracy_test.py --backend epc_mlir` 时按板型传 `--target k1` 或 `--target k3`，并通过
-`--epc-cli` 指定启用了 `--with-spine-mlir` 的 x86_64 编译工具。板端运行包需包含 `epc_test_runner`。
-
-上述六个模型的 FP16 变体均有 `epc_mlir` 性能用例，K1 为一线程和四线程，K3 为四线程和八线程。使用
-`spacemit-ep/test/ci_test/ci_perf_test.py --backend epc_mlir`，按板型传 `--target k1` 或 `--target k3`，提供同样的
-`--epc-cli` 和包含 `epc_model_runner` 的板端运行包。每个配置预热 10 次，计时 5 次，
-采集 1 轮。ViT-B/16 FP16 的性能用例独立启用，每轮超时在 K1 为 7200 秒，在 K3 为 2400 秒。
+- **`ort_default` 真实输入**：性能用例可设置 `use_dataset_inputs: true`，由 `onnxruntime_perf_test` 读取 ONNX 同目录下 `test_case_N/` 中的 TensorProto 输入，并通过 `input_shapes` 匹配对应样本；精度用例读取同目录下的 NPY 输入与参考输出。
+- **`epc_tile` / `epc_mlir`**：通过 `bundle_path` 指定 modelzoo 中的预编译 bundle 相对路径；已存在时记录 `bundle_sha256` 并由 `validate.py` 校验，暂缺或需现编时由 `spacemit-ep/test/ci_test` 通过 `--epc-cli` 从 `model_path` 按目标板型实时编译运行。
 
 ## 常用命令
 
