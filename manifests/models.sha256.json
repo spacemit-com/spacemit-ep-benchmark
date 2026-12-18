@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "65859a48c8454e708aca628c90835b56ba38e2e439bac8a485e7533a3c5f7bb5",
+  "manifest_sha256": "02c8048aea3d9dc192f0d750ca4ea37a56f9089c60e6633b93b1a67b8e8074e0",
   "model_count": 144,
   "models": {
     "action_stgcn_dynq": {
@@ -979,7 +979,7 @@
       "onnx_sha256": "2add31b4a88460cf8a84e18acd67db785d99a54453b9f15a51729918b345304b",
       "onnx_bytes": 56790951,
       "data_path": "classification/inception_resnet_v2/int8",
-      "golden_sha256": "65892d0d8f5b7f443171e3bdb1bf62970ddec3597e35249c6cd5eaee0c60845e",
+      "golden_sha256": "1d9d75719c7bc15ce27102123301d5ae64f4e0b6cdca326cb602a91441264b74",
       "golden_datasets": 7,
       "golden_files": 28
     },
@@ -1009,7 +1009,7 @@
       "onnx_sha256": "d471be805309e87f3468316f4a9effe447d4ac254bc526bef1085b21c5121cb0",
       "onnx_bytes": 7128834,
       "data_path": "classification/inception_v1/int8",
-      "golden_sha256": "ee3863fcb15674f7a999f672900c83c6d65c03eb3f7b3fad397b6a19a8d78e99",
+      "golden_sha256": "6ceaf91468f2ecedf44605eabf6125e3a1200c10a6578d5be1ee3d355b6aed51",
       "golden_datasets": 7,
       "golden_files": 28
     },
@@ -1039,7 +1039,7 @@
       "onnx_sha256": "6d591feb05ba26252ea26d7da7f05c7bcd2d246dbfe0a98a26bf79aab1f44033",
       "onnx_bytes": 24088483,
       "data_path": "classification/inception_v3/int8",
-      "golden_sha256": "882e3bdfb8f799dce49641fa73bad0ed81ecb614149dcdfb40702913ab9ea58e",
+      "golden_sha256": "54ef4a48bc479a57de138a1fc38342516e77ee61e61a88d04643fa3659fcaede",
       "golden_datasets": 7,
       "golden_files": 28
     },
@@ -1169,7 +1169,7 @@
       "onnx_sha256": "0dc5e76f9d35e3ac194f170e7d9d89b9946ad355bbd4c5cae3e20e6c20353fbf",
       "onnx_bytes": 4353012,
       "data_path": "classification/mobilenet_v1/int8",
-      "golden_sha256": "1edb1e440c6b52a1a9b6d9be4abf85dd3fefcf3c73032fd1ffec63be904164a6",
+      "golden_sha256": "a33995490593f0411b9f797a5aa9ad84e0013ec6acd692acce0db8cf18181533",
       "golden_datasets": 7,
       "golden_files": 28,
       "bundles": {
@@ -1229,7 +1229,7 @@
       "onnx_sha256": "7191939de896fbfe2df36ff449ef40277efe07441917406c34a822434691ada6",
       "onnx_bytes": 3701631,
       "data_path": "classification/mobilenet_v2/int8",
-      "golden_sha256": "75d58a7ddd3215a70d135f39d0e6f26ef91620e530731153b9fbf78669d6153f",
+      "golden_sha256": "259379b37c63bf3d6af31938f688b8712475c85b75afc636febc25367051c014",
       "golden_datasets": 7,
       "golden_files": 28,
       "bundles": {
