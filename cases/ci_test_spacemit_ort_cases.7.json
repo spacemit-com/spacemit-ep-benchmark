@@ -3292,6 +3292,711 @@
           "samples": 3
         }
       ]
+    },
+    "speech_zipformer_zh_14m_encoder_fp32": {
+      "model_path": "speech/zipformer_zh_14m/encoder/fp32/encoder-epoch-99-avg-1.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              39,
+              80
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              39,
+              80
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              39,
+              80
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_zipformer_zh_14m_decoder_fp32": {
+      "model_path": "speech/zipformer_zh_14m/decoder/fp32/decoder-epoch-99-avg-1.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/decoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/decoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/decoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "y": [
+              1,
+              2
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "y": [
+              1,
+              2
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "y": [
+              1,
+              2
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_zipformer_zh_14m_joiner_fp32": {
+      "model_path": "speech/zipformer_zh_14m/joiner/fp32/joiner-epoch-99-avg-1.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/joiner/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/joiner/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "data_path": "speech/zipformer_zh_14m/joiner/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "encoder_out": [
+              1,
+              320
+            ],
+            "decoder_out": [
+              1,
+              320
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "encoder_out": [
+              1,
+              320
+            ],
+            "decoder_out": [
+              1,
+              320
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "zipformer"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "encoder_out": [
+              1,
+              320
+            ],
+            "decoder_out": [
+              1,
+              320
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_vits_piper_en_us_lessac_medium_fp32": {
+      "model_path": "speech/vits_piper_en_us_lessac_medium/fp32/en_US-lessac-medium.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "data_path": "speech/vits_piper_en_us_lessac_medium/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "data_path": "speech/vits_piper_en_us_lessac_medium/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "data_path": "speech/vits_piper_en_us_lessac_medium/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "input": [
+              1,
+              143
+            ],
+            "input_lengths": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "input": [
+              1,
+              143
+            ],
+            "input_lengths": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "piper"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "input": [
+              1,
+              143
+            ],
+            "input_lengths": [
+              1
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "speech_melotts_dynq": {
+      "model_path": "speech/melotts/dynq/melotts.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "data_path": "speech/melotts/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "data_path": "speech/melotts/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "data_path": "speech/melotts/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k1_t4",
+          "target": "k1",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_lengths": [
+              1
+            ],
+            "tone": [
+              1,
+              16
+            ],
+            "language": [
+              1,
+              16
+            ],
+            "bert": [
+              1,
+              1024,
+              16
+            ],
+            "ja_bert": [
+              1,
+              768,
+              16
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_lengths": [
+              1
+            ],
+            "tone": [
+              1,
+              16
+            ],
+            "language": [
+              1,
+              16
+            ],
+            "bert": [
+              1,
+              1024,
+              16
+            ],
+            "ja_bert": [
+              1,
+              768,
+              16
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "melotts"
+          ],
+          "use_dataset_inputs": true,
+          "input_shapes": {
+            "x": [
+              1,
+              16
+            ],
+            "x_lengths": [
+              1
+            ],
+            "tone": [
+              1,
+              16
+            ],
+            "language": [
+              1,
+              16
+            ],
+            "bert": [
+              1,
+              1024,
+              16
+            ],
+            "ja_bert": [
+              1,
+              768,
+              16
+            ]
+          },
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
     }
   }
 }

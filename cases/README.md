@@ -2,7 +2,7 @@
 
 [图像分类](#图像分类) · [目标跟踪](#目标跟踪) · [特征匹配](#特征匹配) · [人脸识别](#人脸识别) · [情绪识别](#情绪识别) · [目标检测](#目标检测) · [姿态与动作](#姿态与动作) · [图像分割](#图像分割) · [深度估计](#深度估计) · [语音](#语音) · [自然语言理解](#自然语言理解)
 
-[用例入口](ci_test_spacemit_ort_cases.json)及 8 个分片共登记 **66 个模型或独立组件**，对应 144 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Qwen3-ASR 前后端分别统计。
+[用例入口](ci_test_spacemit_ort_cases.json)及 8 个分片共登记 **71 个模型或独立组件**，对应 149 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Qwen3-ASR 和 Zipformer 按组件分别统计。
 
 - **查来源**　点击模型名查看上游模型页、项目或论文。Emotion LSTM 仅能追溯到入库记录。另有 24 项附 **ONNX** 下载链接，已核对内部模型仓库的文件大小与 SHA-1 标识。上游架构相同的权重可能不同，具体导出版本以[模型清单](../manifests/models.sha256.json)的摘要为准。
 - **查用例**　目录名链接到 JSON 分片中该模型的首条定义。跨分片的模型附有第二个链接。输入输出按 ONNX 轴顺序书写，图像通常为 `[批量,通道,高,宽]`，简写尺寸为高 × 宽。
@@ -171,6 +171,13 @@
 | [Qwen3-ASR 1.7B 编码器后端](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`qwen3_asr_1.7b/encoder_backend`](ci_test_spacemit_ort_cases.7.json#L2653) | 307.07 | 79.73 | `hidden_states [1,T,1024]`、`attention_mask [1,1,T,T]` | 音频编码特征 `last_hidden_state [1,T,2048]`（性能默认 `T=128`）。 |
 | [SenseVoice Small](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) | [`sensevoice`](ci_test_spacemit_ort_cases.7.json#L2166) | 234.00 | 25.64 | 语音特征 `x [1,T,560]` 及长度/语种/归一化标记 | CTC 识别分数 `logits`（性能默认 `T=50`）。 |
 | [Matcha-TTS 声学模型](https://huggingface.co/csukuangfj/matcha-icefall-zh-en) | [`matcha_acoustic`](ci_test_spacemit_ort_cases.7.json#L1989) | 32.17 | 8.26 | 符号序列 `x [1,L]`、长度及噪声/时长系数 | 梅尔频谱 `mel [1,80,M]`（性能默认 `L=16`）。 |
+| [Zipformer 中文流式 14M 编码器](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23) | [`zipformer_zh_14m/encoder`](ci_test_spacemit_ort_cases.7.json#L3296) | 8.51 | 0.155 | `x [1,39,80]` 和 35 路流式缓存 | `encoder_out [1,8,320]` 和 35 路更新后的缓存。 |
+| [Zipformer 中文流式 14M 解码器](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23) | [`zipformer_zh_14m/decoder`](ci_test_spacemit_ort_cases.7.json#L3422) | 1.88 | 0.00021 | 两个空白符号 `y [1,2]` | 初始上下文特征 `decoder_out [1,320]`。 |
+| [Zipformer 中文流式 14M 联合网络](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23) | [`zipformer_zh_14m/joiner`](ci_test_spacemit_ort_cases.7.json#L3545) | 1.78 | 0.00354 | 编码器首帧和解码器特征，各为 `[1,320]` | 词表分数 `logit [1,5537]`。 |
+| [Piper Lessac Medium 英文合成](https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium) | [`vits_piper_en_us_lessac_medium`](ci_test_spacemit_ort_cases.7.json#L3680) | 15.65 | 19.26 | 音素 ID `input [1,143]`、长度和 `scales=[0,1,0]` | 22.05 kHz 波形 `output [1,1,1,80128]`。 |
+| [MeloTTS](https://github.com/myshell-ai/MeloTTS)（已有 dynq 导出） | [`melotts`](ci_test_spacemit_ort_cases.7.json#L3812) | 42.16 | 50.82 | 固定 16 个符号、声调、语种、说话人、两路零值 BERT 特征及控制参数 | 波形 `audio [1,1,37376]`。 |
+
+以上 Zipformer、Piper 和 MeloTTS 的精度与性能用例仅运行 `ort_default` 的 K1-T4、K3-T4 和 K3-T8。每个组件独立计时，性能与精度复用同一组输入。Zipformer 使用[上游工作流](https://github.com/k2-fsa/sherpa-onnx/blob/master/.github/workflows/riscv64-spacemit-linux.yaml)所选 `test_wavs/0.wav` 的第二个分块及第一块产生的缓存。Piper 用工作流原句生成音素，两种合成模型都关闭随机噪声。波形长度和计算量对应当前样本。
 
 ## 自然语言理解
 
