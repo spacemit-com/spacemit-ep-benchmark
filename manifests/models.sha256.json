@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "941a3dc5abc45c4a7baaf9334d2382a315ca5d1db396123a26d2ea5f0c05521d",
-  "model_count": 149,
+  "manifest_sha256": "70ada7010d370251d71d06a72f29856edcef978cc5945def53608ec67aeb22fc",
+  "model_count": 157,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -1633,6 +1633,36 @@
       "golden_datasets": 5,
       "golden_files": 10
     },
+    "speech_fun_asr_nano_2512_encoder_backend_dynq": {
+      "model_path": "speech/fun_asr_nano_2512/encoder_backend/dynq/backend.q.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "88fec069dee06266e98a319bd1b27d4a34679e95c432eaf4aa6ded87c5f79556",
+      "onnx_bytes": 12764963,
+      "data_path": "speech/fun_asr_nano_2512/encoder_backend/dynq",
+      "golden_sha256": "d7be9f9f0e1f132c7a010904d48a21e6b76ce1ee8b552f87702bd54084a2b3ff",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "speech_fun_asr_nano_2512_encoder_frontend_dynq": {
+      "model_path": "speech/fun_asr_nano_2512/encoder_frontend/dynq/frontend.q.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "122358356f7301a7ebe2737287e62f51763e8e7603e49cfad23872f4855ea76c",
+      "onnx_bytes": 222890302,
+      "data_path": "speech/fun_asr_nano_2512/encoder_frontend/dynq",
+      "golden_sha256": "e3b06bb2baf4401b70c25dd58aae059224f1bbc3ac8665e3047010ce8108b2bd",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "speech_gemma4_asr_e2b_audio_encoder_dynq": {
+      "model_path": "speech/gemma4_asr_e2b/audio_encoder/dynq/audio_encoder.q.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "2a47afc34cb49c7eac5accd7dafedceaa2a45194426449275f049fe5f4faec30",
+      "onnx_bytes": 296951088,
+      "data_path": "speech/gemma4_asr_e2b/audio_encoder/dynq",
+      "golden_sha256": "8f83ba073f81ddb6d714ee67419c98df9885a3622634724ae7c7de7dd645af0c",
+      "golden_datasets": 5,
+      "golden_files": 30
+    },
     "speech_matcha_acoustic_dynq": {
       "model_path": "speech/matcha_acoustic/dynq/model-steps-3.q.onnx",
       "data_type": "dynq",
@@ -1892,6 +1922,56 @@
       "golden_sha256": "b7da2a07050f91615bc611c6a06b24dfa75b10d8922ed4b695d9bbb63e80ff5e",
       "golden_datasets": 5,
       "golden_files": 10
+    },
+    "vision_encoder_fastvlm_512_fp16": {
+      "model_path": "vision_encoder/fastvlm/512/fp16/fastvlm_vision.f16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "acb5472ebf02eaaad2e435dc1fd0daf8bc5085c01caf55c6f61edcdcba6289d9",
+      "onnx_bytes": 252829238,
+      "data_path": "vision_encoder/fastvlm/512/fp16",
+      "golden_sha256": "e45e2a062e0ee4e56e011b18d7c878af985f05abb71c55e9a170d55e8683299f",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "vision_encoder_qwen3_5_0.8b_384_fp16": {
+      "model_path": "vision_encoder/qwen3_5_0.8b/384/fp16/qwen3_5vl_0.8b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "51b71bdcbb47f0e325dbfde7e1ef54609864ec4f261ee422e5503d6757c6b364",
+      "onnx_bytes": 201460594,
+      "data_path": "vision_encoder/qwen3_5_0.8b/384/fp16",
+      "golden_sha256": "1157e36ef7bcad696dd7bacc42a549084f8dc151ac498eee9fa29e171b207839",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "vision_encoder_qwen3_5_2b_384_fp16": {
+      "model_path": "vision_encoder/qwen3_5_2b/384/fp16/qwen3_5_2b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "72f000ee4079abc1e25f80bab5c2e810fa97b9677914690720c125ae42133bbf",
+      "onnx_bytes": 663319682,
+      "data_path": "vision_encoder/qwen3_5_2b/384/fp16",
+      "golden_sha256": "50bc72478d03abd4f392077d5d17e07561c2d37a0e1b3cc58b7e4061975822f8",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "vision_encoder_qwen3_5_4b_384_fp16": {
+      "model_path": "vision_encoder/qwen3_5_4b/384/fp16/qwen3_5_4b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "37307acc30f5168f51d060cec9ad2467d351fce1084b3cb6a937da7721e99e89",
+      "onnx_bytes": 667515010,
+      "data_path": "vision_encoder/qwen3_5_4b/384/fp16",
+      "golden_sha256": "acca4107d82e20f602093428542c846b0c8256db4d8eda89d48a9ea86cdb5d99",
+      "golden_datasets": 5,
+      "golden_files": 15
+    },
+    "vision_encoder_qwen3_vl_30b_a3b_768_dynq": {
+      "model_path": "vision_encoder/qwen3_vl_30b_a3b/768/dynq/qwen3_vl_vision.q_replaceneg.onnx",
+      "data_type": "dynq",
+      "onnx_sha256": "4ed7a4cfaad6ccd72457f135f696803493dabe6d7462cdbfb32677b6a857af18",
+      "onnx_bytes": 551124689,
+      "data_path": "vision_encoder/qwen3_vl_30b_a3b/768/dynq",
+      "golden_sha256": "8b591b99409ddbbd8322793eb182f84dc4b69d7217433d39cedc1b27d9a3769b",
+      "golden_datasets": 5,
+      "golden_files": 30
     },
     "vit_b_16_fp16": {
       "model_path": "classification/vit_b_16/fp16/vit_b_16.fp16.onnx",
