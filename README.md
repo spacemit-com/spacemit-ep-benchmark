@@ -11,7 +11,7 @@ spacemit-ep-benchmark/
 ├── cases/                                  # 统一测试用例定义（直接兼容 spacemit-ep/test/ci_test）
 │   ├── README.md                            # 模型速查与计算量统计口径
 │   ├── ci_test_spacemit_ort_cases.json     # 入口文件（schema_version: 1）
-│   └── ci_test_spacemit_ort_cases.<N>.json # 数字分片（0 ~ 7，同一模型下用 backend 区分执行模式）
+│   └── ci_test_spacemit_ort_cases.<N>.json # 数字分片（0 ~ 8，同一模型下用 backend 区分执行模式）
 ├── manifests/                              # SHA-256 锁定清单（配置 + 资产分离）
 │   ├── cases.sha256.json                   # 整套 cases_sha256、分片与逐 case 配置摘要
 │   └── models.sha256.json                  # 逐 model_id 对应的 ONNX、golden 与预编译 EPC bundle 摘要

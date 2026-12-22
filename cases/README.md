@@ -1,8 +1,8 @@
 # 基准模型速查
 
-[图像分类](#图像分类) · [目标跟踪](#目标跟踪) · [特征匹配](#特征匹配) · [人脸识别](#人脸识别) · [情绪识别](#情绪识别) · [目标检测](#目标检测) · [姿态与动作](#姿态与动作) · [图像分割](#图像分割) · [深度估计](#深度估计) · [语音](#语音) · [自然语言理解](#自然语言理解)
+[图像分类](#图像分类) · [目标跟踪](#目标跟踪) · [特征匹配](#特征匹配) · [人脸识别](#人脸识别) · [情绪识别](#情绪识别) · [目标检测](#目标检测) · [姿态与动作](#姿态与动作) · [图像分割](#图像分割) · [深度估计](#深度估计) · [视觉编码器](#视觉编码器) · [语音](#语音) · [自然语言理解](#自然语言理解)
 
-[用例入口](ci_test_spacemit_ort_cases.json)及 8 个分片共登记 **71 个模型或独立组件**，对应 149 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Qwen3-ASR 和 Zipformer 按组件分别统计。
+[用例入口](ci_test_spacemit_ort_cases.json)及 9 个分片共登记 **79 个模型或独立组件**，对应 157 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Fun-ASR、Qwen3-ASR 和 Zipformer 按组件分别统计。
 
 - **查来源**　点击模型名查看上游模型页、项目或论文。Emotion LSTM 仅能追溯到入库记录。另有 24 项附 **ONNX** 下载链接，已核对内部模型仓库的文件大小与 SHA-1 标识。上游架构相同的权重可能不同，具体导出版本以[模型清单](../manifests/models.sha256.json)的摘要为准。
 - **查用例**　目录名链接到 JSON 分片中该模型的首条定义。跨分片的模型附有第二个链接。输入输出按 ONNX 轴顺序书写，图像通常为 `[批量,通道,高,宽]`，简写尺寸为高 × 宽。
@@ -159,12 +159,25 @@
 | [Depth Anything 3 Small（DA3 Small）](https://huggingface.co/depth-anything/DA3-SMALL) | [`da3_small`](ci_test_spacemit_ort_cases.7.json#L4) | 24.47 | 52.41 | 单张图像 `image [1,3,280,504]` | 逐像素深度 `depth [1,1,280,504]`。 |
 | LAS2-M（双目视差） | [`las2_m`](ci_test_spacemit_ort_cases.7.json#L2371) | 10.36 | 16.88 | 双目左/右图 `left`、`right [1,3,288,384]`（FP16） | 左图视差 `disp [1,1,288,384]`（FP16）。 |
 
+## 视觉编码器
+
+| 模型与来源 | 目录与用例（`vision_encoder/`） | 参数量 (M) | GFLOPs | 输入 | 输出 |
+|---|---|---:|---:|---|---|
+| [FastVLM 0.5B](https://github.com/apple/ml-fastvlm) | [`fastvlm/512/fp16`](ci_test_spacemit_ort_cases.8.json#L228) | 126.25 | 119.57 | `pixel_values [1,3,512,512]` | `image_embeds [1,64,896]` |
+| [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | [`qwen3_5_0.8b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L319) | 100.60 | 115.06 | `image [1,3,384,384]` | `image_embeds [144,1024]` |
+| [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) | [`qwen3_5_2b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L410) | 331.42 | 389.57 | `image [1,3,384,384]` | `image_embeds [144,2048]` |
+| [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) | [`qwen3_5_4b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L501) | 333.52 | 390.17 | `image [1,3,384,384]` | `image_embeds [144,2560]` |
+| [Qwen3-VL 30B-A3B](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct) | [`qwen3_vl_30b_a3b/768/dynq`](ci_test_spacemit_ort_cases.8.json#L559) | 538.96 | 2704.15 | `image [1,3,768,768]` | `image_embeds` 和 `deepstack_image_embeds_0` 至 `_2`，各为 `[576,2048]` |
+
 ## 语音
 
 下表采用单条样本形状，`T` 表示输入时间步数，`L` 表示输入符号数，`M` 表示输出声学帧数。计算量按性能用例的输入尺寸估算。
 
 | 模型与来源 | 目录与用例（`speech/`） | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
+| [Gemma4 ASR E2B](https://archive.spacemit.com/spacemit-ai/model_zoo/asr/gemma4-asr-E2B-q40.tar.gz) | [`gemma4_asr_e2b/audio_encoder`](ci_test_spacemit_ort_cases.8.json#L617) | 294.79 | 209.95 | `input_features [1,T,128]`、布尔 `input_features_mask [1,T]` | `audio_embeddings [1,U,1536]`、布尔 `audio_token_mask [1,U]`，U 为 T 除以 4 向上取整。 |
+| [Fun-ASR Nano 2512 编码器前端](https://github.com/modelscope/FunASR) | [`fun_asr_nano_2512/encoder_frontend`](ci_test_spacemit_ort_cases.8.json#L116) | 219.04 | 111.15 | `lfr_features [1,T,560]` | `hidden_states [1,T,512]` |
+| [Fun-ASR Nano 2512 编码器后端](https://github.com/modelscope/FunASR) | [`fun_asr_nano_2512/encoder_backend`](ci_test_spacemit_ort_cases.8.json#L4) | 12.61 | 6.40 | `hidden_states [1,T,512]` | `audio_embeddings [1,T,1024]` |
 | [Qwen3-ASR 0.6B 编码器前端](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | [`qwen3_asr_0.6b/encoder_frontend`](ci_test_spacemit_ort_cases.7.json#L1794) | 11.03 | 4.39 | 对数梅尔频谱 `chunk_mel [1,128,100]` | 降采样输出 `chunk_out [1,13,896]`。 |
 | [Qwen3-ASR 0.6B 编码器后端](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | [`qwen3_asr_0.6b/encoder_backend`](ci_test_spacemit_ort_cases.7.json#L1872) | 175.39 | 45.89 | `hidden_states [1,T,896]`、`attention_mask [1,1,T,T]` | 音频编码特征 `last_hidden_state [1,T,1024]`（性能默认 `T=128`）。 |
 | [Qwen3-ASR 1.7B 编码器前端](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [`qwen3_asr_1.7b/encoder_frontend`](ci_test_spacemit_ort_cases.7.json#L2512) | 12.02 | 4.41 | 对数梅尔频谱 `chunk_mel [1,128,100]` | 降采样输出 `chunk_out [1,13,1024]`。 |

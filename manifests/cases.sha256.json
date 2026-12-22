@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "80ad68fa4296ccbde884b5dfe77b4f5ac224b68cb6d5e2a1ffcee2dda3b7b3a1",
-  "model_count": 149,
+  "cases_sha256": "4966e0bdf30367ef6117abf0a2c0aae8a74e278941ec5bdd3a384ae326983d84",
+  "model_count": 157,
   "case_count": {
-    "accuracy": 457,
-    "performance": 852
+    "accuracy": 470,
+    "performance": 873
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 331,
-      "performance": 740
+      "accuracy": 344,
+      "performance": 761
     }
   },
   "files": [
@@ -66,6 +66,11 @@
       "path": "cases/ci_test_spacemit_ort_cases.7.json",
       "sha256": "119f685a32e62e2f44654c38121f5a0cbebdcb191ea7ecb552bb8de3ff88a665",
       "model_count": 29
+    },
+    {
+      "path": "cases/ci_test_spacemit_ort_cases.8.json",
+      "sha256": "3f19ec28f7c69d616b3a74aae04d613dc64b4b0c462b8d7052e140f465abe17e",
+      "model_count": 8
     }
   ],
   "models": {
@@ -2121,6 +2126,43 @@
         "shufflenet_v2_x1_0_int8__performance__k3_t8": "d1bd8a7297158e6e8c74d5d3edd0725d107b05f4e99930602491dcac562fb41d"
       }
     },
+    "speech_fun_asr_nano_2512_encoder_backend_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "speech/fun_asr_nano_2512/encoder_backend/dynq/backend.q.onnx",
+      "data_type": "dynq",
+      "config_sha256": "7089d1cf8bb34344d904d2b0a9340116010a900ced7c3d8fe459c66c4fcfd169",
+      "case_keys": {
+        "speech_fun_asr_nano_2512_encoder_backend_dynq__accuracy__k1_t4": "fbc2b5f4866fa37da4b1a89631cc6db6ca787426ebb6827a42982f7a8bab05cf",
+        "speech_fun_asr_nano_2512_encoder_backend_dynq__accuracy__k3_t8": "684c929d13e4abf5529cf65daa5518376b107c5bec65e1a472ba47963fc9a43a",
+        "speech_fun_asr_nano_2512_encoder_backend_dynq__performance__k1_t4": "7295f213802c99adaa1912ac35dc3fbacc1c8208ab7fb7832a9ebb6fcdda4aed",
+        "speech_fun_asr_nano_2512_encoder_backend_dynq__performance__k3_t4": "7c577189376639c661aa2b2eb9fee8f8a444bd2627c7eb75727ad354500cc0c6",
+        "speech_fun_asr_nano_2512_encoder_backend_dynq__performance__k3_t8": "117f43749fae52864a13e402a0987ab6073341bbebd5ff7f4b5e61ba47a76b47"
+      }
+    },
+    "speech_fun_asr_nano_2512_encoder_frontend_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "speech/fun_asr_nano_2512/encoder_frontend/dynq/frontend.q.onnx",
+      "data_type": "dynq",
+      "config_sha256": "cd39b8e122423c9fb904aec97f33532f2160e649dd5e0f6cc16ec0a38fb82ab0",
+      "case_keys": {
+        "speech_fun_asr_nano_2512_encoder_frontend_dynq__accuracy__k1_t4": "44cc8d6ec449720ba2d44da3ed5252611fdef4ca8c880b16c34ef531e4445d1e",
+        "speech_fun_asr_nano_2512_encoder_frontend_dynq__accuracy__k3_t8": "aa2993480c5cc32aa2b451febe2c02ffc243fed2354e55eb545937b441c87bcd",
+        "speech_fun_asr_nano_2512_encoder_frontend_dynq__performance__k1_t4": "ba5a9dfe5c4d49716914651a04ed2aad72b81e5a97b5eb3219c8ac2170465667",
+        "speech_fun_asr_nano_2512_encoder_frontend_dynq__performance__k3_t4": "8c690f92c2f1492bd1500f7097a8a89bc4955c85178d0c9d530d11411b9d17ce",
+        "speech_fun_asr_nano_2512_encoder_frontend_dynq__performance__k3_t8": "c692b06aaeafd9f371dc31fdc8fec7f3242f980e4a707585659afbd2bca18d3b"
+      }
+    },
+    "speech_gemma4_asr_e2b_audio_encoder_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "speech/gemma4_asr_e2b/audio_encoder/dynq/audio_encoder.q.onnx",
+      "data_type": "dynq",
+      "config_sha256": "6ef704f29251299ee47120019f27f991306bc797b41f9b3b500c2f16c32ef498",
+      "case_keys": {
+        "speech_gemma4_asr_e2b_audio_encoder_dynq__accuracy__k3_t8": "86b04e28619c1b243c7ff349a7b8a5b178a72f6b4e311fa0b0c508086f2d88e0",
+        "speech_gemma4_asr_e2b_audio_encoder_dynq__performance__k3_t4": "37e2b42fdc7f29fb86667c6ae4f4c0dd46e755184915383de38529d6041aef57",
+        "speech_gemma4_asr_e2b_audio_encoder_dynq__performance__k3_t8": "551b853a30348a06ef427887dc12df8542ca276c95e9f15cc14bbf6c38974824"
+      }
+    },
     "speech_matcha_acoustic_dynq": {
       "source_file": "cases/ci_test_spacemit_ort_cases.7.json",
       "model_path": "speech/matcha_acoustic/dynq/model-steps-3.q.onnx",
@@ -2502,6 +2544,67 @@
         "v100_gpu64_5ms_int8__performance__k3_t1": "6ea9069df04d348cb66990c0ced9b7d7b6dd3d327103b4ee5040e710f65ef355",
         "v100_gpu64_5ms_int8__performance__k3_t4": "acad9448f422889a08525c0d097c34baac8b968d1415d6fa09e14c7c1696d08e",
         "v100_gpu64_5ms_int8__performance__k3_t8": "6475df0052d39e1e9faf0bc59e099f6c8a83dc84a139f03eed952440f2d0351c"
+      }
+    },
+    "vision_encoder_fastvlm_512_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/fastvlm/512/fp16/fastvlm_vision.f16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "c455543be65e5dea5957b158661eaf902c28ed0324ac9260b6619a39a31ea5b5",
+      "case_keys": {
+        "vision_encoder_fastvlm_512_fp16__accuracy__k1_t4": "8b16d11c2b5dd5251bc21c2e491a4e654e764a4a0169625da2a168444ff72787",
+        "vision_encoder_fastvlm_512_fp16__accuracy__k3_t8": "1120841195b8790bef282e6641d9daeff8be78015ce398570d7b1878fb080b35",
+        "vision_encoder_fastvlm_512_fp16__performance__k1_t4": "382b3654aba9ddc58fced7ad0f3faff5eeef97b24527f489df4a7a0b1ed61ded",
+        "vision_encoder_fastvlm_512_fp16__performance__k3_t4": "0c4d7c4bb396a10ce85cf8cc9935eafff06c4716b16b156a704d3774372b11ae",
+        "vision_encoder_fastvlm_512_fp16__performance__k3_t8": "c49fefd7525a8ade47d2ad41c32f112483802fbbce4fe0155d87e9d33b0234a5"
+      }
+    },
+    "vision_encoder_qwen3_5_0.8b_384_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/qwen3_5_0.8b/384/fp16/qwen3_5vl_0.8b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "926c1c0b5aa5103f013ea09b9c29141dd5ab5ec573e0356352f5f909a920bb5e",
+      "case_keys": {
+        "vision_encoder_qwen3_5_0.8b_384_fp16__accuracy__k1_t4": "1b3e98b3533d359e64edea382adf8329773015cb8637ed5ab55aa6860e21020c",
+        "vision_encoder_qwen3_5_0.8b_384_fp16__accuracy__k3_t8": "09d5bdb308531468f7267e69106743a4f72d6835510f779e94d159b8dc911e1b",
+        "vision_encoder_qwen3_5_0.8b_384_fp16__performance__k1_t4": "5dfb3fd84ee7ed42c3e3408e1bd42c5e6d953fbff3e2ca2d32a69a8b129fdccd",
+        "vision_encoder_qwen3_5_0.8b_384_fp16__performance__k3_t4": "5600e8e37e6c1d1d03e1e94f2c15c740aace4e35cc95a46563c1babf06beece5",
+        "vision_encoder_qwen3_5_0.8b_384_fp16__performance__k3_t8": "9e9e3aa2d6dc214d3335cb7c5266aed0590710f04e101758591edfda6e927ebc"
+      }
+    },
+    "vision_encoder_qwen3_5_2b_384_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/qwen3_5_2b/384/fp16/qwen3_5_2b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "bd120b55e1579d09a5d8e70ebef89ae09299963fd0981dfb849a85c9ae885d5f",
+      "case_keys": {
+        "vision_encoder_qwen3_5_2b_384_fp16__accuracy__k1_t4": "241b6ecc12c3c89b4c8a96007fd0dfb3ec7029144c7ee3117d106cfb26f5329c",
+        "vision_encoder_qwen3_5_2b_384_fp16__accuracy__k3_t8": "6ecaa528a358f13625cd9d25f324e9ca6bb792c5fe2d860c8bf52c81328bcdcd",
+        "vision_encoder_qwen3_5_2b_384_fp16__performance__k1_t4": "35fe36120e2a0c4d6ba1c40907c9f247f2521ce12b519c1804b2f5a2ec918784",
+        "vision_encoder_qwen3_5_2b_384_fp16__performance__k3_t4": "84ff9cc5650b36ecebd909390a23e3bd1edeae2ddbfed5638413e1088aa16614",
+        "vision_encoder_qwen3_5_2b_384_fp16__performance__k3_t8": "9d519737ee778e75051da78eaebe1b3f9ec84a19d34a1690be6d8141a9e642a1"
+      }
+    },
+    "vision_encoder_qwen3_5_4b_384_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/qwen3_5_4b/384/fp16/qwen3_5_4b-vision-384-op23.f16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "a4ec50bb1a99f221b1b3b31fa74a54d47503ad44654fff5652a53d96cd26313d",
+      "case_keys": {
+        "vision_encoder_qwen3_5_4b_384_fp16__accuracy__k3_t8": "789212d61f9bd5b60a8dfe8bb2c12f72160a5edd809af7dd747363823475a09d",
+        "vision_encoder_qwen3_5_4b_384_fp16__performance__k3_t4": "500c3efb543731ad511d17f077f871976cd7a7b64803859976f294ef945dffb7",
+        "vision_encoder_qwen3_5_4b_384_fp16__performance__k3_t8": "cc3d5aff71ecc2560911431d5cf528a03eb3893a515c9cfc1d1b1521a80eaf06"
+      }
+    },
+    "vision_encoder_qwen3_vl_30b_a3b_768_dynq": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/qwen3_vl_30b_a3b/768/dynq/qwen3_vl_vision.q_replaceneg.onnx",
+      "data_type": "dynq",
+      "config_sha256": "59296c4e172d067582a5aa9628a46d7153022e238fdf8462e580768ed0ecf8d7",
+      "case_keys": {
+        "vision_encoder_qwen3_vl_30b_a3b_768_dynq__accuracy__k3_t8": "7761701d6373ff333a6c8dcf1846ebbab8ba57093e318bdcc5d460a770a6d90e",
+        "vision_encoder_qwen3_vl_30b_a3b_768_dynq__performance__k3_t4": "246865afcd91bd37f15e739cd24c136c57647e664aa255fdb7ffc4c3cf84aa29",
+        "vision_encoder_qwen3_vl_30b_a3b_768_dynq__performance__k3_t8": "f60a2139bf1a021dc63a3b7ca54468e25c64028ba44c646bbf122add81ca7c4b"
       }
     },
     "vit_b_16_fp16": {
