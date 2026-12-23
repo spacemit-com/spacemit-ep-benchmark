@@ -60,7 +60,16 @@
       </section>
 
       <section id="records" class="panel" aria-labelledby="records-title">
-        <div class="section-head"><h2 id="records-title">用例明细</h2><label>归档记录<select id="record"></select></label></div>
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 id="records-title">用例明细</h2>
+            <a id="open-full" class="open-full" target="_blank" rel="noopener noreferrer" hidden>在新窗口打开完整看板 ↗</a>
+          </div>
+          <div class="controls record-pickers">
+            <label>平台 / 后端<select id="record-group"></select></label>
+            <label>归档记录<select id="record"></select></label>
+          </div>
+        </div>
         <details class="metadata">
           <summary>归档与运行环境 <span id="record-meta"></span></summary>
           <dl id="record-fields"></dl>

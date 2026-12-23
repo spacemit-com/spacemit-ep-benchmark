@@ -87,6 +87,25 @@ class DashboardArchiveTest(unittest.TestCase):
             self.assertTrue(page.exists(), "an archived run must be visible through the same local page")
             self.assertIn(sha, page.read_text(encoding="utf-8"))
 
+    def test_built_page_contains_deeplink_and_embed_controls(self):
+        self.archive("a", "2026-05-03T09:00:00Z", [("t4", 10)])
+        output = self.root / "site" / "index.html"
+        result = subprocess.run(
+            [sys.executable, str(BUILDER), "--results-dir", str(self.root / "results"), "--output", str(output)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        html = output.read_text(encoding="utf-8")
+        for token in (
+            'id="record-group"',
+            'id="open-full"',
+            "URLSearchParams",
+            "resolveGroupIndex",
+            "applyLayoutMode",
+            "html.embed",
+        ):
+            self.assertIn(token, html)
+
 
 if __name__ == "__main__":
     unittest.main()

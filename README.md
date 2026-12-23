@@ -137,6 +137,7 @@ python3 scripts/build_pages.py
 - 首页按平台、后端和操作系统分别取时间最新的一次跑分，总结合计性能与精度状态，并列出可比用例中最大的 P50 上升和下降。通过率以对应 CSV 的全部用例为分母，包含跳过项。精度统计来自各运行的 `accuracy.csv`，缺失时显示“未记录”。
 - 历史趋势可切换分组通过率或单个配置的 P50、平均、P90、P95、吞吐量和工作集内存。横轴按跑分时间（UTC）先后等距排列，每个点对应一次归档。单用例曲线仅连接相邻两次都成功、指标有效、用例及模型摘要已知，且模型、用例、Bundle、线程配置、已记录的板型、系统和频率一致的测点。缺失的指标留空。
 - 在用例明细中选择历史归档、切换性能或精度、按模型与状态筛选。性能行的“模型精度”沿用入库时的模型级结果。精度页展示独立的精度用例和诊断信息。
+- 页面支持 URL 参数直达与精简嵌入模式：可用 `?group=k3/ort_default`（或 `k3/epc_tile`、`k1/ort_default`、`k3-x100/ort_default`）、`q=<关键词>`、`suite=performance|accuracy`、`status=PASS`、`metric=p50_latency_ms` 与 `#records` / `#trends` 锚点组合直达对应筛选视图；附加 `embed=1`（可选 `section=records|trends|overview`）可隐藏顶栏用于文档页 `<iframe>` 嵌入。
 
 可使用 `--results-dir` 读取其他归档目录，或用 `--output` 指定目标 HTML 文件。
 

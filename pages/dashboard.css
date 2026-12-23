@@ -62,7 +62,11 @@ tr:last-child td { border-bottom: 0; }
 .group-link:hover, .case-link:hover { text-decoration: underline; }
 tr.selected { background: #eff7f4; }
 .section-head, .plot-head { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.section-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.open-full { font-size: 13px; color: var(--teal); text-decoration: none; font-weight: 600; }
+.open-full:hover { text-decoration: underline; text-underline-offset: 3px; }
 .controls { flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.record-pickers { gap: 10px; }
 .trend-controls { margin: 17px 0 15px; }
 label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; color: var(--muted); font-weight: 600; font-size: 13px; min-width: 0; }
 select, input { max-width: 100%; min-height: 36px; padding: 6px 9px; border: 1px solid #b7c8c7; border-radius: 5px; background: #fff; color: var(--ink); font-size: 14px; }
@@ -122,6 +126,14 @@ figure { background: #f5f9f8; border: 1px solid #d9e4e1; border-radius: 6px; pad
   .trend-controls, .detail-controls { gap: 8px; }
   .trend-controls label:first-child { flex: 1 1 140px; }
   #case-label, .detail-controls label:last-child { flex: 1 1 100%; }
-  #records .section-head label { width: 100%; }
+  #records .section-head label, #records .record-pickers { width: 100%; }
   figure { padding-inline: 9px; }
 }
+html.embed, html.embed body { background: #fff; }
+html.embed .mast, html.embed .intro { display: none; }
+html.embed .wrap { width: 100%; max-width: none; padding: 12px; }
+html.embed main { padding-bottom: 12px; }
+html.embed #totals, html.embed .overview-grid, html.embed #trends, html.embed #records { margin-top: 12px; }
+html.embed .embed-first { margin-top: 0 !important; }
+html.embed .panel { padding: 14px 16px; border-radius: 8px; }
+html.embed .case-table { max-height: max(320px, calc(100vh - 220px)); }
