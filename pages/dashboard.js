@@ -15,9 +15,11 @@ const metrics = {
   accuracy_rate: { name: "精度通过率", unit: "%", counts: "accuracy_counts" },
 };
 const backendNames = { ort_default: "ORT Default", epc_tile: "EPC Tile", epc_mlir: "EPC MLIR" };
-const state = { group: 0, suite: "performance" };
+const state = { group: 0, suite: "performance", embed: false, section: "" };
 const latest = (group) => group.runs[group.runs.length - 1];
 const groupName = (group) => group.target.toUpperCase() + " / " + (backendNames[group.backend] || group.backend);
+const groupSlug = (group) => group.target + "/" + group.backend + "/" + group.os;
+const groupShortSlug = (group) => group.target + "/" + group.backend;
 const utc = (run) => run.run_date.replace("T", " ").slice(0, 19);
 const shortCommit = (run) => run.ep_commit.slice(0, 10);
 const caseLabel = (row) => [row.model_id, row.config_id].filter(Boolean).join(" / ");
@@ -58,6 +60,110 @@ function stat(label, value, suffix, note) {
   if (suffix) amount.append(element("small", " / " + suffix));
   box.append(element("span", label), amount, element("p", note));
   return box;
+}
+
+function parseParams() {
+  const raw = new URLSearchParams(window.location.search || "");
+  const get = (key) => (raw.get(key) || "").trim();
+  const embedRaw = get("embed").toLowerCase();
+  const suiteRaw = (get("suite") || get("tab")).toLowerCase();
+  const sectionRaw = get("section").toLowerCase();
+  return {
+    group: get("group"),
+    suite: suiteRaw === "accuracy" ? "accuracy" : suiteRaw === "performance" ? "performance" : "",
+    status: get("status").toUpperCase(),
+    query: get("q"),
+    metric: get("metric"),
+    caseKey: get("case"),
+    embed: embedRaw === "1" || embedRaw === "true",
+    section: ["overview", "trends", "records"].includes(sectionRaw) ? sectionRaw : "",
+  };
+}
+
+function resolveGroupIndex(param, fallback) {
+  if (!param) return fallback;
+  const needle = param.trim().toLowerCase();
+  const byRecency = (a, b) =>
+    Date.parse(latest(b.group).run_date) - Date.parse(latest(a.group).run_date) ||
+    latest(b.group).performance.length - latest(a.group).performance.length;
+  const indexed = groups.map((group, index) => ({ group, index }));
+  for (const matcher of [
+    ({ group }) => groupSlug(group).toLowerCase() === needle,
+    ({ group }) => groupShortSlug(group).toLowerCase() === needle,
+    ({ group }) => group.target.toLowerCase() === needle,
+  ]) {
+    const matches = indexed.filter(matcher).sort(byRecency);
+    if (matches.length) return matches[0].index;
+  }
+  return fallback;
+}
+
+function buildStateQuery({ includeEmbed = false } = {}) {
+  const params = new URLSearchParams();
+  if (groups[state.group]) {
+    const group = groups[state.group];
+    const sameShort = groups.filter((g) => groupShortSlug(g) === groupShortSlug(group)).length > 1;
+    params.set("group", sameShort ? groupSlug(group) : groupShortSlug(group));
+  }
+  if (state.suite !== "performance") params.set("suite", state.suite);
+  const status = byId("status").value;
+  if (status) params.set("status", status);
+  const query = byId("query").value.trim();
+  if (query) params.set("q", query);
+  const metric = byId("metric").value;
+  if (metric && metric !== "p50_latency_ms") params.set("metric", metric);
+  if (includeEmbed) {
+    if (state.embed) params.set("embed", "1");
+    if (state.section) params.set("section", state.section);
+  }
+  return params.toString();
+}
+
+function updateExternalLinks(syncAddressBar = false) {
+  const openFull = byId("open-full");
+  if (state.embed && openFull) {
+    const qs = buildStateQuery({ includeEmbed: false });
+    const base = window.location.href.split(/[?#]/)[0];
+    const hash = state.section === "trends" ? "#trends" : state.section === "records" ? "#records" : "";
+    openFull.href = base + (qs ? "?" + qs : "") + hash;
+  }
+  if (syncAddressBar && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+    try {
+      const qs = buildStateQuery({ includeEmbed: true });
+      const url = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      window.history.replaceState(null, "", url);
+    } catch (_) {
+      // Ignore history restrictions in sandboxed iframes.
+    }
+  }
+}
+
+function applyLayoutMode(embed, section) {
+  state.embed = embed;
+  state.section = section;
+  if (embed) {
+    document.documentElement.classList.add("embed");
+    const openFull = byId("open-full");
+    if (openFull) openFull.hidden = false;
+  }
+  const overviewGrid = document.querySelector(".overview-grid");
+  const sections = {
+    overview: [byId("totals"), overviewGrid],
+    trends: [byId("trends")],
+    records: [byId("records")],
+  };
+  if (section && sections[section]) {
+    for (const [name, nodes] of Object.entries(sections)) {
+      const hide = name !== section;
+      for (const node of nodes) {
+        if (node) node.hidden = hide;
+      }
+    }
+  }
+  if (embed) {
+    const first = Array.from(byId("dashboard").children).find((node) => !node.hidden);
+    if (first) first.classList.add("embed-first");
+  }
 }
 
 function renderOverview() {
@@ -108,7 +214,12 @@ function renderLatest() {
     pick.type = "button";
     pick.setAttribute("aria-pressed", String(index === state.group));
     pick.setAttribute("aria-controls", "trends records");
-    pick.onclick = () => { selectGroup(index); byId("trends").scrollIntoView(); };
+    pick.onclick = () => {
+      selectGroup(index);
+      updateExternalLinks(true);
+      const target = !byId("trends").hidden ? byId("trends") : byId("records");
+      if (target && !target.hidden) target.scrollIntoView();
+    };
     const groupCell = element("td");
     groupCell.append(pick, element("span", group.os, "sub"));
     const commit = element("td", shortCommit(run));
@@ -120,22 +231,32 @@ function renderLatest() {
   }));
 }
 
-function selectGroup(index) {
+function selectGroup(index, initial = {}) {
   state.group = index;
   byId("group").value = String(index);
+  const recordGroup = byId("record-group");
+  if (recordGroup) recordGroup.value = String(index);
   const group = groups[index];
   const cases = new Map();
   for (const run of group.runs) {
     for (const row of run.performance) cases.set(row.case_key, caseLabel(row));
   }
   const choices = Array.from(cases).sort((a, b) => a[1].localeCompare(b[1]));
-  const firstMeasured = latest(group).performance.find((row) => row.status === "PASS" && row.p50_latency_ms != null);
-  options(byId("case"), choices, firstMeasured?.case_key);
+  let preferredCase = latest(group).performance.find((row) => row.status === "PASS" && row.p50_latency_ms != null)?.case_key;
+  if (initial.caseKey) {
+    const exact = choices.find(([key]) => key === initial.caseKey);
+    const fuzzy = !exact && choices.find(([key, label]) =>
+      key.toLowerCase().includes(initial.caseKey.toLowerCase()) ||
+      label.toLowerCase().includes(initial.caseKey.toLowerCase()));
+    if (exact) preferredCase = exact[0];
+    else if (fuzzy) preferredCase = fuzzy[0];
+  }
+  options(byId("case"), choices, preferredCase);
   options(byId("record"), group.runs.map((run, i) => [i, utc(run) + " · " + shortCommit(run)]).reverse(), group.runs.length - 1);
   byId("run-count").textContent = group.runs.length + " 次归档";
   renderLatest();
   renderTrend();
-  selectRecord();
+  selectRecord(initial.status);
 }
 
 function trendPoints() {
@@ -225,7 +346,7 @@ function selectedRun() {
   return groups[state.group].runs[Number(byId("record").value)];
 }
 
-function selectRecord() {
+function selectRecord(preferredStatus) {
   const run = selectedRun();
   const board = run.board;
   byId("record-meta").textContent = [groupName(groups[state.group]), run.ep_ref, shortCommit(run)].filter(Boolean).join(" · ");
@@ -240,7 +361,8 @@ function selectRecord() {
     .flatMap(([key, value]) => [element("dt", key), element("dd", value)]));
   const rows = run[state.suite] || [];
   const statuses = Array.from(new Set(rows.map((r) => r.status))).sort();
-  options(byId("status"), [["", "全部状态"], ...statuses.map((s) => [s, s])], byId("status").value);
+  options(byId("status"), [["", "全部状态"], ...statuses.map((s) => [s, s])],
+    preferredStatus !== undefined ? preferredStatus : byId("status").value);
   byId("show-performance").setAttribute("aria-pressed", String(state.suite === "performance"));
   byId("show-accuracy").setAttribute("aria-pressed", String(state.suite === "accuracy"));
   renderDetails();
@@ -268,7 +390,7 @@ function renderDetails() {
   byId("detail-rows").replaceChildren(...rows.map((row) => {
     const tr = element("tr");
     const model = element("td");
-    if (perf) {
+    if (perf && !byId("trends").hidden) {
       const pick = element("button", row.model_id, "case-link");
       pick.title = "查看此用例的历史趋势";
       pick.onclick = () => {
@@ -290,6 +412,7 @@ function renderDetails() {
 }
 
 function start() {
+  const params = parseParams();
   if (!groups.length) {
     byId("scope").textContent = "暂无跑分归档。首次结果入库并重新生成后即可查看。";
     document.querySelector("nav").hidden = true;
@@ -303,18 +426,40 @@ function start() {
   byId("latest-time").textContent = utc(latest(sorted[0]));
   byId("latest-stamp").hidden = false;
   byId("dashboard").hidden = false;
-  options(byId("group"), groups.map((g, i) => [i, groupName(g) + " · " + g.os]));
-  options(byId("metric"), Object.entries(metrics).map(([key, info]) => [key, info.name]));
+  applyLayoutMode(params.embed, params.section);
+
+  const groupChoices = groups.map((g, i) => [i, groupName(g) + " · " + g.os]);
+  options(byId("group"), groupChoices);
+  const recordGroup = byId("record-group");
+  if (recordGroup) options(recordGroup, groupChoices);
+  options(byId("metric"), Object.entries(metrics).map(([key, info]) => [key, info.name]),
+    params.metric && metrics[params.metric] ? params.metric : "p50_latency_ms");
+  if (params.suite) state.suite = params.suite;
+  if (params.query) byId("query").value = params.query;
+
   renderOverview();
-  selectGroup(groups.indexOf(sorted[0]));
-  byId("group").onchange = () => selectGroup(Number(byId("group").value));
-  byId("metric").onchange = byId("case").onchange = renderTrend;
-  byId("record").onchange = selectRecord;
-  byId("status").onchange = byId("query").oninput = renderDetails;
+  const initialGroup = resolveGroupIndex(params.group, groups.indexOf(sorted[0]));
+  selectGroup(initialGroup, { status: params.status || undefined, caseKey: params.caseKey });
+  updateExternalLinks(false);
+
+  const onGroupChange = (value) => { selectGroup(Number(value)); updateExternalLinks(true); };
+  byId("group").onchange = () => onGroupChange(byId("group").value);
+  if (recordGroup) recordGroup.onchange = () => onGroupChange(recordGroup.value);
+  byId("metric").onchange = () => { renderTrend(); updateExternalLinks(true); };
+  byId("case").onchange = renderTrend;
+  byId("record").onchange = () => selectRecord();
+  byId("status").onchange = () => { renderDetails(); updateExternalLinks(true); };
+  byId("query").oninput = () => { renderDetails(); updateExternalLinks(true); };
   for (const suite of ["performance", "accuracy"]) {
-    byId("show-" + suite).onclick = () => { state.suite = suite; selectRecord(); };
+    byId("show-" + suite).onclick = () => { state.suite = suite; selectRecord(); updateExternalLinks(true); };
   }
-  new ResizeObserver(() => drawChart(trendPoints(), metrics[byId("metric").value])).observe(byId("chart"));
+  if (!byId("trends").hidden) {
+    new ResizeObserver(() => drawChart(trendPoints(), metrics[byId("metric").value])).observe(byId("chart"));
+  }
+  if (window.location.hash) {
+    const anchor = byId(window.location.hash.slice(1));
+    if (anchor && !anchor.hidden) anchor.scrollIntoView();
+  }
 }
 
 start();
