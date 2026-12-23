@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "70ada7010d370251d71d06a72f29856edcef978cc5945def53608ec67aeb22fc",
-  "model_count": 157,
+  "manifest_sha256": "cc88f46d6c4633aed0882ca2ff444c217b88b81f95078396fede8424c6b3bd9a",
+  "model_count": 158,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -1052,6 +1052,16 @@
       "golden_sha256": "035fda70bff69e718780a68a7d726749a1535add52ee2a8213f8b31f12a810b8",
       "golden_datasets": 1,
       "golden_files": 6
+    },
+    "matching_aliked_t16_fp16": {
+      "model_path": "matching/aliked-t16/fp16/aliked-t16_512x512_topk512.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "4f9a9508e61f43eec4ccdf33be9624c93284f48127b86b0b9de349f24804e939",
+      "onnx_bytes": 1122268,
+      "data_path": "matching/aliked-t16/fp16",
+      "golden_sha256": "756923aaba019b3c7e569d4898ac87e5514fe572545651e094689fd148505363",
+      "golden_datasets": 2,
+      "golden_files": 10
     },
     "mixformer_v2_fp16": {
       "model_path": "tracking/mixformer_v2/fp16/mixformer_v2.fp16.onnx",

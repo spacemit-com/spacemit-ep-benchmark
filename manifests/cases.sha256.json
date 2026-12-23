@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "4966e0bdf30367ef6117abf0a2c0aae8a74e278941ec5bdd3a384ae326983d84",
-  "model_count": 157,
+  "cases_sha256": "535aa0296fbce5cad81e4772c98bc98aca8015464d63689846d1fca936f3fe5b",
+  "model_count": 158,
   "case_count": {
-    "accuracy": 470,
-    "performance": 873
+    "accuracy": 472,
+    "performance": 878
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 344,
-      "performance": 761
+      "accuracy": 346,
+      "performance": 766
     }
   },
   "files": [
@@ -39,8 +39,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.2.json",
-      "sha256": "a1e08ba12f3c6aedb8558b418a1efa0d16f75bda1e3892df063bf5a4b459747e",
-      "model_count": 20
+      "sha256": "61e7753c99b9d94e589672c8aba9a74d6165c6ca8c2d3272507c1de44bc04652",
+      "model_count": 21
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.3.json",
@@ -1283,6 +1283,21 @@
         "lightglue_fp16__performance__k3_t1": "dbb5bfc7ffd43d8c4e7b35c77504c2b4eaa5693fa53a58427af806fb6c99782b",
         "lightglue_fp16__performance__k3_t4": "1dd0005e71c376f57bf93354b1c7dacf011f73e97eae938cd747aaa20a046dc4",
         "lightglue_fp16__performance__k3_t8": "095a796ea42367e77efe8185e46ce787373dbae3e398407e8e029d5d735aa2e8"
+      }
+    },
+    "matching_aliked_t16_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/aliked-t16/fp16/aliked-t16_512x512_topk512.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "244fc3f66f1f0f73954fa2823dc272960afe5c893e16877b3b9148de26b2bb55",
+      "case_keys": {
+        "matching_aliked_t16_fp16__accuracy__k1_t4": "528a2eb7e37f690783f7a3d3fd2feac326c0d9e800f4000509baa3032d495227",
+        "matching_aliked_t16_fp16__accuracy__k3_t8": "9f46b7d053468e430fad14c1b671262d09f20ecf774f656ce56ecd11d9130a07",
+        "matching_aliked_t16_fp16__performance__k1_t1": "3fe7853ebd0356a0c28390d306e4c6439a25b8d9297ffa18c6978ebf4ab8f8ac",
+        "matching_aliked_t16_fp16__performance__k1_t4": "da6aa3c7dc0fce2dfb1eec17539bcc0b1ae2df69b0b42c06e9be3eb3cf2f660c",
+        "matching_aliked_t16_fp16__performance__k3_t1": "86cce0a1a1f945d818345696d921615f6f1626ae4f60d394bf00bdfedc6ba3b4",
+        "matching_aliked_t16_fp16__performance__k3_t4": "4fbe3670810002ce1b469db75e53d868f941859b5bfe58f007990db9fdd56de6",
+        "matching_aliked_t16_fp16__performance__k3_t8": "8fc25968af9fa05c8fed5ad8d5ea439e453e2b519c0059108859ddfb35f1c780"
       }
     },
     "mixformer_v2_fp16": {
