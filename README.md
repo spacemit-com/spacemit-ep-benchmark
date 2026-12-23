@@ -2,6 +2,8 @@
 
 `spacemit-ep` 整模型测试集合（cases）、模型/用例 SHA-256 锁定清单以及按 commit 归档的性能/精度基准仓库。
 
+[在线跑分看板](https://spacemit-com.github.io/spacemit-ep-benchmark/)展示各平台和后端的最新跑分、历史趋势和用例明细。
+
 [模型速查](cases/README.md)按任务列出模型来源、输入输出、参数量和单次前向计算量。同一模型的不同精度共用一个条目。
 
 ## 目录结构
