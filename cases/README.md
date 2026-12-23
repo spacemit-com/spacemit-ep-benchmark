@@ -2,7 +2,7 @@
 
 [图像分类](#图像分类) · [目标跟踪](#目标跟踪) · [特征匹配](#特征匹配) · [人脸识别](#人脸识别) · [情绪识别](#情绪识别) · [目标检测](#目标检测) · [姿态与动作](#姿态与动作) · [图像分割](#图像分割) · [深度估计](#深度估计) · [视觉编码器](#视觉编码器) · [语音](#语音) · [自然语言理解](#自然语言理解)
 
-[用例入口](ci_test_spacemit_ort_cases.json)及 9 个分片共登记 **79 个模型或独立组件**，对应 157 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Fun-ASR、Qwen3-ASR 和 Zipformer 按组件分别统计。
+[用例入口](ci_test_spacemit_ort_cases.json)及 9 个分片共登记 **80 个模型或独立组件**，对应 158 个模型 ID。同一模型的不同精度只列一次。同名模型按任务区分，Fun-ASR、Qwen3-ASR 和 Zipformer 按组件分别统计。
 
 - **查来源**　点击模型名查看上游模型页、项目或论文。Emotion LSTM 仅能追溯到入库记录。另有 24 项附 **ONNX** 下载链接，已核对内部模型仓库的文件大小与 SHA-1 标识。上游架构相同的权重可能不同，具体导出版本以[模型清单](../manifests/models.sha256.json)的摘要为准。
 - **查用例**　目录名链接到 JSON 分片中该模型的首条定义。跨分片的模型附有第二个链接。输入输出按 ONNX 轴顺序书写，图像通常为 `[批量,通道,高,宽]`，简写尺寸为高 × 宽。
@@ -63,7 +63,13 @@
 
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
+| [ALIKED-T16](https://github.com/Shiaoming/ALIKED) | [`matching/aliked-t16`](ci_test_spacemit_ort_cases.2.json#L1944) | 0.19 | 1.88 | 单张图像 `image [1,3,512,512]` | 提取 512 个关键点 `keypoints [1,512,2]`、描述子 `descriptors [1,512,64]` 和得分 `kpt_scores [1,512]`。 |
 | [LightGlue](https://github.com/cvg/LightGlue) | [`matching/lightglue`](ci_test_spacemit_ort_cases.2.json#L586) | 11.32 | 32.88 | 两幅图的关键点 `[2,512,2]` 和描述子 `[2,512,256]` | 输出匹配得分矩阵 `[1,512,512]`，行、列分别对应两幅图的关键点。 |
+
+ALIKED-T16 的 FP16 图包含 4 个 DeformConv，计算量计入卷积乘加，未计入双线性采样。输入和三个输出均为 FP32。用 `--tag aliked` 筛选 `matching_aliked_t16_fp16` 的 Default 用例。
+
+- 精度与性能共用两组输入。第 0 组由 NumPy `np.random.default_rng(56).random((1, 3, 512, 512), dtype=np.float32)` 生成。第 1 组为三通道棋盘格，各通道的格子宽 × 高依次为 19 × 31、47 × 29、13 × 13 像素，左上角从 0.1 开始，与 0.9 交替。
+- 参考输出由 x86_64 ONNX Runtime 1.31.1 CPU 生成。精度用例按原始 TopK 顺序逐元素比较（`atol = rtol = 1e-4`），关键点顺序变化会触发失败。
 
 ## 人脸识别
 
