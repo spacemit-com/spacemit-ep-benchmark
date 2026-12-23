@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ep_commit": "e301236847dc295742ab40d93578ca3b41ab3d9a",
+  "ep_branch_or_tag": "2.1.0-a4",
+  "ep_commit_date": "2026-12-23T17:02:36+08:00",
+  "run_date": "2026-12-23T19:01:41Z",
+  "target": "k1",
+  "os": "linux",
+  "backend": "epc_mlir",
+  "board": {
+    "host": "k1-dev-001",
+    "model": "spacemit k1-x MUSE-Pi board",
+    "os_distro": "Bianbu 2.2 (Noble Numbat)",
+    "kernel": "6.6.63",
+    "gp_clock_mhz": 1800,
+    "ai_clock_mhz": null
+  },
+  "deps": {
+    "onnxruntime": "1.31.1+spacemit.a0",
+    "spine_runtime": "0.7.6",
+    "spine_kernel": "d8ed71af3333"
+  },
+  "cases_sha256": "535aa0296fbce5cad81e4772c98bc98aca8015464d63689846d1fca936f3fe5b",
+  "models_manifest_sha256": "cc88f46d6c4633aed0882ca2ff444c217b88b81f95078396fede8424c6b3bd9a",
+  "summary": {
+    "planned": 12,
+    "passed": 8,
+    "warned": 0,
+    "failed": 0,
+    "errored": 4,
+    "skipped": 0
+  },
+  "accuracy_summary": {
+    "planned": 18,
+    "passed": 14,
+    "warned": 0,
+    "failed": 0,
+    "errored": 4,
+    "skipped": 0,
+    "executed": 14,
+    "discovered": 472,
+    "filtered_out": 454,
+    "status": "ERROR"
+  },
+  "artifact_ref": ""
+}
