@@ -19,6 +19,14 @@ from common import DEFAULT_RESULTS_DIR, REPO_ROOT
 
 
 DEFAULT_PAGE = REPO_ROOT / "public" / "index.html"
+GROUP_PRIORITY = {
+    ("k3", "ort_default"): 0,
+    ("k3", "epc_tile"): 1,
+    ("k3-x100", "ort_default"): 2,
+    ("k1", "ort_default"): 3,
+    ("k3", "epc_mlir"): 4,
+    ("k1", "epc_mlir"): 5,
+}
 METRICS = (
     "p50_latency_ms", "avg_latency_ms", "p90_latency_ms", "p95_latency_ms",
     "throughput_rps", "working_set_mib",
@@ -65,6 +73,13 @@ def read_performance(path: Path, environment: tuple, previous: dict) -> tuple[li
     return rows, current
 
 
+def group_sort_key(group: tuple[str, str, str]) -> tuple:
+    target, backend, _ = group
+    priority = GROUP_PRIORITY.get((target, backend), len(GROUP_PRIORITY))
+    # Keep all MLIR groups last, even when a new platform or backend appears.
+    return backend == "epc_mlir", priority, group
+
+
 def archive_groups(results_dir: Path) -> list[dict[str, Any]]:
     by_group = defaultdict(list)
     for path in results_dir.glob("*/*/*/meta.json"):
@@ -79,7 +94,9 @@ def archive_groups(results_dir: Path) -> list[dict[str, Any]]:
         by_group[key].append((date.astimezone(timezone.utc), path.parent, meta))
 
     groups = []
-    for (target, backend, os_name), records in sorted(by_group.items()):
+    for key in sorted(by_group, key=group_sort_key):
+        target, backend, os_name = key
+        records = by_group[key]
         runs = []
         previous = {}
         for date, directory, meta in sorted(records, key=lambda entry: (entry[0], entry[1])):
