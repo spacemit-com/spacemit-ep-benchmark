@@ -17,10 +17,11 @@ class DashboardArchiveTest(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
 
-    def archive(self, name, date, values, *, model_sha="same", os_name="linux", accuracy=None):
-        run = self.root / "results" / "k3" / "ort_default" / name
+    def archive(self, name, date, values, *, model_sha="same", target="k3", backend="ort_default",
+                os_name="linux", accuracy=None):
+        run = self.root / "results" / target / backend / name
         run.mkdir(parents=True)
-        meta = dict(ep_commit=name, run_date=date, target="k3", backend="ort_default", os=os_name)
+        meta = dict(ep_commit=name, run_date=date, target=target, backend=backend, os=os_name)
         (run / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
         with (run / "perf.csv").open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream)
@@ -44,6 +45,21 @@ class DashboardArchiveTest(unittest.TestCase):
         text = output.read_text(encoding="utf-8")
         data = text.split('<script id="archive" type="application/json">', 1)[1].split("</script>", 1)[0]
         return json.loads(data)
+
+    def test_dashboard_group_order_keeps_mlir_last(self):
+        expected = [
+            ("k3", "ort_default", "linux"),
+            ("k3", "ort_default", "ohos"),
+            ("k3", "epc_tile", "linux"),
+            ("k3-x100", "ort_default", "linux"),
+            ("k1", "ort_default", "linux"),
+            ("k1", "epc_tile", "linux"),
+            ("k3", "epc_mlir", "linux"),
+            ("k1", "epc_mlir", "linux"),
+        ]
+        for i, (target, backend, os_name) in enumerate(reversed(expected)):
+            self.archive(str(i), "2026-05-03", [("t4", 10)], target=target, backend=backend, os_name=os_name)
+        self.assertEqual([(g["target"], g["backend"], g["os"]) for g in self.build()], expected)
 
     def test_curve_follows_measurement_time_and_breaks_when_model_or_os_changes(self):
         self.archive("a", "2026-05-03T09:00:00+08:00", [("t4", 10)])
