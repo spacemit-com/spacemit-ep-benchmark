@@ -438,7 +438,7 @@ function start() {
   if (params.query) byId("query").value = params.query;
 
   renderOverview();
-  const initialGroup = resolveGroupIndex(params.group, groups.indexOf(sorted[0]));
+  const initialGroup = resolveGroupIndex(params.group, 0);
   selectGroup(initialGroup, { status: params.status || undefined, caseKey: params.caseKey });
   updateExternalLinks(false);
 
