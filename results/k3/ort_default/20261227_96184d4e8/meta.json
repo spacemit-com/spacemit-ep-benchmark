@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ep_commit": "96184d4e8a90842f1fb3c29f3f17d42ec789e245",
+  "ep_branch_or_tag": "main",
+  "ep_commit_date": "2026-12-27T23:19:04+08:00",
+  "run_date": "2026-12-27T17:45:17Z",
+  "target": "k3",
+  "os": "linux",
+  "backend": "ort_default",
+  "board": {
+    "host": "k3-dev-010",
+    "model": "SpacemiT K3 Pico ITX",
+    "os_distro": "Bianbu 4.0.1 (Resolute Raccoon)",
+    "kernel": "6.18.3-generic",
+    "gp_clock_mhz": 2200,
+    "ai_clock_mhz": 1800
+  },
+  "deps": {
+    "onnxruntime": "1.31.1+spacemit.a0",
+    "spine_runtime": "0.7.6",
+    "spine_kernel": "00a592aedc74"
+  },
+  "cases_sha256": "535aa0296fbce5cad81e4772c98bc98aca8015464d63689846d1fca936f3fe5b",
+  "models_manifest_sha256": "08c28ff2764407cd10f314242d7c71aa66ec91c1437d73e43f1aa091df553b92",
+  "summary": {
+    "planned": 461,
+    "passed": 419,
+    "warned": 0,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 42
+  },
+  "accuracy_summary": {
+    "planned": 177,
+    "passed": 162,
+    "warned": 0,
+    "failed": 1,
+    "errored": 0,
+    "skipped": 14,
+    "executed": 163,
+    "discovered": 472,
+    "filtered_out": 295,
+    "status": "FAIL"
+  },
+  "artifact_ref": ""
+}
