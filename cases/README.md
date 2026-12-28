@@ -66,22 +66,10 @@
 | [ALIKED-T16](https://github.com/Shiaoming/ALIKED) | [`matching/aliked-t16`](ci_test_spacemit_ort_cases.2.json#L1944) | 0.19 | 1.88 | 单张图像 `image [1,3,512,512]` | 提取 512 个关键点 `keypoints [1,512,2]`、描述子 `descriptors [1,512,64]` 和得分 `kpt_scores [1,512]`。 |
 | [LightGlue](https://github.com/cvg/LightGlue) | [`matching/lightglue`](ci_test_spacemit_ort_cases.2.json#L586) | 11.32 | 32.88 | 两幅图的关键点 `[2,512,2]` 和描述子 `[2,512,256]` | 输出匹配得分矩阵 `[1,512,512]`，行、列分别对应两幅图的关键点。 |
 | [TraqPoint](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/traqpoint/) | [`matching/traqpoint`](ci_test_spacemit_ort_cases.2.json#L2065) | 94.70 | 170.58 | `image [1,3,320,448]` | 关键点热图 `heatmap [1,1,320,448]` 和描述子图 `descriptor_map [1,256,80,112]`。 |
-| [SLiM 帧编码](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/frame_encoder`](ci_test_spacemit_ort_cases.2.json#L2107) | 0.02 | 4.35 | 灰度图 `image [1,1,640,640]` | 单帧特征 `features [1,48,320,320]`。 |
-| [SLiM 双帧骨干](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/pair_backbone`](ci_test_spacemit_ort_cases.2.json#L2149) | 14.87 | 61.01 | 两帧特征 `features0/1 [1,48,320,320]` | 每帧输出粗特征 `coarse0/1 [1,192,80,80]` 和细特征 `fine0/1 [1,48,640,640]`。 |
-| [SLiM 粗匹配](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/coarse`](ci_test_spacemit_ort_cases.2.json#L2191) | 0 | 0.10 | 两帧粗特征、各 512 个 INT64 索引及 BOOL 有效掩码 | 置信度矩阵 `confidence [512,512]`。 |
-| [SLiM 精匹配](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/refine`](ci_test_spacemit_ort_cases.2.json#L2233) | 0.82 | 30.07 | 两帧细特征及像素坐标 `coordinates0/1 [N,2]` | 第二帧修正坐标 `refined_coordinates1 [N,2]`，用例取 `N=128`。 |
-
-ALIKED-T16 的 FP16 图包含 4 个 DeformConv，计算量计入卷积乘加，未计入双线性采样。输入和三个输出均为 FP32。用 `--tag aliked` 筛选 `matching_aliked_t16_fp16` 的 Default 用例。
-
-- 精度与性能共用两组输入。第 0 组由 NumPy `np.random.default_rng(56).random((1, 3, 512, 512), dtype=np.float32)` 生成。第 1 组为三通道棋盘格，各通道的格子宽 × 高依次为 19 × 31、47 × 29、13 × 13 像素，左上角从 0.1 开始，与 0.9 交替。
-- 参考输出由 x86_64 ONNX Runtime 1.31.1 CPU 生成。精度用例按原始 TopK 顺序逐元素比较（`atol = rtol = 1e-4`），关键点顺序变化会触发失败。
-
-TraqPoint 和 SLiM 均为 FP16 模型，浮点输入输出为 FP32。用 `--tag traqpoint` 或 `--tag slim` 筛选 K3 Default 四线程用例。精度和性能共用固定输入，逐组件独立执行。每个输出须满足 `atol = rtol = 1e-3` 或余弦相似度 ≥ 0.999。
-
-这 5 个模型的 `output_*.npy` 由 K3 Default 四线程生成（[spacemit-ep 5cf61fa4](https://github.com/spacemit-com/spacemit-ep/commit/5cf61fa4ee6c915b48e7646afb1f96b1bc4e0bff)，ONNX Runtime 1.31.1）。这些输出用于同配置回归，不能独立证明与 CPU 的数值一致性。刷新输出时保持各组件的输入不变。
-
-- TraqPoint 使用合成纹理图。
-- SLiM 使用同一张灰度纹理图和向右循环平移 16 像素、向下循环平移 8 像素的版本。各组件的输入保留原始 x86_64 ONNX Runtime 1.29.0 CPU 流程生成的特征和匹配点。双帧骨干读取两帧编码结果，其参数量包含固化的位置编码。粗匹配使用骨干的粗特征和带掩码的候选索引。精匹配使用骨干的细特征和置信度最高的 128 对双向匹配点。
+| [SLiM 帧编码](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/frame_encoder`](ci_test_spacemit_ort_cases.2.json#L2140) | 0.02 | 4.35 | 灰度图 `image [1,1,640,640]` | 单帧特征 `features [1,48,320,320]`。 |
+| [SLiM 双帧骨干](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/pair_backbone`](ci_test_spacemit_ort_cases.2.json#L2215) | 14.87 | 61.01 | 两帧特征 `features0/1 [1,48,320,320]` | 每帧输出粗特征 `coarse0/1 [1,192,80,80]` 和细特征 `fine0/1 [1,48,640,640]`。 |
+| [SLiM 粗匹配](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/coarse`](ci_test_spacemit_ort_cases.2.json#L2290) | 0 | 0.10 | 两帧粗特征、各 512 个 INT64 索引及 BOOL 有效掩码 | 置信度矩阵 `confidence [512,512]`。 |
+| [SLiM 精匹配](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/slim/) | [`matching/slim/refine`](ci_test_spacemit_ort_cases.2.json#L2365) | 0.82 | 30.07 | 两帧细特征及像素坐标 `coordinates0/1 [N,2]` | 第二帧修正坐标 `refined_coordinates1 [N,2]`，用例取 `N=128`。 |
 
 ## 人脸识别
 

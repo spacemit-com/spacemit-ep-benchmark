@@ -2083,6 +2083,23 @@
           "atol": 0.001,
           "cosine": 0.999,
           "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "traqpoint"
+          ],
+          "data_path": "matching/traqpoint/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 2
         }
       ],
       "performance": [
@@ -2090,6 +2107,22 @@
           "id": "k3_t4",
           "target": "k3",
           "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "traqpoint"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -2125,6 +2158,23 @@
           "atol": 0.001,
           "cosine": 0.999,
           "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "data_path": "matching/slim/frame_encoder/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 2
         }
       ],
       "performance": [
@@ -2132,6 +2182,22 @@
           "id": "k3_t4",
           "target": "k3",
           "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -2167,6 +2233,23 @@
           "atol": 0.001,
           "cosine": 0.999,
           "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "data_path": "matching/slim/pair_backbone/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 2
         }
       ],
       "performance": [
@@ -2174,6 +2257,22 @@
           "id": "k3_t4",
           "target": "k3",
           "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -2209,6 +2308,23 @@
           "atol": 0.001,
           "cosine": 0.999,
           "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "data_path": "matching/slim/coarse/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 2
         }
       ],
       "performance": [
@@ -2216,6 +2332,22 @@
           "id": "k3_t4",
           "target": "k3",
           "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,
@@ -2251,6 +2383,23 @@
           "atol": 0.001,
           "cosine": 0.999,
           "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "data_path": "matching/slim/refine/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "cosine": 0.999,
+          "repeat": 2
         }
       ],
       "performance": [
@@ -2258,6 +2407,32 @@
           "id": "k3_t4",
           "target": "k3",
           "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "slim"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "coordinates0": [
+              128,
+              2
+            ],
+            "coordinates1": [
+              128,
+              2
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
           "concurrency": 1,
           "executors": 1,
           "timeout_seconds": 300,

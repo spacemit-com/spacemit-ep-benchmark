@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "592c6f76c3862e8990c7258799a620a5f6036c5a2331aa38b49c87feed9a63a4",
+  "cases_sha256": "86cd75c51b30dccbd41b4ae6b8f453d96bce40e6cd0811709a24571879601bbb",
   "model_count": 163,
   "case_count": {
-    "accuracy": 477,
-    "performance": 883
+    "accuracy": 482,
+    "performance": 888
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 351,
-      "performance": 771
+      "accuracy": 356,
+      "performance": 776
     }
   },
   "files": [
@@ -39,7 +39,7 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.2.json",
-      "sha256": "6b9992b5f38f419493c3d24a091331d27fb6e5ceb63ea5041d2752d57171c3ad",
+      "sha256": "9cf932d3ddd90c8be9d46844e9b9706a61d350e9abddb679305a41dd53f8853e",
       "model_count": 26
     },
     {
@@ -1304,50 +1304,60 @@
       "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
       "model_path": "matching/slim/coarse/fp16/slim_coarse_640x640_k512.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "a1ad525f66676d4835cc21ecf0d5a6f7e1178a5f0c93abbfbeace52d8f26f42b",
+      "config_sha256": "540ac9552e726e9aa0da334676030ae9e8d70f378a0a04a5fa595e8964ffb4d8",
       "case_keys": {
         "matching_slim_coarse_fp16__accuracy__k3_t4": "9d56d8f974a100ab788f1cf79ac6236df49965913c8fc99a0b29af1df146af3a",
-        "matching_slim_coarse_fp16__performance__k3_t4": "70a38abe004af71ac4ab82d12a4976ec45b6baa7e4331696c501939aaf0b6f8a"
+        "matching_slim_coarse_fp16__accuracy__k3_t8": "fe59f0a63322fe4396dc4e9327f2b18f7820d650091565717370fb4cbde6168b",
+        "matching_slim_coarse_fp16__performance__k3_t4": "70a38abe004af71ac4ab82d12a4976ec45b6baa7e4331696c501939aaf0b6f8a",
+        "matching_slim_coarse_fp16__performance__k3_t8": "546dcba20cf5d353808af60dd74d9499388b7bbca3297a087a80adfade2a9f90"
       }
     },
     "matching_slim_frame_encoder_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
       "model_path": "matching/slim/frame_encoder/fp16/slim_frame_encoder_640x640.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "3cfcce55e670138b6e099e40aedf19dbae830717da14779544ac12efeeac3054",
+      "config_sha256": "6de3ce0b0eda521ae111785732e4d92e87dc879243ad432a6ad62d9be173da46",
       "case_keys": {
         "matching_slim_frame_encoder_fp16__accuracy__k3_t4": "42d16145b8acbfda063625c6c0a9a88647712b00ec61a3198e4c27a5749bdc92",
-        "matching_slim_frame_encoder_fp16__performance__k3_t4": "7a036b268e231b631e3f9db8f596e40207e4b722d407ab517aa5392e667908f8"
+        "matching_slim_frame_encoder_fp16__accuracy__k3_t8": "a4b900b45b33d381138b04c9825f155ba2e3fd1fbf0087a7004ad8bbdf31a293",
+        "matching_slim_frame_encoder_fp16__performance__k3_t4": "7a036b268e231b631e3f9db8f596e40207e4b722d407ab517aa5392e667908f8",
+        "matching_slim_frame_encoder_fp16__performance__k3_t8": "e015ee80f739ac43826a4e4a010e9a63987f9ab98b46ecd24a10a22160dfc9cc"
       }
     },
     "matching_slim_pair_backbone_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
       "model_path": "matching/slim/pair_backbone/fp16/slim_pair_backbone_640x640.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "4bf48b4a7c06f26cad2f539bd6a660af9beac752e11bd80a2c43ab78028ecac9",
+      "config_sha256": "394ab27686c779e04148a42f22b1ae06956a2d387ac5d8be9fa91bb94abc8244",
       "case_keys": {
         "matching_slim_pair_backbone_fp16__accuracy__k3_t4": "00370f4eaa4c2e30e8465056bf2f672e32266be192b97a8d5b91654904436333",
-        "matching_slim_pair_backbone_fp16__performance__k3_t4": "0861df691ac3025cbd10d59a122568511d2fe827f488a6d35a66af539c8e8c98"
+        "matching_slim_pair_backbone_fp16__accuracy__k3_t8": "3817fae882a64bedc48e067c212d874cfb76daed2050d1e0af073cc625875505",
+        "matching_slim_pair_backbone_fp16__performance__k3_t4": "0861df691ac3025cbd10d59a122568511d2fe827f488a6d35a66af539c8e8c98",
+        "matching_slim_pair_backbone_fp16__performance__k3_t8": "bcbf604b2b80681ad3a200c6e7a50dda712fb62238e1d467d9e606164debda4a"
       }
     },
     "matching_slim_refine_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
       "model_path": "matching/slim/refine/fp16/slim_refine_640x640.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "66faa7ee23e57775177093780abbb9d5bea3373385a8a712ac31c2c75ea56ce9",
+      "config_sha256": "c61f9565992d10743a1a62d41806e3f9b4ee1480baa87e16f7fe8ebeea1d52b3",
       "case_keys": {
         "matching_slim_refine_fp16__accuracy__k3_t4": "297ed7cb316e662a811182e92dd044d80649b4267cb4b495b9715d00f4934c1f",
-        "matching_slim_refine_fp16__performance__k3_t4": "e4cc9ee46244d75318a508a3cf76295ea313ac085590d515bed00bd8ab9f048a"
+        "matching_slim_refine_fp16__accuracy__k3_t8": "e64b34526110537e77c69fe4a965367d15281f49d41ee0fe739d21237270d343",
+        "matching_slim_refine_fp16__performance__k3_t4": "e4cc9ee46244d75318a508a3cf76295ea313ac085590d515bed00bd8ab9f048a",
+        "matching_slim_refine_fp16__performance__k3_t8": "592850b9fd93b28ad5c7ff8bbcae857972e97e908f52235fa8fb6d518ca93b9a"
       }
     },
     "matching_traqpoint_fp16": {
       "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
       "model_path": "matching/traqpoint/fp16/traqpoint_320x448.fp16.onnx",
       "data_type": "fp16",
-      "config_sha256": "8296d53ba40236a173938b316e427c8f104e5b985022cc51878c0e8036b4515b",
+      "config_sha256": "9ee456c822802cc4b2ff7bb76f8f60a33076660eb48d7c388a4b77cb6c50e51f",
       "case_keys": {
         "matching_traqpoint_fp16__accuracy__k3_t4": "74299ede70a3247bcc3701ec09ca84229aab4163790da23eb78539dd0bb2663a",
-        "matching_traqpoint_fp16__performance__k3_t4": "0b2ea9b0207d6a2b4e71798180a07de992a377f1b98cd7a19e68dd5f5fc2255e"
+        "matching_traqpoint_fp16__accuracy__k3_t8": "7e0501750ddc76ec9414d1466dac7d7ac820c78a8509bb4452b23719e90c06ba",
+        "matching_traqpoint_fp16__performance__k3_t4": "0b2ea9b0207d6a2b4e71798180a07de992a377f1b98cd7a19e68dd5f5fc2255e",
+        "matching_traqpoint_fp16__performance__k3_t8": "600078df0978a6fda7b1dc748da7d9f5b32b1b002c04d626975f685618210561"
       }
     },
     "mixformer_v2_fp16": {
