@@ -196,8 +196,6 @@
 | [Piper Lessac Medium 英文合成](https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium) | [`vits_piper_en_us_lessac_medium`](ci_test_spacemit_ort_cases.7.json#L3680) | 15.65 | 19.26 | 音素 ID `input [1,143]`、长度和 `scales=[0,1,0]` | 22.05 kHz 波形 `output [1,1,1,80128]`。 |
 | [MeloTTS](https://github.com/myshell-ai/MeloTTS)（已有 dynq 导出） | [`melotts`](ci_test_spacemit_ort_cases.7.json#L3812) | 42.16 | 50.82 | 固定 16 个符号、声调、语种、说话人、两路零值 BERT 特征及控制参数 | 波形 `audio [1,1,37376]`。 |
 
-以上 Zipformer、Piper 和 MeloTTS 的精度与性能用例仅运行 `ort_default` 的 K1-T4、K3-T4 和 K3-T8。每个组件独立计时，性能与精度复用同一组输入。Zipformer 使用[上游工作流](https://github.com/k2-fsa/sherpa-onnx/blob/master/.github/workflows/riscv64-spacemit-linux.yaml)所选 `test_wavs/0.wav` 的第二个分块及第一块产生的缓存。Piper 用工作流原句生成音素，两种合成模型都关闭随机噪声。波形长度和计算量对应当前样本。
-
 ## 自然语言理解
 
 | 模型与来源 | 目录与用例（`nlp/`） | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
