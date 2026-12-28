@@ -78,8 +78,10 @@ ALIKED-T16 的 FP16 图包含 4 个 DeformConv，计算量计入卷积乘加，�
 
 TraqPoint 和 SLiM 均为 FP16 模型，浮点输入输出为 FP32。用 `--tag traqpoint` 或 `--tag slim` 筛选 K3 Default 四线程用例。精度和性能共用固定输入，逐组件独立执行。每个输出须满足 `atol = rtol = 1e-3` 或余弦相似度 ≥ 0.999。
 
-- TraqPoint 使用合成纹理图，参考输出由 x86_64 ONNX Runtime 1.31.1 CPU 生成。
-- SLiM 使用同一张灰度纹理图和向右循环平移 16 像素、向下循环平移 8 像素的版本。参考输出由 x86_64 ONNX Runtime 1.29.0 CPU 生成。双帧骨干读取两帧编码结果，其参数量包含固化的位置编码。粗匹配使用骨干的粗特征和带掩码的候选索引。精匹配使用骨干的细特征和置信度最高的 128 对双向匹配点。
+这 5 个模型的 `output_*.npy` 由 K3 Default 四线程生成（[spacemit-ep 5cf61fa4](https://github.com/spacemit-com/spacemit-ep/commit/5cf61fa4ee6c915b48e7646afb1f96b1bc4e0bff)，ONNX Runtime 1.31.1）。这些输出用于同配置回归，不能独立证明与 CPU 的数值一致性。刷新输出时保持各组件的输入不变。
+
+- TraqPoint 使用合成纹理图。
+- SLiM 使用同一张灰度纹理图和向右循环平移 16 像素、向下循环平移 8 像素的版本。各组件的输入保留原始 x86_64 ONNX Runtime 1.29.0 CPU 流程生成的特征和匹配点。双帧骨干读取两帧编码结果，其参数量包含固化的位置编码。粗匹配使用骨干的粗特征和带掩码的候选索引。精匹配使用骨干的细特征和置信度最高的 128 对双向匹配点。
 
 ## 人脸识别
 
