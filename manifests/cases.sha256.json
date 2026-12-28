@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "535aa0296fbce5cad81e4772c98bc98aca8015464d63689846d1fca936f3fe5b",
-  "model_count": 158,
+  "cases_sha256": "592c6f76c3862e8990c7258799a620a5f6036c5a2331aa38b49c87feed9a63a4",
+  "model_count": 163,
   "case_count": {
-    "accuracy": 472,
-    "performance": 878
+    "accuracy": 477,
+    "performance": 883
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 346,
-      "performance": 766
+      "accuracy": 351,
+      "performance": 771
     }
   },
   "files": [
@@ -39,8 +39,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.2.json",
-      "sha256": "61e7753c99b9d94e589672c8aba9a74d6165c6ca8c2d3272507c1de44bc04652",
-      "model_count": 21
+      "sha256": "6b9992b5f38f419493c3d24a091331d27fb6e5ceb63ea5041d2752d57171c3ad",
+      "model_count": 26
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.3.json",
@@ -1298,6 +1298,56 @@
         "matching_aliked_t16_fp16__performance__k3_t1": "86cce0a1a1f945d818345696d921615f6f1626ae4f60d394bf00bdfedc6ba3b4",
         "matching_aliked_t16_fp16__performance__k3_t4": "4fbe3670810002ce1b469db75e53d868f941859b5bfe58f007990db9fdd56de6",
         "matching_aliked_t16_fp16__performance__k3_t8": "8fc25968af9fa05c8fed5ad8d5ea439e453e2b519c0059108859ddfb35f1c780"
+      }
+    },
+    "matching_slim_coarse_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/slim/coarse/fp16/slim_coarse_640x640_k512.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "a1ad525f66676d4835cc21ecf0d5a6f7e1178a5f0c93abbfbeace52d8f26f42b",
+      "case_keys": {
+        "matching_slim_coarse_fp16__accuracy__k3_t4": "9d56d8f974a100ab788f1cf79ac6236df49965913c8fc99a0b29af1df146af3a",
+        "matching_slim_coarse_fp16__performance__k3_t4": "70a38abe004af71ac4ab82d12a4976ec45b6baa7e4331696c501939aaf0b6f8a"
+      }
+    },
+    "matching_slim_frame_encoder_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/slim/frame_encoder/fp16/slim_frame_encoder_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "3cfcce55e670138b6e099e40aedf19dbae830717da14779544ac12efeeac3054",
+      "case_keys": {
+        "matching_slim_frame_encoder_fp16__accuracy__k3_t4": "42d16145b8acbfda063625c6c0a9a88647712b00ec61a3198e4c27a5749bdc92",
+        "matching_slim_frame_encoder_fp16__performance__k3_t4": "7a036b268e231b631e3f9db8f596e40207e4b722d407ab517aa5392e667908f8"
+      }
+    },
+    "matching_slim_pair_backbone_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/slim/pair_backbone/fp16/slim_pair_backbone_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "4bf48b4a7c06f26cad2f539bd6a660af9beac752e11bd80a2c43ab78028ecac9",
+      "case_keys": {
+        "matching_slim_pair_backbone_fp16__accuracy__k3_t4": "00370f4eaa4c2e30e8465056bf2f672e32266be192b97a8d5b91654904436333",
+        "matching_slim_pair_backbone_fp16__performance__k3_t4": "0861df691ac3025cbd10d59a122568511d2fe827f488a6d35a66af539c8e8c98"
+      }
+    },
+    "matching_slim_refine_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/slim/refine/fp16/slim_refine_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "66faa7ee23e57775177093780abbb9d5bea3373385a8a712ac31c2c75ea56ce9",
+      "case_keys": {
+        "matching_slim_refine_fp16__accuracy__k3_t4": "297ed7cb316e662a811182e92dd044d80649b4267cb4b495b9715d00f4934c1f",
+        "matching_slim_refine_fp16__performance__k3_t4": "e4cc9ee46244d75318a508a3cf76295ea313ac085590d515bed00bd8ab9f048a"
+      }
+    },
+    "matching_traqpoint_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.2.json",
+      "model_path": "matching/traqpoint/fp16/traqpoint_320x448.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "8296d53ba40236a173938b316e427c8f104e5b985022cc51878c0e8036b4515b",
+      "case_keys": {
+        "matching_traqpoint_fp16__accuracy__k3_t4": "74299ede70a3247bcc3701ec09ca84229aab4163790da23eb78539dd0bb2663a",
+        "matching_traqpoint_fp16__performance__k3_t4": "0b2ea9b0207d6a2b4e71798180a07de992a377f1b98cd7a19e68dd5f5fc2255e"
       }
     },
     "mixformer_v2_fp16": {
