@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "08c28ff2764407cd10f314242d7c71aa66ec91c1437d73e43f1aa091df553b92",
-  "model_count": 158,
+  "manifest_sha256": "627cf820888f86d76354882d5230b5e2d30811914461684cb85b072d6853c39b",
+  "model_count": 163,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -1062,6 +1062,56 @@
       "golden_sha256": "756923aaba019b3c7e569d4898ac87e5514fe572545651e094689fd148505363",
       "golden_datasets": 2,
       "golden_files": 10
+    },
+    "matching_slim_coarse_fp16": {
+      "model_path": "matching/slim/coarse/fp16/slim_coarse_640x640_k512.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "0e622f758083d7641f78219e3d2079d194d0292f7c9a98805def803495d9520e",
+      "onnx_bytes": 3934,
+      "data_path": "matching/slim/coarse/fp16",
+      "golden_sha256": "cfe2caf7bb7e78ce36beb765d6928bb6b5ee2df7c336324bc40bdd92031bc72a",
+      "golden_datasets": 1,
+      "golden_files": 13
+    },
+    "matching_slim_frame_encoder_fp16": {
+      "model_path": "matching/slim/frame_encoder/fp16/slim_frame_encoder_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "e335157001ca2f7637886943c32b6f63ca5f9591ffd948ad6f81a6cb95f91f5d",
+      "onnx_bytes": 48828,
+      "data_path": "matching/slim/frame_encoder/fp16",
+      "golden_sha256": "39e6e386a89b252a4b9a2d365c5619efd5f0fab4319ba18ea54348609498ed73",
+      "golden_datasets": 2,
+      "golden_files": 6
+    },
+    "matching_slim_pair_backbone_fp16": {
+      "model_path": "matching/slim/pair_backbone/fp16/slim_pair_backbone_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "d93f4b7e1ed1b5a1b7723fd61aa790a339f2fc68d1d98e10685969df849a3d46",
+      "onnx_bytes": 30310004,
+      "data_path": "matching/slim/pair_backbone/fp16",
+      "golden_sha256": "4b3753bc02e528a7812f265902a2c31ea94d5a8bdaea78f3e798eb90c1f7963b",
+      "golden_datasets": 1,
+      "golden_files": 8
+    },
+    "matching_slim_refine_fp16": {
+      "model_path": "matching/slim/refine/fp16/slim_refine_640x640.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "f33616893c54e0800b81d7b962104890dabb7b2e69139e274ee0824d51210a11",
+      "onnx_bytes": 1697886,
+      "data_path": "matching/slim/refine/fp16",
+      "golden_sha256": "c91ab17385117599979bbf5b53f4865cf62e03c04cb66771385d1e4488d5d897",
+      "golden_datasets": 1,
+      "golden_files": 9
+    },
+    "matching_traqpoint_fp16": {
+      "model_path": "matching/traqpoint/fp16/traqpoint_320x448.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "1de1a9ba8f35b6c348f1531ca4eb318fb511ff21635e4af73d9f8f68bdc86fdf",
+      "onnx_bytes": 189740252,
+      "data_path": "matching/traqpoint/fp16",
+      "golden_sha256": "e996b8c7d8a9a2497483ebc6b6fa69e917f169eafb5043da821deb5b3c123453",
+      "golden_datasets": 1,
+      "golden_files": 4
     },
     "mixformer_v2_fp16": {
       "model_path": "tracking/mixformer_v2/fp16/mixformer_v2.fp16.onnx",
