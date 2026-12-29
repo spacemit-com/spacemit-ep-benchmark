@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "208848a2303e8e460e3041fb5846aa3d33ef323090c55b4b92f9682366ff7293",
-  "model_count": 175,
+  "cases_sha256": "e9d1b7f992879e2c7fe4e7c8f9acb4bad19a48c946ecef1ff0c75e4991259ac2",
+  "model_count": 184,
   "case_count": {
-    "accuracy": 506,
-    "performance": 912
+    "accuracy": 524,
+    "performance": 930
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 380,
-      "performance": 800
+      "accuracy": 398,
+      "performance": 818
     }
   },
   "files": [
@@ -74,8 +74,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.9.json",
-      "sha256": "6bcab8e79d78ebf789f5671c98a7285a50ecde6174be5260ec19370d928be322",
-      "model_count": 12
+      "sha256": "e51026b68da0ee7c72a2a53332c1fd20035e8c9c9a81b6ae2583baf8056ab5e9",
+      "model_count": 21
     }
   ],
   "models": {
@@ -434,6 +434,30 @@
         "detection_yolo12s_int8__performance__k3_t1": "99f0535a1ff790425252ac98572d0d363f6d27a9e676f41e4ca985974951f520",
         "detection_yolo12s_int8__performance__k3_t4": "fd1a090d4be8607ff34c82594374ef905c7f0fea753117da5b10adce84846fbc",
         "detection_yolo12s_int8__performance__k3_t8": "0fc86cb0aaadc9836d8e0b6f1eb79e522c5f140fe0eb59c4fd8c95a9a0ebf229"
+      }
+    },
+    "detection_yolo26n_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "detection/yolo26n/fp16/yolo26n.fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "18ac48bb52cc9fde2b975b1f47706c95108bc9fe1afafbbf67e7357ad8b3074f",
+      "case_keys": {
+        "detection_yolo26n_fp16__accuracy__k3_t4": "6acd5387fd05eca588a28e88e6116561f16e54386219950e0d34a24d47579861",
+        "detection_yolo26n_fp16__accuracy__k3_t8": "1fba0c8c72601607b542770ecce082d34f7daa0e6a9c9c0d40860e8e1ddf6a6c",
+        "detection_yolo26n_fp16__performance__k3_t4": "89ecf65168dcab2c0f03f596db09275a7b111064f55dcb7bc0c2c3b6d2669fc8",
+        "detection_yolo26n_fp16__performance__k3_t8": "a82e0f79ceb1fa8aa9ee9051b6b2595999ee787bb1cedb4ad47efb3d172b6137"
+      }
+    },
+    "detection_yolo26n_int8": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "detection/yolo26n/int8/yolo26n.q.onnx",
+      "data_type": "int8",
+      "config_sha256": "d64c802338aaf7943a8316f04b3f265990ded728017efa49f0a72beb807c4ea8",
+      "case_keys": {
+        "detection_yolo26n_int8__accuracy__k3_t4": "5efb60d49a1b492298e15c77afd9985cf3e187ababe7c1b8e216ec7e38914b0d",
+        "detection_yolo26n_int8__accuracy__k3_t8": "017ac7c9faf9913be3351e5e44d79ae5b1d41c48b82fca66e3b7ffba8312d865",
+        "detection_yolo26n_int8__performance__k3_t4": "b89a5a48f63b55e253e9771cceae530dc74072af325fbcf69b57dde7169dabfd",
+        "detection_yolo26n_int8__performance__k3_t8": "3b57b3debf0e4680c2f21be7434f09278978396871e27068fb18090c0206ef80"
       }
     },
     "detection_yolo26n_obb_fp16": {
@@ -1186,6 +1210,90 @@
         "emotion_lstm_ordinary_fp32__performance__k3_t1": "b96aa2de62726a458fbe1dfaf5eed05f58489ce12c5a47d2b076bced925e861e",
         "emotion_lstm_ordinary_fp32__performance__k3_t4": "e6b99c1c05aefac330523289b69300757e0c9fe5dfcef18b8b6cc3cec901d994",
         "emotion_lstm_ordinary_fp32__performance__k3_t8": "16a7edd2304cc1bac4f8e10d9be0f73c26a3803cb1abd4d947686773a9676546"
+      }
+    },
+    "face_recognition_buffalo_l_1k3d68_fp32": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/1k3d68/fp32/1k3d68.onnx",
+      "data_type": "fp32",
+      "config_sha256": "b959cbc8d70fd8eb5df3d146001d90339d7fa71b96deb44dfb1e31c88f6418d6",
+      "case_keys": {
+        "face_recognition_buffalo_l_1k3d68_fp32__accuracy__k3_t4": "c87033a6309716585b093271fa5ee142e76c78ae09a0107c956aad5350547efc",
+        "face_recognition_buffalo_l_1k3d68_fp32__accuracy__k3_t8": "612c4b31415e76143b204c5576a4911f9617ec72dda6ef31dfc9a24c33e70480",
+        "face_recognition_buffalo_l_1k3d68_fp32__performance__k3_t4": "d6dc5272a971c6c7c5232b87d06d15d8e26e0c016deff3c92160480afbdf6623",
+        "face_recognition_buffalo_l_1k3d68_fp32__performance__k3_t8": "550a9c4b37af478fbdbf46841edfe3760453cb1e88d475e2620ad796de3f4b87"
+      }
+    },
+    "face_recognition_buffalo_l_2d106det_fp32": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/2d106det/fp32/2d106det.onnx",
+      "data_type": "fp32",
+      "config_sha256": "aefcd53db04da4ab67a38f83f493d77a1d2d55a6674ec0e39f5542931f387420",
+      "case_keys": {
+        "face_recognition_buffalo_l_2d106det_fp32__accuracy__k3_t4": "3254f321c8bb3358bc4e21631f2dbe30b66a318fc4a6d1f0eaaca1219f52e122",
+        "face_recognition_buffalo_l_2d106det_fp32__accuracy__k3_t8": "71e87261ea84d6a41b98714e4ae314da7954b175d1942be4304670d05766dc84",
+        "face_recognition_buffalo_l_2d106det_fp32__performance__k3_t4": "663bffaf2b173f0b8d31ecb7bb36712cbf07d2e20d4427b9f0f645d3c99bbdd1",
+        "face_recognition_buffalo_l_2d106det_fp32__performance__k3_t8": "a792ca2fdf3e4a1b98cc271f4128daa61351e41dff592099a8faff28da6f1843"
+      }
+    },
+    "face_recognition_buffalo_l_det_10g_fixed_int8": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/det_10g_fixed/int8/det_10g_fixed.q.onnx",
+      "data_type": "int8",
+      "config_sha256": "3194b4e87be11300cb65652ada747f5df6548c8083cac7ee9d5e604775fcfd20",
+      "case_keys": {
+        "face_recognition_buffalo_l_det_10g_fixed_int8__accuracy__k3_t4": "6c6310c86b5cc952703d977ec1b121156b0c1613648f715a24bd984b5dc66757",
+        "face_recognition_buffalo_l_det_10g_fixed_int8__accuracy__k3_t8": "d63e188936afbc0dce889467fd77bddad7045fe64c9e0b3809a8b4d9456acbae",
+        "face_recognition_buffalo_l_det_10g_fixed_int8__performance__k3_t4": "adb4c0465ef018c6cc7f5b1dba2c77d33b85bd79cb4106cb73a86ca047fb8ef5",
+        "face_recognition_buffalo_l_det_10g_fixed_int8__performance__k3_t8": "f4460d5fbedac686bb677753b9e633857005666c4467439657b023fb73cf7b21"
+      }
+    },
+    "face_recognition_buffalo_l_det_10g_int8": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/det_10g/int8/det_10g.q.onnx",
+      "data_type": "int8",
+      "config_sha256": "27a4769d4525e72664cd080e8847676f9cda1d85d04429d60381955bf6146002",
+      "case_keys": {
+        "face_recognition_buffalo_l_det_10g_int8__accuracy__k3_t4": "2d223cee4126ed80098a2118c7723c4076eed8ec1d9f006b650ce37fafa7f063",
+        "face_recognition_buffalo_l_det_10g_int8__accuracy__k3_t8": "c5b2ff42f3f200a1989ee12d7fd1947c0731c196e1353d98425c6a4ebe89ac33",
+        "face_recognition_buffalo_l_det_10g_int8__performance__k3_t4": "1be1b735de16e19e0c5b481acc1282fdc8b26daf410a17b1a98c9bda0b0724c4",
+        "face_recognition_buffalo_l_det_10g_int8__performance__k3_t8": "a7a96e004219e6e33417c8afc411b54d25f1290b1dac8bff6ea9780a75856d1d"
+      }
+    },
+    "face_recognition_buffalo_l_genderage_fp32": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/genderage/fp32/genderage.onnx",
+      "data_type": "fp32",
+      "config_sha256": "e13c89492194d649931d3eb57418eb554a09bcd3b70416c1c69091da85237bae",
+      "case_keys": {
+        "face_recognition_buffalo_l_genderage_fp32__accuracy__k3_t4": "46450d5140f0d855aa42e4934a31f77d8af45bda6351bd9afe6a25a0c9fb6331",
+        "face_recognition_buffalo_l_genderage_fp32__accuracy__k3_t8": "33151b7020a9c6ba802563f3baf91d1ba748767fd5d1b829fab30cc7ce4b449c",
+        "face_recognition_buffalo_l_genderage_fp32__performance__k3_t4": "4e42c9785d16911f093f3569c2e6b6163f2d84dff22ad65a8b676125061cf874",
+        "face_recognition_buffalo_l_genderage_fp32__performance__k3_t8": "55b3e1b933165191c9c51bbf6443be7545fb8c7645acef646a6b9745e780e4bb"
+      }
+    },
+    "face_recognition_buffalo_l_genderage_int8": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/genderage/int8/genderage.q.onnx",
+      "data_type": "int8",
+      "config_sha256": "b7c6de32a84f0b8ede984caad31f2fd8eaae48cd688ca45f5b80caa04d8fd395",
+      "case_keys": {
+        "face_recognition_buffalo_l_genderage_int8__accuracy__k3_t4": "2a9b64bc4c03336e097352b2c12e5e2161a4c768dfc5a8d3a9cd66fb4eff644e",
+        "face_recognition_buffalo_l_genderage_int8__accuracy__k3_t8": "f88556f76d8373c0f517b76ac50b2581ede3d97b204332b6927066702b4db0ec",
+        "face_recognition_buffalo_l_genderage_int8__performance__k3_t4": "6297de353b1b0f4bb4ca87762d0dcc47bab20b4c039fbcbb0cad0d8eae71f056",
+        "face_recognition_buffalo_l_genderage_int8__performance__k3_t8": "8661c0f476f7bd5bb6d3fee53069fc814d52bf641cc23f7ad63b496c20e121ec"
+      }
+    },
+    "face_recognition_buffalo_l_w600k_r50_int8": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.9.json",
+      "model_path": "face_recognition/buffalo_l/w600k_r50/int8/w600k_r50.q.onnx",
+      "data_type": "int8",
+      "config_sha256": "adb7db9df805f70adcca8815ef2e6a45a0beaf415cd9bcee32201c382bc69402",
+      "case_keys": {
+        "face_recognition_buffalo_l_w600k_r50_int8__accuracy__k3_t4": "48ba4e2f96bd0beb5572b15efc8a9ab11a70eea3933a7be227389a4eb8f7b397",
+        "face_recognition_buffalo_l_w600k_r50_int8__accuracy__k3_t8": "a123d7e4910738dc6d4d78db7d09983ef44f9d3530177af7b6c798ae1f6677d3",
+        "face_recognition_buffalo_l_w600k_r50_int8__performance__k3_t4": "b36792277c2fe3c243a3a91f55f828ec470d80dd5c836a3bba9c27525b22e755",
+        "face_recognition_buffalo_l_w600k_r50_int8__performance__k3_t8": "298857bffd7c465bf2d31a778ea84f2b35397698b3da2dcb24ffd4ec10a65fd0"
       }
     },
     "inception_resnet_v2_fp16": {

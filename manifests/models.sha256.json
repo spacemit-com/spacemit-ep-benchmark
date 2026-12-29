@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "3c845482a9ed35d897daeca668aaf74461265c22a7474beeb5060cee475aa267",
-  "model_count": 175,
+  "manifest_sha256": "77f283c48089b445b51a93dbb2f16ab36867ee247e2621b67cd7ee27c1de5d83",
+  "model_count": 184,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -302,6 +302,26 @@
           "bundle_sha256": "40c02630b256822e65f0b141fc747f1617cb87361e26109993ee27a92ba4e569"
         }
       }
+    },
+    "detection_yolo26n_fp16": {
+      "model_path": "detection/yolo26n/fp16/yolo26n.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "d48c321fae7da8df8dbd669891af77881b6dd9764874359c27d78962d97dedbc",
+      "onnx_bytes": 5003099,
+      "data_path": "detection/yolo26n/fp16",
+      "golden_sha256": "583814006cf22a9d686803e6854c459e8611681f618616ff2097592060fa1d8c",
+      "golden_datasets": 3,
+      "golden_files": 9
+    },
+    "detection_yolo26n_int8": {
+      "model_path": "detection/yolo26n/int8/yolo26n.q.onnx",
+      "data_type": "int8",
+      "onnx_sha256": "073ec68e40f38a0dcacdecc4ff839e906355928793c3cc3c52351e69f3c6d138",
+      "onnx_bytes": 3140381,
+      "data_path": "detection/yolo26n/int8",
+      "golden_sha256": "988b8efb05abbf70dc55afabb6c466b07746cc74fbec853f9855f2a44762fe36",
+      "golden_datasets": 3,
+      "golden_files": 9
     },
     "detection_yolo26n_obb_fp16": {
       "model_path": "detection/yolo26n_obb/fp16/yolo26n-obb.fp16.onnx",
@@ -992,6 +1012,76 @@
       "golden_sha256": "4d9f272c1c727276bf17dd576d22660537d7b99d110f5663ad75eb61de9c9a14",
       "golden_datasets": 1,
       "golden_files": 2
+    },
+    "face_recognition_buffalo_l_1k3d68_fp32": {
+      "model_path": "face_recognition/buffalo_l/1k3d68/fp32/1k3d68.onnx",
+      "data_type": "fp32",
+      "onnx_sha256": "df5c06b8a0c12e422b2ed8947b8869faa4105387f199c477af038aa01f9a45cc",
+      "onnx_bytes": 143607619,
+      "data_path": "face_recognition/buffalo_l/1k3d68/fp32",
+      "golden_sha256": "68fada93a51b6d02824e9c2212761d8744c8080f64f331b538916daf32ef5ef6",
+      "golden_datasets": 3,
+      "golden_files": 9
+    },
+    "face_recognition_buffalo_l_2d106det_fp32": {
+      "model_path": "face_recognition/buffalo_l/2d106det/fp32/2d106det.onnx",
+      "data_type": "fp32",
+      "onnx_sha256": "f001b856447c413801ef5c42091ed0cd516fcd21f2d6b79635b1e733a7109dbf",
+      "onnx_bytes": 5030888,
+      "data_path": "face_recognition/buffalo_l/2d106det/fp32",
+      "golden_sha256": "a3974886c2877dd8a40883c84ffaf066d347127b7cdaf45179dedbd51d894fdf",
+      "golden_datasets": 3,
+      "golden_files": 9
+    },
+    "face_recognition_buffalo_l_det_10g_fixed_int8": {
+      "model_path": "face_recognition/buffalo_l/det_10g_fixed/int8/det_10g_fixed.q.onnx",
+      "data_type": "int8",
+      "onnx_sha256": "045d2b8bb7926ce5e5e784672b5a973bf593081b4e41478095a50bf746f99e03",
+      "onnx_bytes": 4328321,
+      "data_path": "face_recognition/buffalo_l/det_10g_fixed/int8",
+      "golden_sha256": "b6ead3f66388669adf9dae46aa4593b02c3661ee8aee5906966fd89b8461a623",
+      "golden_datasets": 3,
+      "golden_files": 33
+    },
+    "face_recognition_buffalo_l_det_10g_int8": {
+      "model_path": "face_recognition/buffalo_l/det_10g/int8/det_10g.q.onnx",
+      "data_type": "int8",
+      "onnx_sha256": "cf123cbd2db9a68ccc2d849bb58d1924cb2734351a471bfa1decea02dcb76b9b",
+      "onnx_bytes": 4316632,
+      "data_path": "face_recognition/buffalo_l/det_10g/int8",
+      "golden_sha256": "9e207a4fbeb9e02ca309920e38bae527ffbc4d533307b583ed31316b579973d7",
+      "golden_datasets": 3,
+      "golden_files": 33
+    },
+    "face_recognition_buffalo_l_genderage_fp32": {
+      "model_path": "face_recognition/buffalo_l/genderage/fp32/genderage.onnx",
+      "data_type": "fp32",
+      "onnx_sha256": "4fde69b1c810857b88c64a335084f1c3fe8f01246c9a191b48c7bb756d6652fb",
+      "onnx_bytes": 1322532,
+      "data_path": "face_recognition/buffalo_l/genderage/fp32",
+      "golden_sha256": "e64243f820dc7ef33fe1399b4047f3b180614fdb228f7e9ad8cdd60e229f03dc",
+      "golden_datasets": 3,
+      "golden_files": 9
+    },
+    "face_recognition_buffalo_l_genderage_int8": {
+      "model_path": "face_recognition/buffalo_l/genderage/int8/genderage.q.onnx",
+      "data_type": "int8",
+      "onnx_sha256": "c8560155d8b8c0701a0d655a50ef9835adc219e2c1ea1e632218707ae36a8484",
+      "onnx_bytes": 372163,
+      "data_path": "face_recognition/buffalo_l/genderage/int8",
+      "golden_sha256": "0b36b12c36ecb8025df1bc931b122297f0d6d173b375a275f2744de7cf4d3e5f",
+      "golden_datasets": 3,
+      "golden_files": 9
+    },
+    "face_recognition_buffalo_l_w600k_r50_int8": {
+      "model_path": "face_recognition/buffalo_l/w600k_r50/int8/w600k_r50.q.onnx",
+      "data_type": "int8",
+      "onnx_sha256": "c17cead501e3786aff7d9e61e31b8656f69209923842ae729ba442d69e311ccc",
+      "onnx_bytes": 43776486,
+      "data_path": "face_recognition/buffalo_l/w600k_r50/int8",
+      "golden_sha256": "79a54b75c6a9ad3da434474ae3bf67e870915fa5278ad52ad4244917194520d2",
+      "golden_datasets": 3,
+      "golden_files": 9
     },
     "inception_resnet_v2_fp16": {
       "model_path": "classification/inception_resnet_v2/fp16/inception_resnet_v2.fp16.onnx",
