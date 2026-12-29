@@ -75,6 +75,12 @@
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
 | [ArcFace MobileFaceNet](https://github.com/deepinsight/insightface/blob/master/recognition/arcface_torch/backbones/mobilefacenet.py) | [`face_recognition/arcface_mobilefacenet`](ci_test_spacemit_ort_cases.3.json#L295) | 0.993 | 0.442 | 人脸图像 `[1,3,112,112]` | 128 维人脸特征 `[1,128]`，可用于人脸相似度比较。 |
+| [Buffalo-L 人脸检测](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | [`face_recognition/buffalo_l/det_10g`](ci_test_spacemit_ort_cases.9.json#L1246) | 4.23 | 26.68 | 动态尺寸，样本为 `[1,3,640,640]` | 三个尺度的分数、边框和五点坐标。 |
+| [Buffalo-L 人脸检测（固定尺寸）](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | [`face_recognition/buffalo_l/det_10g_fixed`](ci_test_spacemit_ort_cases.9.json#L1337) | 4.23 | 26.68 | `[1,3,640,640]` | 三个尺度的分数、边框和五点坐标。 |
+| [Buffalo-L 3D 关键点](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | [`face_recognition/buffalo_l/1k3d68`](ci_test_spacemit_ort_cases.9.json#L1068) | 35.89 | 6.11 | 人脸图像 `[1,3,192,192]` | `[1,3309]`，取末尾 68 个三维点。 |
+| [Buffalo-L 2D 关键点](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | [`face_recognition/buffalo_l/2d106det`](ci_test_spacemit_ort_cases.9.json#L1157) | 1.25 | 0.224 | 人脸图像 `[1,3,192,192]` | 106 个二维点 `[1,212]`。 |
+| [Buffalo-L GenderAge](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | `face_recognition/buffalo_l/genderage`（[FP32](ci_test_spacemit_ort_cases.9.json#L1412) / [INT8](ci_test_spacemit_ort_cases.9.json#L1501)） | 0.33 / 0.31 | 0.019 | 对齐人脸 `[1,3,96,96]` | 两项分类分数和年龄回归值 `[1,3]`。 |
+| [Buffalo-L ArcFace R50](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/buffalo_l/) | [`face_recognition/buffalo_l/w600k_r50`](ci_test_spacemit_ort_cases.9.json#L1592) | 43.58 | 12.62 | 对齐人脸 `[1,3,112,112]` | 人脸特征 `[1,512]`。 |
 
 ## 情绪识别
 
@@ -114,6 +120,7 @@
 | [YOLO26n-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolo26_obb/yolo26n-obb.fp16.onnx) | [`yolo26n_obb`](ci_test_spacemit_ort_cases.9.json#L304) | 2.45 | 5.57 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
 | [YOLOP](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolop/yolop-288-512-sim.q.onnx) | [`yolop`](ci_test_spacemit_ort_cases.9.json#L470) | 7.93 | 11.10 | 图像 `[1,3,288,512]` | 三路目标检测特征图、可行驶区域和车道线分割图。 |
 | [DEIMv2-N](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/deimv2/deimv2n.fp16.onnx) | [`deimv2n`](ci_test_spacemit_ort_cases.9.json#L843) | 3.61 | 7.02 | 图像 `[1,3,640,640]` 和原图尺寸 `orig_target_sizes [1,2]` | 300 个候选的类别、边框和分数。 |
+| [YOLO26n](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolo26/) | `yolo26n`（[FP16](ci_test_spacemit_ort_cases.9.json#L918) / [INT8](ci_test_spacemit_ort_cases.9.json#L993)） | 2.41 | 2.98 / 5.48 | FP16 `[1,3,640,352]`，INT8 `[1,3,640,640]` | 300 个候选框、分数和类别 `[1,300,6]`。 |
 
 ## 姿态与动作
 
