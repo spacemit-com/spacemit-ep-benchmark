@@ -1,0 +1,4137 @@
+{
+  "schema_version": 1,
+  "models": {
+    "tracking_avtrack_deit_depth3_int8": {
+      "model_path": "tracking/avtrack_deit_depth3/int8/avtrack_deit_depth3.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth3/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth3/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "tracking_avtrack_deit_depth4_int8": {
+      "model_path": "tracking/avtrack_deit_depth4/int8/avtrack_deit_depth4.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth4/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth4/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "tracking_avtrack_deit_depth6_int8": {
+      "model_path": "tracking/avtrack_deit_depth6/int8/avtrack_deit_depth6.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth6/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "data_path": "tracking/avtrack_deit_depth6/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "avtrack"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_aliked_n16rot_fp16": {
+      "model_path": "matching/aliked-n16rot/fp16/aliked-n16rot_512x512_topk512.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-n16rot/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-n16rot/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_aliked_n16rot_without_dfc_fp16": {
+      "model_path": "matching/aliked-n16rot/without_dfc/fp16/aliked-n16rot_512x512_topk512_without_dfc.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-n16rot/without_dfc/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-n16rot/without_dfc/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_aliked_np_func_fp16": {
+      "model_path": "matching/aliked-np/func/fp16/aliked-np_fp16.func.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-np/func/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-np/func/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_aliked_t16_without_dfc_fp16": {
+      "model_path": "matching/aliked-t16/without_dfc/fp16/aliked-t16_512x512_topk512_without_dfc.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-t16/without_dfc/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/aliked-t16/without_dfc/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_aliked_depth1_fp16": {
+      "model_path": "matching/lightglue/aliked_depth1/fp16/lightglue_for_aliked_512_depth1.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/lightglue/aliked_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/lightglue/aliked_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_aliked_depth9_fp16": {
+      "model_path": "matching/lightglue/aliked_depth9/fp16/lightglue_for_aliked_512_depth9.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/lightglue/aliked_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "data_path": "matching/lightglue/aliked_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "aliked"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_deimv2m_fp16": {
+      "model_path": "detection/deimv2m/fp16/deimv2m.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "data_path": "detection/deimv2m/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "data_path": "detection/deimv2m/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_deimv2s_fp16": {
+      "model_path": "detection/deimv2s/fp16/deimv2s.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "data_path": "detection/deimv2s/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "data_path": "detection/deimv2s/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "deimv2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "emotion_recognition_emotion_resnet50_features_dynq": {
+      "model_path": "emotion_recognition/emotion_resnet50_features/dynq/emotion_resnet50_features.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "data_path": "emotion_recognition/emotion_resnet50_features/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "data_path": "emotion_recognition/emotion_resnet50_features/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "emotion_recognition_emotion_resnet50_final_int8": {
+      "model_path": "emotion_recognition/emotion_resnet50_final/int8/emotion_resnet50_final.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "data_path": "emotion_recognition/emotion_resnet50_final/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "data_path": "emotion_recognition/emotion_resnet50_final/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "emotion_recognition",
+            "emotion"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_gim_superpoint_depth1_fp16": {
+      "model_path": "matching/lightglue/gim_superpoint_depth1/fp16/gim_lightglue_for_superpoint_512_depth1.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/gim_superpoint_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/gim_superpoint_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_gim_superpoint_depth9_fp16": {
+      "model_path": "matching/lightglue/gim_superpoint_depth9/fp16/gim_lightglue_for_superpoint_512_depth9.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/gim_superpoint_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/gim_superpoint_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_superpoint_depth1_fp16": {
+      "model_path": "matching/lightglue/superpoint_depth1/fp16/lightglue_for_superpoint_512_depth1.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/superpoint_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/superpoint_depth1/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "matching_lightglue_superpoint_depth9_fp16": {
+      "model_path": "matching/lightglue/superpoint_depth9/fp16/lightglue_for_superpoint_512_depth9.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/superpoint_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "data_path": "matching/lightglue/superpoint_depth9/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "matching",
+            "lightglue"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "tracking_mixformer_v2_int8": {
+      "model_path": "tracking/mixformer_v2/int8/mixformer_v2.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "mixformer"
+          ],
+          "data_path": "tracking/mixformer_v2/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "mixformer"
+          ],
+          "data_path": "tracking/mixformer_v2/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "mixformer"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "tracking",
+            "mixformer"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "segmentation_mobilesam_decoder_points2_dynq": {
+      "model_path": "segmentation/mobilesam/decoder_points2/dynq/mobilesam_decoder_sim.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "segmentation",
+            "mobilesam1"
+          ],
+          "data_path": "segmentation/mobilesam/decoder_points2/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "segmentation",
+            "mobilesam1"
+          ],
+          "data_path": "segmentation/mobilesam/decoder_points2/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "segmentation",
+            "mobilesam1"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "image_embeddings": [
+              1,
+              256,
+              28,
+              28
+            ],
+            "point_coords": [
+              1,
+              2,
+              2
+            ],
+            "point_labels": [
+              1,
+              2
+            ],
+            "mask_input": [
+              1,
+              1,
+              112,
+              112
+            ],
+            "has_mask_input": [
+              1
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "segmentation",
+            "mobilesam1"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "image_embeddings": [
+              1,
+              256,
+              28,
+              28
+            ],
+            "point_coords": [
+              1,
+              2,
+              2
+            ],
+            "point_labels": [
+              1,
+              2
+            ],
+            "mask_input": [
+              1,
+              1,
+              112,
+              112
+            ],
+            "has_mask_input": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "detection_ocsort_yoloxs_fp32": {
+      "model_path": "detection/ocsort_yoloxs/fp32/ocsort_yoloxs_sim.fp32.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "ocsort"
+          ],
+          "data_path": "detection/ocsort_yoloxs/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "ocsort"
+          ],
+          "data_path": "detection/ocsort_yoloxs/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "ocsort"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "ocsort"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "classification_resnet50_batch4_int8": {
+      "model_path": "classification/resnet50/batch4/int8/resnet50.b4.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "classification",
+            "resnet"
+          ],
+          "data_path": "classification/resnet50/batch4/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "classification",
+            "resnet"
+          ],
+          "data_path": "classification/resnet50/batch4/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "classification",
+            "resnet"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "classification",
+            "resnet"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "pose_rtmpose_m_fp16": {
+      "model_path": "pose/rtmpose_m/fp16/rtmpose_m.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "pose",
+            "rtmpose"
+          ],
+          "data_path": "pose/rtmpose_m/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "pose",
+            "rtmpose"
+          ],
+          "data_path": "pose/rtmpose_m/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "pose",
+            "rtmpose"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "pose",
+            "rtmpose"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "nlp_siglip2_text_encoder_dynq": {
+      "model_path": "nlp/siglip2/text_encoder/dynq/siglip2_text_encoder.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 600,
+          "tags": [
+            "nlp",
+            "siglip2"
+          ],
+          "data_path": "nlp/siglip2/text_encoder/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 600,
+          "tags": [
+            "nlp",
+            "siglip2"
+          ],
+          "data_path": "nlp/siglip2/text_encoder/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 600,
+          "tags": [
+            "nlp",
+            "siglip2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              64
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 600,
+          "tags": [
+            "nlp",
+            "siglip2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    "vision_encoder_siglip2_vision_encoder_proj_dynq": {
+      "model_path": "vision_encoder/siglip2/vision_encoder_proj/dynq/siglip2_vision_encoder_fp16_proj.dynq.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "siglip2"
+          ],
+          "data_path": "vision_encoder/siglip2/vision_encoder_proj/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "siglip2"
+          ],
+          "data_path": "vision_encoder/siglip2/vision_encoder_proj/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "siglip2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              3,
+              224,
+              224
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "siglip2"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              3,
+              224,
+              224
+            ]
+          }
+        }
+      ]
+    },
+    "detection_yolo26m_obb_fp16": {
+      "model_path": "detection/yolo26m_obb/fp16/yolo26m-obb.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "data_path": "detection/yolo26m_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "data_path": "detection/yolo26m_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolo26s_obb_fp16": {
+      "model_path": "detection/yolo26s_obb/fp16/yolo26s-obb.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "data_path": "detection/yolo26s_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "data_path": "detection/yolo26s_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolo26_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "nlp_yolo_world_clip_text_fp32": {
+      "model_path": "nlp/yolo_world/clip_text/fp32/clip_text.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "data_path": "nlp/yolo_world/clip_text/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "data_path": "nlp/yolo_world/clip_text/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              4,
+              77
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              4,
+              77
+            ]
+          }
+        }
+      ]
+    },
+    "nlp_yoloe_mobileclip_dynq": {
+      "model_path": "nlp/yoloe/mobileclip/dynq/mobileclip.q.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe"
+          ],
+          "data_path": "nlp/yoloe/mobileclip/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe"
+          ],
+          "data_path": "nlp/yoloe/mobileclip/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              77
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              77
+            ]
+          }
+        }
+      ]
+    },
+    "nlp_yoloe26n_text_fp16": {
+      "model_path": "nlp/yoloe26n/text/fp16/yoloe26n_text_sim.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe_detect"
+          ],
+          "data_path": "nlp/yoloe26n/text/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe_detect"
+          ],
+          "data_path": "nlp/yoloe26n/text/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              77
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              77
+            ]
+          }
+        }
+      ]
+    },
+    "detection_yoloe26n_vp_det_fp16": {
+      "model_path": "detection/yoloe26n_vp_det/fp16/yoloe26n_vp_det_sim.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "data_path": "detection/yoloe26n_vp_det/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "data_path": "detection/yoloe26n_vp_det/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yoloe26n_vpe_fp16": {
+      "model_path": "detection/yoloe26n_vpe/fp16/yoloe26n_vpe_sim.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "data_path": "detection/yoloe26n_vpe/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "data_path": "detection/yoloe26n_vpe/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "x": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "visuals": [
+              1,
+              1,
+              80,
+              80
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yoloe_detect"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "x": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "visuals": [
+              1,
+              1,
+              80,
+              80
+            ]
+          }
+        }
+      ]
+    },
+    "detection_yolo11n_batch2_int8": {
+      "model_path": "detection/yolo11n/batch2/int8/910byolo11n_b2.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11n/batch2/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11n/batch2/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolo11m_int8": {
+      "model_path": "detection/yolo11m/int8/yolo11m.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11m/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11m/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolo11s_int8": {
+      "model_path": "detection/yolo11s/int8/yolo11s.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11s/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "data_path": "detection/yolo11s/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov11"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov5n_face_cut_int8": {
+      "model_path": "detection/yolov5n_face_cut/int8/yolov5n-face_cut.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5_face"
+          ],
+          "data_path": "detection/yolov5n_face_cut/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5_face"
+          ],
+          "data_path": "detection/yolov5n_face_cut/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5_face"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5_face"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov5_gesture_int8": {
+      "model_path": "detection/yolov5_gesture/int8/yolov5_gesture.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5"
+          ],
+          "data_path": "detection/yolov5_gesture/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5"
+          ],
+          "data_path": "detection/yolov5_gesture/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov5"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8_fire_int8": {
+      "model_path": "detection/yolov8_fire/int8/yolov8_fire.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8_fire/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8_fire/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8m_no_dfl_int8": {
+      "model_path": "detection/yolov8m_no_dfl/int8/yolov8m_no_dfl.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8m_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8m_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8n_352x640_no_dfl_int8": {
+      "model_path": "detection/yolov8n_352x640_no_dfl/int8/yolov8n_352x640_no_dfl.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8n_352x640_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8n_352x640_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8n_no_dfl_int8": {
+      "model_path": "detection/yolov8n_no_dfl/int8/yolov8n_no_dfl.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8n_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8n_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8s_no_dfl_int8": {
+      "model_path": "detection/yolov8s_no_dfl/int8/yolov8s_no_dfl.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8s_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8s_no_dfl/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8x_fp16": {
+      "model_path": "detection/yolov8x/fp16/yolov8x.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8x/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8x/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8x_int8": {
+      "model_path": "detection/yolov8x/int8/yolov8x.q.onnx",
+      "data_type": "int8",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8x/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "data_path": "detection/yolov8x/int8",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8m_obb_fp16": {
+      "model_path": "detection/yolov8m_obb/fp16/yolov8m-obb.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8m_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8m_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8n_obb_fp16": {
+      "model_path": "detection/yolov8n_obb/fp16/yolov8n-obb.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8n_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8n_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "detection_yolov8s_obb_fp16": {
+      "model_path": "detection/yolov8s_obb/fp16/yolov8s-obb.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8s_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "data_path": "detection/yolov8s_obb/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "detection",
+            "yolov8_obb"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "nlp_cn_clip_text_encoder_fp32": {
+      "model_path": "nlp/cn_clip/text_encoder/fp32/cn_clip_text.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "embed"
+          ],
+          "data_path": "nlp/cn_clip/text_encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "embed"
+          ],
+          "data_path": "nlp/cn_clip/text_encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "embed"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              52
+            ],
+            "attention_mask": [
+              1,
+              52
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "embed"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              1,
+              52
+            ],
+            "attention_mask": [
+              1,
+              52
+            ]
+          }
+        }
+      ]
+    },
+    "vision_encoder_cn_clip_image_encoder_fp32": {
+      "model_path": "vision_encoder/cn_clip/image_encoder/fp32/cn_clip_vision.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "embed"
+          ],
+          "data_path": "vision_encoder/cn_clip/image_encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "embed"
+          ],
+          "data_path": "vision_encoder/cn_clip/image_encoder/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "embed"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              3,
+              224,
+              224
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision_encoder",
+            "embed"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              3,
+              224,
+              224
+            ]
+          }
+        }
+      ]
+    },
+    "speech_vocos_16khz_dynq": {
+      "model_path": "speech/vocos/16khz/dynq/vocos-16khz-univ.q.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "data_path": "speech/vocos/16khz/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "data_path": "speech/vocos/16khz/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "mels": [
+              1,
+              80,
+              200
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "mels": [
+              1,
+              80,
+              200
+            ]
+          }
+        }
+      ]
+    },
+    "speech_vocos_22khz_dynq": {
+      "model_path": "speech/vocos/22khz/dynq/vocos-22khz-univ.q.onnx",
+      "data_type": "dynq",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "data_path": "speech/vocos/22khz/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "data_path": "speech/vocos/22khz/dynq",
+          "rtol": 0,
+          "atol": 0,
+          "repeat": 2,
+          "cosine": 0.99
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "mels": [
+              1,
+              80,
+              200
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "vocoder"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "mels": [
+              1,
+              80,
+              200
+            ]
+          }
+        }
+      ]
+    },
+    "speech_silero_vad_fp32": {
+      "model_path": "speech/silero_vad/fp32/silero_vad.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "silero"
+          ],
+          "data_path": "speech/silero_vad/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "silero"
+          ],
+          "data_path": "speech/silero_vad/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "silero"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input": [
+              1,
+              576
+            ],
+            "state": [
+              2,
+              1,
+              128
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "silero"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input": [
+              1,
+              576
+            ],
+            "state": [
+              2,
+              1,
+              128
+            ]
+          }
+        }
+      ]
+    },
+    "speech_campplus_fp32": {
+      "model_path": "speech/campplus/fp32/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx",
+      "data_type": "fp32",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "campplus"
+          ],
+          "data_path": "speech/campplus/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "campplus"
+          ],
+          "data_path": "speech/campplus/fp32",
+          "rtol": 0.0001,
+          "atol": 0.0001,
+          "repeat": 2
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "campplus"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "x": [
+              1,
+              200,
+              80
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "speech",
+            "campplus"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "x": [
+              1,
+              200,
+              80
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
