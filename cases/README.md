@@ -270,6 +270,7 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 | 模型与来源 | 目录与用例（`vision_encoder/`） | 参数量 (M) | GFLOPs | 输入 | 输出 |
 |---|---|---:|---:|---|---|
 | [FastVLM 0.5B](https://github.com/apple/ml-fastvlm) | [`fastvlm/512/fp16`](ci_test_spacemit_ort_cases.8.json#L228) | 126.25 | 119.57 | `pixel_values [1,3,512,512]` | `image_embeds [1,64,896]` |
+| MiniCPM-o-5.5（随机 FP16 权重） | [`minicpm_o_5.5/random/fp16`](ci_test_spacemit_ort_cases.8.json#L697) | 547.34 | 361.12 | `pixel_values [1,392,392,3]`（UINT8）、`position [784,1152]`（FP16） | `image_embeds [49,2048]`（FP32） |
 | [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | [`qwen3_5_0.8b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L319) | 100.60 | 115.06 | `image [1,3,384,384]` | `image_embeds [144,1024]` |
 | [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) | [`qwen3_5_2b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L410) | 331.42 | 389.57 | `image [1,3,384,384]` | `image_embeds [144,2048]` |
 | [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) | [`qwen3_5_4b/384/fp16`](ci_test_spacemit_ort_cases.8.json#L501) | 333.52 | 390.17 | `image [1,3,384,384]` | `image_embeds [144,2560]` |
@@ -279,6 +280,8 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 | [DINOv2 ViT-S/14](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/dinov2/dinov2_vits14.fp16.onnx) | [`dinov2_vits14`](ci_test_spacemit_ort_cases.10.json#L2367) | 21.63 | 12.25 | 图像 `[1,3,224,224]` | 全局向量 `[1,384]` 和 256 个图块向量。 |
 | [SigLIP2 图像编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/siglip2/siglip2_vision_encoder_fp16_proj.dynq.onnx) | [`siglip2/vision_encoder_proj`](ci_test_spacemit_ort_cases.11.json#L1791) | 92.88 | 35.42 | 图像 `[1,3,224,224]` | 图像特征 `[1,768]`。 |
 | [Chinese CLIP 图像编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/embed/cn_clip_vision.onnx) | [`cn_clip/image_encoder`](ci_test_spacemit_ort_cases.11.json#L3687) | 86.19 | 35.13 | 图像 `[1,3,224,224]` | 图像特征 `[1,512]`。 |
+
+MiniCPM-o-5.5 保留动态高宽，两个维度都须为 56 的倍数。K3 Default T4 和 T8 使用同一组 392 × 392 合成输入。参考输出由 x86 ONNX Runtime 1.31.1 CPU 生成，仅用于数值回归，不能衡量训练模型的任务精度。
 
 ## 语音
 

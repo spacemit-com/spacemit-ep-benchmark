@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "entry": "cases/ci_test_spacemit_ort_cases.json",
-  "cases_sha256": "4c6c9fc2127fed61f66802496c447f09dc78596b4956f53b00baf9d73e8313e2",
-  "model_count": 279,
+  "cases_sha256": "2f38ad6647b18824b39eb455020bbd0139515c39032b3df959fab799a171bff1",
+  "model_count": 280,
   "case_count": {
-    "accuracy": 714,
-    "performance": 1120
+    "accuracy": 716,
+    "performance": 1122
   },
   "backend_case_count": {
     "epc_mlir": {
@@ -17,8 +17,8 @@
       "performance": 88
     },
     "ort_default": {
-      "accuracy": 588,
-      "performance": 1008
+      "accuracy": 590,
+      "performance": 1010
     }
   },
   "files": [
@@ -69,8 +69,8 @@
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.8.json",
-      "sha256": "3f19ec28f7c69d616b3a74aae04d613dc64b4b0c462b8d7052e140f465abe17e",
-      "model_count": 8
+      "sha256": "20a58bb29a7e5521a075cb3578d89a171e1f8af38ecd84d4f717eee40ebe3b80",
+      "model_count": 9
     },
     {
       "path": "cases/ci_test_spacemit_ort_cases.9.json",
@@ -4015,6 +4015,18 @@
         "vision_encoder_fastvlm_512_fp16__performance__k1_t4": "382b3654aba9ddc58fced7ad0f3faff5eeef97b24527f489df4a7a0b1ed61ded",
         "vision_encoder_fastvlm_512_fp16__performance__k3_t4": "0c4d7c4bb396a10ce85cf8cc9935eafff06c4716b16b156a704d3774372b11ae",
         "vision_encoder_fastvlm_512_fp16__performance__k3_t8": "c49fefd7525a8ade47d2ad41c32f112483802fbbce4fe0155d87e9d33b0234a5"
+      }
+    },
+    "vision_encoder_minicpm_o_5.5_random_fp16": {
+      "source_file": "cases/ci_test_spacemit_ort_cases.8.json",
+      "model_path": "vision_encoder/minicpm_o_5.5/random/fp16/MiniCPM-o-5.5-vision-random-fp16.onnx",
+      "data_type": "fp16",
+      "config_sha256": "8ccabf7383c27b7aa9a8028571e813932f46f4cadef70a76c52c9130659d02d0",
+      "case_keys": {
+        "vision_encoder_minicpm_o_5.5_random_fp16__accuracy__k3_t4": "7519f8ef36d7fe44d280074c500193c1dfa1ce8cb4be6e7427ece5a051bd5fb0",
+        "vision_encoder_minicpm_o_5.5_random_fp16__accuracy__k3_t8": "cc0f1e831fadcc1402eef687578ab82a43ca828d61f1c1146894cb389199486a",
+        "vision_encoder_minicpm_o_5.5_random_fp16__performance__k3_t4": "e785c60e23efcf3d965a60182704003b7bb1cbf97bd94ba701e26da078d5579c",
+        "vision_encoder_minicpm_o_5.5_random_fp16__performance__k3_t8": "34b71bd1645e85e0b1525d1c39669b32e79e060f761963fc4244a591326b5308"
       }
     },
     "vision_encoder_mobileclip2_s3_image_encoder_fp16": {

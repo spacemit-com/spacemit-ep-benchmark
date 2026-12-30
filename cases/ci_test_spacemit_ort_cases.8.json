@@ -693,6 +693,109 @@
           "samples": 3
         }
       ]
+    },
+    "vision_encoder_minicpm_o_5.5_random_fp16": {
+      "model_path": "vision_encoder/minicpm_o_5.5/random/fp16/MiniCPM-o-5.5-vision-random-fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision-encoder",
+            "minicpm-o-5.5",
+            "random-weights"
+          ],
+          "data_path": "vision_encoder/minicpm_o_5.5/random/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision-encoder",
+            "minicpm-o-5.5",
+            "random-weights"
+          ],
+          "data_path": "vision_encoder/minicpm_o_5.5/random/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision-encoder",
+            "minicpm-o-5.5",
+            "random-weights"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              392,
+              392,
+              3
+            ],
+            "position": [
+              784,
+              1152
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "vision-encoder",
+            "minicpm-o-5.5",
+            "random-weights"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "pixel_values": [
+              1,
+              392,
+              392,
+              3
+            ],
+            "position": [
+              784,
+              1152
+            ]
+          }
+        }
+      ]
     }
   }
 }
