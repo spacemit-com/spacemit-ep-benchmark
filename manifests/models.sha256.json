@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "f8519fe47bee1066078d1f8d8c2a91b0d28af5c0d33b57dba339a1a3e4907950",
-  "model_count": 280,
+  "manifest_sha256": "d1b23cf3494fe822f93cb1dc2d66ddc1a713e98dfd89ab7732fef1142ff76c66",
+  "model_count": 281,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -3142,6 +3142,16 @@
       "golden_sha256": "21c79277f2ace9a2d4014b8516e80c89f6f053db3e2d11a8fc0ead1f66e2930e",
       "golden_datasets": 5,
       "golden_files": 15
+    },
+    "vision_encoder_minicpm_o_5.5_random_fp16": {
+      "model_path": "vision_encoder/minicpm_o_5.5/random/fp16/MiniCPM-o-5.5-vision-random-fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "4ab720a996056f3601838aed8fa0bd189651f7f115fbb0eff7c9b54d0d346545",
+      "onnx_bytes": 1094781913,
+      "data_path": "vision_encoder/minicpm_o_5.5/random/fp16",
+      "golden_sha256": "6ab243752f57442530c387806cbf5c4ef4e99f23c317fe20b22c36bbdb6a6f20",
+      "golden_datasets": 1,
+      "golden_files": 5
     },
     "vision_encoder_mobileclip2_s3_image_encoder_fp16": {
       "model_path": "vision_encoder/mobileclip2_s3/image_encoder/fp16/image_encoder.fp16.onnx",
