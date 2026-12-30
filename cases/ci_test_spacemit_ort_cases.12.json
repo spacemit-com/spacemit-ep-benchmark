@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "models": {
+    "nlp_yolo_world_clip_text_fp16": {
+      "model_path": "nlp/yolo_world/clip_text/fp16/clip_text.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "data_path": "nlp/yolo_world/clip_text/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "data_path": "nlp/yolo_world/clip_text/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              4,
+              77
+            ]
+          }
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "nlp",
+            "yolo_world"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3,
+          "input_shapes": {
+            "input_ids": [
+              4,
+              77
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

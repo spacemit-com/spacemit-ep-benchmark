@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "17d236d979b37f0a4d783e70c65e87934fd241924a68f760857e0f1153d88f63",
-  "model_count": 280,
+  "manifest_sha256": "d1b23cf3494fe822f93cb1dc2d66ddc1a713e98dfd89ab7732fef1142ff76c66",
+  "model_count": 281,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -2070,6 +2070,16 @@
       "onnx_bytes": 873118870,
       "data_path": "nlp/siglip2/text_encoder/dynq",
       "golden_sha256": "6a098290a2e5bbe1af3ba67b6805f213eef45004af1ce09b9a7374ed71f820c8",
+      "golden_datasets": 1,
+      "golden_files": 3
+    },
+    "nlp_yolo_world_clip_text_fp16": {
+      "model_path": "nlp/yolo_world/clip_text/fp16/clip_text.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "39d808fa24d30f5affb90c4ba1809f685734239915fe52206e10dd2ff96e6d86",
+      "onnx_bytes": 127064426,
+      "data_path": "nlp/yolo_world/clip_text/fp16",
+      "golden_sha256": "607ad7931043ec58ae14d1a0b17243ad700e10cc04eb5508cd4472faf44ee13d",
       "golden_datasets": 1,
       "golden_files": 3
     },
