@@ -6,7 +6,7 @@
 
 ## 图像分类
 
-分类模型（`classification/`）输入单张三通道图像，尺寸按高 × 宽标注。除表中另有说明，输出为 `[1,1000]`。
+分类模型（`classification/`）默认输入单张三通道图像，尺寸按高 × 宽标注。除表中另有说明，输出为 `[1,1000]`。
 
 ### 残差网络与多分支网络
 
@@ -22,6 +22,7 @@
 | [Inception-ResNet V2](https://github.com/tensorflow/models/blob/master/research/slim/nets/inception_resnet_v2.py) · [ONNX](https://nexus.bianbu.xyz/repository/ModelZoo/classification/inception_resnet_v2/inception_resnet_v2.onnx) | [`inception_resnet_v2`](ci_test_spacemit_ort_cases.1.json#L921) | 55.81 | 26.31 | 299 × 299 | 先拼接 Inception 分支，再将投影后的特征与残差相加。 |
 | [SqueezeNet 1.0](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_0.html) · [ONNX](https://nexus.bianbu.xyz/repository/ModelZoo/classification/squeezenet1.0/squeezenet1.0.onnx) | [`squeezenet1.0`](ci_test_spacemit_ort_cases.2.json#L1653) | 1.24 | 0.698 | 224 × 224 | Fire 模块先压缩通道再并行扩展。输出 `[1,1000,1,1]`，保留两个空间维度。 |
 | [SqueezeNet 1.1](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_1.html) · [ONNX](https://nexus.bianbu.xyz/repository/ModelZoo/classification/squeezenet1.1/squeezenet1.1.onnx) | [`squeezenet1.1`](ci_test_spacemit_ort_cases.3.json#L4) | 1.24 | 0.698 | 224 × 224 | 同样使用 Fire 模块，分类头将结果展平为 `[1,1000]`。 |
+| [ResNet-50 B4](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/resnet/resnet50.b4.q.onnx) | [`resnet50/batch4`](ci_test_spacemit_ort_cases.11.json#L1554) | 25.50 | 32.71 | 224 × 224 | 批量为 4，输出 `[4,1000]`。 |
 
 ### 轻量卷积网络
 
@@ -52,11 +53,13 @@
 
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
-| [AVTrack DeiT Depth 6](https://github.com/wuyou3474/AVTrack) | [`tracking/avtrack_deit_depth6`](ci_test_spacemit_ort_cases.2.json#L489) | 5.37 | 3.54 | 128 × 128 的目标模板和 256 × 256 的搜索图 | 在 16 × 16 网格上输出 1 通道得分图、2 通道尺寸图和 2 通道偏移图，用于定位目标。 |
-| [MixFormer V2](https://github.com/MCG-NJU/MixFormerV2) | [`tracking/mixformer_v2`](ci_test_spacemit_ort_cases.2.json#L683) | 16.23 | 9.64 | 两张 112 × 112 的模板图和一张 224 × 224 的搜索图 | 输出目标框 `pred_boxes [1,4]` 和得分 `pred_scores [1]`。 |
+| [AVTrack DeiT Depth 6](https://github.com/wuyou3474/AVTrack) | [`tracking/avtrack_deit_depth6`](ci_test_spacemit_ort_cases.2.json#L489) · [INT8](ci_test_spacemit_ort_cases.11.json#L154) | 5.37 | 3.54 | 128 × 128 的目标模板和 256 × 256 的搜索图 | 在 16 × 16 网格上输出 1 通道得分图、2 通道尺寸图和 2 通道偏移图，用于定位目标。 |
+| [MixFormer V2](https://github.com/MCG-NJU/MixFormerV2) | [`tracking/mixformer_v2`](ci_test_spacemit_ort_cases.2.json#L683) · [INT8](ci_test_spacemit_ort_cases.11.json#L1279) | 16.23 | 9.64 | 两张 112 × 112 的模板图和一张 224 × 224 的搜索图 | 输出目标框 `pred_boxes [1,4]` 和得分 `pred_scores [1]`。 |
 | [NanoTrack 模板分支](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/nanotrack/nanotrack_backbone1.onnx) | [`tracking/nanotrack/backbone1`](ci_test_spacemit_ort_cases.9.json#L620) | 0.53 | 0.137 | 模板图 `[1,3,127,127]` | 模板特征 `[1,96,8,8]`。 |
 | [NanoTrack 搜索分支](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/nanotrack/nanotrack_backbone2.q.onnx) | [`tracking/nanotrack/backbone2`](ci_test_spacemit_ort_cases.9.json#L693) | 0.53 | 0.548 | 搜索图 `[1,3,255,255]` | 搜索特征 `[1,96,16,16]`。 |
 | [NanoTrack 跟踪头](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/nanotrack/nanotrack_head.q.onnx) | [`tracking/nanotrack/head`](ci_test_spacemit_ort_cases.9.json#L768) | 0.096 | 0.048 | 模板和搜索特征 | 分类分数 `[1,2,16,16]` 和边框回归量 `[1,4,16,16]`。 |
+| [AVTrack DeiT Depth 3](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/AVTrack/avtrack_deit_depth3.q.onnx) | [`tracking/avtrack_deit_depth3`](ci_test_spacemit_ort_cases.11.json#L4) | 4.18 | 2.45 | 模板图 128 × 128 和搜索图 256 × 256 | 输出得分、尺寸和偏移三个 16 × 16 特征图。 |
+| [AVTrack DeiT Depth 4](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/AVTrack/avtrack_deit_depth4.q.onnx) | [`tracking/avtrack_deit_depth4`](ci_test_spacemit_ort_cases.11.json#L79) | 4.63 | 2.82 | 模板图 128 × 128 和搜索图 256 × 256 | 输出得分、尺寸和偏移三个 16 × 16 特征图。 |
 
 ## 特征匹配
 
@@ -73,6 +76,16 @@
 | [SuperPoint 512×512](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/superpoint/) | `matching/superpoint/512x512_top512`（[FP32](ci_test_spacemit_ort_cases.10.json#L1996) / [INT8](ci_test_spacemit_ort_cases.10.json#L2069)） | 1.30 | 44.46 | 灰度图 `[1,1,512,512]` | 得分图和 `[1,256,64,64]` 描述子。 |
 | [PLNet S0](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/plnet/) | `matching/plnet/s0`（[FP16](ci_test_spacemit_ort_cases.10.json#L2590) / [INT8](ci_test_spacemit_ort_cases.10.json#L2665)） | 7.85 | 95.93 | 灰度图 `[1,1,320,448]` | 关键点得分、描述子、线段和三组线特征。 |
 | [PLNet S1](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/plnet/plnet_s1_320x448.fp16.onnx) | [`matching/plnet/s1`](ci_test_spacemit_ort_cases.10.json#L2740) | 0.160 | 0.041 | 线特征 `[128,496]` | 每个候选线对输出一个分数，独立测试 128 对。 |
+| [ALIKED-N16ROT](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/aliked-n16rot_512x512_topk512.fp16.onnx) | [`matching/aliked-n16rot`](ci_test_spacemit_ort_cases.11.json#L229) | 0.941 | 4.99 | 图像 `[1,3,512,512]` | 512 个关键点、128 维描述子和得分。 |
+| [ALIKED-N16ROT without DFC](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/aliked-n16rot_512x512_topk512_without_dfc.fp16.onnx) | [`matching/aliked-n16rot/without_dfc`](ci_test_spacemit_ort_cases.11.json#L304) | 0.943 | 5.56 | 图像 `[1,3,512,512]` | 512 个关键点、128 维描述子和得分。 |
+| [ALIKED-NP](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/aliked-np_fp16.func.onnx) | [`matching/aliked-np/func`](ci_test_spacemit_ort_cases.11.json#L379) | 0.678 | 5.24 | 图像 `[1,3,512,512]` | 500 个关键点、128 维描述子、得分、离散度和得分图。 |
+| [ALIKED-T16 without DFC](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/aliked-t16_512x512_topk512_without_dfc.fp16.onnx) | [`matching/aliked-t16/without_dfc`](ci_test_spacemit_ort_cases.11.json#L454) | 0.458 | 1.81 | 图像 `[1,3,512,512]` | 512 个关键点、64 维描述子和得分。 |
+| [LightGlue for ALIKED D1](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/lightglue_for_aliked_512_depth1.fp16.onnx) | [`matching/lightglue/aliked_depth1`](ci_test_spacemit_ort_cases.11.json#L529) | 1.35 | 3.96 | 两组 512 个关键点和 128 维描述子 | 匹配分数 `[1,512,512]`。 |
+| [LightGlue for ALIKED D9](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/aliked/lightglue_for_aliked_512_depth9.fp16.onnx) | [`matching/lightglue/aliked_depth9`](ci_test_spacemit_ort_cases.11.json#L604) | 11.35 | 32.95 | 两组 512 个关键点和 128 维描述子 | 匹配分数 `[1,512,512]`。 |
+| [GIM LightGlue for SuperPoint D1](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/lightglue/gim_lightglue_for_superpoint_512_depth1.fp16.onnx) | [`matching/lightglue/gim_superpoint_depth1`](ci_test_spacemit_ort_cases.11.json#L979) | 1.32 | 3.89 | 两组 512 个关键点和 256 维描述子 | 匹配分数 `[1,512,512]`。 |
+| [GIM LightGlue for SuperPoint D9](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/lightglue/gim_lightglue_for_superpoint_512_depth9.fp16.onnx) | [`matching/lightglue/gim_superpoint_depth9`](ci_test_spacemit_ort_cases.11.json#L1054) | 11.32 | 32.88 | 两组 512 个关键点和 256 维描述子 | 匹配分数 `[1,512,512]`。 |
+| [LightGlue for SuperPoint D1](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/lightglue/lightglue_for_superpoint_512_depth1.fp16.onnx) | [`matching/lightglue/superpoint_depth1`](ci_test_spacemit_ort_cases.11.json#L1129) | 1.32 | 3.89 | 两组 512 个关键点和 256 维描述子 | 匹配分数 `[1,512,512]`。 |
+| [LightGlue for SuperPoint D9](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/lightglue/lightglue_for_superpoint_512_depth9.fp16.onnx) | [`matching/lightglue/superpoint_depth9`](ci_test_spacemit_ort_cases.11.json#L1204) | 11.32 | 32.88 | 两组 512 个关键点和 256 维描述子 | 匹配分数 `[1,512,512]`。 |
 
 ## 人脸识别
 
@@ -92,6 +105,8 @@
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
 | [Emotion LSTM](https://gitlab.dc.com:8443/ai/inference/spacemit-ep/-/merge_requests/195)（入库记录） | [`emotion_recognition/emotion_lstm`](ci_test_spacemit_ort_cases.7.json#L620) | 2.89 | 0.058 | 连续 10 步的特征 `[1,10,512]` | 两层 LSTM 汇总时序信息，输出 7 类情绪概率 `[1,7]`。 |
+| [Emotion ResNet-50 特征](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/emotion/emotion_resnet50_features.dynq.onnx) | [`emotion_recognition/emotion_resnet50_features`](ci_test_spacemit_ort_cases.11.json#L829) | 24.53 | 7.71 | 图像 `[1,3,224,224]` | 每帧 512 维特征。 |
+| [Emotion ResNet-50 分类](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/emotion/emotion_resnet50_final.q.onnx) | [`emotion_recognition/emotion_resnet50_final`](ci_test_spacemit_ort_cases.11.json#L904) | 24.53 | 7.71 | 图像 `[1,3,224,224]` | 单帧表情分类 `[1,7]`。 |
 
 ## 目标检测
 
@@ -134,6 +149,27 @@
 | [RF-DETR Medium](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/rfdetr/rfdetr-medium.fp16.onnx) | [`rfdetr_medium`](ci_test_spacemit_ort_cases.10.json#L979) | 30.10 | 78.23 | 图像 `[1,3,576,576]` | 300 个框及每框 91 个类别分数。 |
 | [YOLOPv2](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolopv2/yolopv2_288x512_sim.q.onnx) | [`yolopv2`](ci_test_spacemit_ort_cases.10.json#L2292) | 38.95 | 43.42 | 图像 `[1,3,288,512]` | 三路目标检测特征图、可行驶区域和车道线掩码。 |
 | [PointPillars](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/pointpillars/pointpillars.fp16.onnx) | [`pointpillars`](ci_test_spacemit_ort_cases.10.json#L2827) | 18.55 | 68.50 | 柱特征 `[4096,9,32]` 和索引 `[4096,1]` | 前 100 个分数与索引，以及回归量、方向和类别分数。 |
+| [DEIMv2-S](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/deimv2/deimv2s.fp16.onnx) | [`deimv2s`](ci_test_spacemit_ort_cases.11.json#L754) | 10.01 | 49.55 | 图像 `[1,3,640,640]` 和原始高宽 `[1,2]` | 300 个标签、框和得分。 |
+| [DEIMv2-M](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/deimv2/deimv2m.fp16.onnx) | [`deimv2m`](ci_test_spacemit_ort_cases.11.json#L679) | 18.43 | 84.10 | 图像 `[1,3,640,640]` 和原始高宽 `[1,2]` | 300 个标签、框和得分。 |
+| [OC-SORT YOLOX-S](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ocsort/ocsort_yoloxs_sim.fp32.onnx) | [`ocsort_yoloxs`](ci_test_spacemit_ort_cases.11.json#L1481) | 8.93 | 42.82 | 图像 `[1,3,608,1088]` | 行人检测候选 `[1,13566,6]`，不含跟踪关联。 |
+| [YOLO26s-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolo26_obb/yolo26s-obb.fp16.onnx) | [`yolo26s_obb`](ci_test_spacemit_ort_cases.11.json#L1957) | 9.76 | 21.77 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
+| [YOLO26m-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolo26_obb/yolo26m-obb.fp16.onnx) | [`yolo26m_obb`](ci_test_spacemit_ort_cases.11.json#L1882) | 21.21 | 71.83 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
+| [YOLOv8n-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8_obb/yolov8n-obb.fp16.onnx) | [`yolov8n_obb`](ci_test_spacemit_ort_cases.11.json#L3444) | 3.08 | 8.34 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
+| [YOLOv8s-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8_obb/yolov8s-obb.fp16.onnx) | [`yolov8s_obb`](ci_test_spacemit_ort_cases.11.json#L3519) | 11.42 | 29.44 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
+| [YOLOv8m-OBB](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8_obb/yolov8m-obb.fp16.onnx) | [`yolov8m_obb`](ci_test_spacemit_ort_cases.11.json#L3369) | 26.41 | 80.87 | 图像 `[1,3,640,640]` | 旋转框预测 `[1,20,8400]`。 |
+| [YOLOE26n VP Det](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yoloe_detect/yoloe26n_vp_det_sim.fp16.onnx) | [`yoloe26n_vp_det`](ci_test_spacemit_ort_cases.11.json#L2291) | 2.53 | 6.75 | 图像 `[1,3,640,640]` 和类别特征 `[1,80,512]` | 目标检测结果 `[1,84,8400]`。 |
+| [YOLOE26n VPE](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yoloe_detect/yoloe26n_vpe_sim.fp16.onnx) | [`yoloe26n_vpe`](ci_test_spacemit_ort_cases.11.json#L2366) | 2.95 | 9.11 | 图像 `[1,3,640,640]` 和提示掩码 `[1,1,80,80]` | 提示区域编码 `[1,1,512]`。 |
+| [YOLO11n B2](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov11/910byolo11n_b2.q.onnx) | [`yolo11n/batch2`](ci_test_spacemit_ort_cases.11.json#L2469) | 2.62 | 13.09 | 图像 `[2,3,640,640]` | 两张图的检测结果 `[2,84,8400]`。 |
+| [YOLO11s](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov11/yolo11s.q.onnx) | [`yolo11s`](ci_test_spacemit_ort_cases.11.json#L2619) | 9.44 | 21.59 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLO11m](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov11/yolo11m.q.onnx) | [`yolo11m`](ci_test_spacemit_ort_cases.11.json#L2544) | 20.09 | 68.10 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8n No-DFL](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/yolov8n_no_dfl.q.onnx) | [`yolov8n_no_dfl`](ci_test_spacemit_ort_cases.11.json#L3069) | 3.15 | 8.74 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8n No-DFL 352×640](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/yolov8n_352x640_no_dfl.q.onnx) | [`yolov8n_352x640_no_dfl`](ci_test_spacemit_ort_cases.11.json#L2994) | 3.15 | 4.81 | 图像 `[1,3,352,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8s No-DFL](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/yolov8s_no_dfl.q.onnx) | [`yolov8s_no_dfl`](ci_test_spacemit_ort_cases.11.json#L3144) | 11.16 | 28.60 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8m No-DFL](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/yolov8m_no_dfl.q.onnx) | [`yolov8m_no_dfl`](ci_test_spacemit_ort_cases.11.json#L2919) | 25.89 | 78.94 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8 Fire](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/yolov8_fire.q.onnx) | [`yolov8_fire`](ci_test_spacemit_ort_cases.11.json#L2844) | 11.13 | 28.43 | 图像 `[1,3,640,640]` | 三个尺度的框分布、类别得分和汇总得分，共 9 个输出。 |
+| [YOLOv8x](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov8/) | `yolov8x`（[FP16](ci_test_spacemit_ort_cases.11.json#L3219) / [INT8](ci_test_spacemit_ort_cases.11.json#L3294)） | 68.20 | 580.06 | 图像 `[1,3,960,960]` | 检测候选 `[1,84,18900]`。 |
+| [YOLOv5n Face](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov5-face/yolov5n-face_cut.q.onnx) | [`yolov5n_face_cut`](ci_test_spacemit_ort_cases.11.json#L2694) | 1.72 | 5.53 | 图像 `[1,3,640,640]` | 三个尺度的人脸检测头，每个候选含 16 个值。 |
+| [YOLOv5 Gesture](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolov5/yolov5_gesture.q.onnx) | [`yolov5_gesture`](ci_test_spacemit_ort_cases.11.json#L2769) | 2.36 | 7.09 | 图像 `[1,3,640,640]` | 手势检测结果 `[1,25200,24]` 和三路检测头。 |
 
 ## 姿态与动作
 
@@ -146,6 +182,7 @@ YOLOv8 Pose 输入 `[1,3,640,640]`，输出 `[1,56,8400]`，每个候选含 4 �
 | [YOLOv8m Pose](https://docs.ultralytics.com/models/yolov8/) | [`pose/yolov8m`](ci_test_spacemit_ort_cases.6.json#L1067) | 26.45 | 81.02 | 首层卷积输出 48 通道，图中有 93 个卷积节点。 |
 | [ST-GCN](https://github.com/yysijie/st-gcn) | [`action/stgcn`](ci_test_spacemit_ort_cases.7.json#L1440) | 6.14 | 1.93 | 输入 30 帧关节特征 `pts [1,3,30,14]` 和运动特征 `mot [1,2,30,14]`，输出 7 个动作分数 `[1,7]`。 |
 | [RTMPose-S](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/rtmpose/rtmpose_s.fp16.onnx) | [`pose/rtmpose_s`](ci_test_spacemit_ort_cases.9.json#L229) | 5.47 | 1.35 | 输入 `[1,3,256,192]`，输出 17 个关键点的坐标分布 `simcc_x [1,17,384]` 和 `simcc_y [1,17,512]`。 |
+| [RTMPose-M](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/rtmpose/rtmpose_m.fp16.onnx) | [`pose/rtmpose_m`](ci_test_spacemit_ort_cases.11.json#L1629) | 13.58 | 3.84 | 输入图像 `[1,3,256,192]`，输出 17 个关键点的水平、垂直坐标分布。 |
 
 ## 图像分割
 
@@ -188,7 +225,7 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
 | [MobileSAM Tiny 编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/mobilesam1/mobilesam_encoder_tiny_sim.fp16.onnx) | [`segmentation/mobilesam/encoder_tiny`](ci_test_spacemit_ort_cases.9.json#L154) | 6.95 | 14.19 | 图像 `[1,3,448,448]` | 图像嵌入 `[1,256,28,28]`。 |
-| [MobileSAM 解码器](https://github.com/ChaoningZhang/MobileSAM) | [`segmentation/mobilesam/decoder_points2`](ci_test_spacemit_ort_cases.7.json#L377) | 4.06 | 0.735 | 图像嵌入 `[1,256,28,28]`、两点提示坐标与标签及掩码输入 | 候选掩码 `[1,4,112,112]` 与质量分数 `[1,4]`。 |
+| [MobileSAM 解码器](https://github.com/ChaoningZhang/MobileSAM) | [`segmentation/mobilesam/decoder_points2`](ci_test_spacemit_ort_cases.7.json#L377) · [DYNQ](ci_test_spacemit_ort_cases.11.json#L1354) | 4.06 | 0.735 | 图像嵌入 `[1,256,28,28]`、两点提示坐标与标签及掩码输入 | 候选掩码 `[1,4,112,112]` 与质量分数 `[1,4]`。 |
 
 ## 深度估计
 
@@ -240,6 +277,8 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 | [CosPlace ResNet50](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/cosplace/cosplace_resnet50_512.q.onnx) | [`cosplace_resnet50_512`](ci_test_spacemit_ort_cases.10.json#L1623) | 24.53 | 42.71 | 图像 `[1,3,512,512]` | 位置描述子 `[1,512]`。 |
 | [MobileCLIP2 S3 图像编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/mobileclip2_s3/image_encoder.fp16.onnx) | [`mobileclip2_s3/image_encoder`](ci_test_spacemit_ort_cases.10.json#L2144) | 125.04 | 29.62 | 图像 `[1,3,256,256]` | 图像嵌入 `[1,768]`。 |
 | [DINOv2 ViT-S/14](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/dinov2/dinov2_vits14.fp16.onnx) | [`dinov2_vits14`](ci_test_spacemit_ort_cases.10.json#L2367) | 21.63 | 12.25 | 图像 `[1,3,224,224]` | 全局向量 `[1,384]` 和 256 个图块向量。 |
+| [SigLIP2 图像编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/siglip2/siglip2_vision_encoder_fp16_proj.dynq.onnx) | [`siglip2/vision_encoder_proj`](ci_test_spacemit_ort_cases.11.json#L1791) | 92.88 | 35.42 | 图像 `[1,3,224,224]` | 图像特征 `[1,768]`。 |
+| [Chinese CLIP 图像编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/embed/cn_clip_vision.onnx) | [`cn_clip/image_encoder`](ci_test_spacemit_ort_cases.11.json#L3687) | 86.19 | 35.13 | 图像 `[1,3,224,224]` | 图像特征 `[1,512]`。 |
 
 ## 语音
 
@@ -263,6 +302,10 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 | [MeloTTS](https://github.com/myshell-ai/MeloTTS)（已有 dynq 导出） | [`melotts`](ci_test_spacemit_ort_cases.7.json#L3812) | 42.16 | 50.82 | 固定 16 个符号、声调、语种、说话人、两路零值 BERT 特征及控制参数 | 波形 `audio [1,1,37376]`。 |
 | [Kokoro v1.0 英文](https://archive.spacemit.com/spacemit-ai/model_zoo/tts/kokoro/kokoro-v1.0-en.tar.gz) | [`kokoro/v1_0_en`](ci_test_spacemit_ort_cases.10.json#L3181) | 81.28 | — | 符号 `[1,9]`、音色 `[1,256]`、语速 `[1]` | 可变长度波形。 |
 | [Kokoro v1.1 中文](https://archive.spacemit.com/spacemit-ai/model_zoo/tts/kokoro/kokoro-v1.1-zh.tar.gz) | [`kokoro/v1_1_zh`](ci_test_spacemit_ort_cases.10.json#L3282) | 141.85 | — | 符号 `[1,9]`、音色 `[1,256]`、语速 `[1]` | 可变长度波形和符号时长。 |
+| [Vocos 16 kHz DYNQ](https://archive.spacemit.com/spacemit-ai/model_zoo/tts/vocoder/vocos-16khz-univ.q.onnx) | [`vocos/16khz`](ci_test_spacemit_ort_cases.11.json#L3776) | 13.46 | 5.37 | 梅尔频谱 `[1,80,200]` | 输出幅度谱和两个相位分量，形状均为 `[1,513,200]`。 |
+| [Vocos 22 kHz DYNQ](https://archive.spacemit.com/spacemit-ai/model_zoo/tts/vocoder/vocos-22khz-univ.q.onnx) | [`vocos/22khz`](ci_test_spacemit_ort_cases.11.json#L3865) | 13.46 | 5.37 | 梅尔频谱 `[1,80,200]` | 输出幅度谱和两个相位分量，形状均为 `[1,513,200]`。 |
+| [Silero VAD](https://archive.spacemit.com/spacemit-ai/model_zoo/vad/silero/silero_vad.onnx) | [`silero_vad`](ci_test_spacemit_ort_cases.11.json#L3954) | 0.545 | 0.00136 | 16 kHz 音频 `[1,576]`、状态 `[2,1,128]` 和标量采样率 | 语音概率和下一帧状态。当前用例走 ORT CPU 回退。 |
+| [3D-Speaker CAM++](https://archive.spacemit.com/spacemit-ai/model_zoo/vp/campplus/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx) | [`campplus`](ci_test_spacemit_ort_cases.11.json#L4049) | 6.91 | 2.25 | 声学特征 `[1,200,80]` | 说话人向量 `[1,192]`。 |
 
 Kokoro 的波形长度随预测时长变化，暂未统计完整计算量。中文版含随机算子，重复推理时波形可能略有变化。两个用例每轮预热后计时 1 次，共 3 轮。
 
@@ -272,9 +315,16 @@ Kokoro 的波形长度随预测时长变化，暂未统计完整计算量。中�
 |---|---|---:|---:|---|---|
 | [Laya](https://huggingface.co/jhu-clsp/mmBERT-base)（基于 mmBERT-base） | [`laya`](ci_test_spacemit_ort_cases.7.json#L2846) | 321.91 | 22.71 | `input_ids` / `attention_mask [Q,S]`、`marker_pos` / `marker_mask [Q,O]`、`qtype [Q]` | 选项分数 `logits [Q,O]` 与动作分数 `act_logits [Q,2]`（性能默认 `Q=2, S=45`）。 |
 | [MobileCLIP2 S3 文本编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/mobileclip2_s3/text_encoder.onnx) | [`mobileclip2_s3/text_encoder`](ci_test_spacemit_ort_cases.10.json#L2219) | 123.65 | 13.30 | 词元 ID `[1,77]` | 文本嵌入 `[1,768]`。 |
+| [SigLIP2 文本编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/siglip2/siglip2_text_encoder.dynq.onnx) | [`siglip2/text_encoder`](ci_test_spacemit_ort_cases.11.json#L1704) | 282.33 | 11.02 | 词元 `[1,64]` | 文本特征 `[1,768]`。 |
+| [YOLO-World CLIP Text](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yolo_world/clip_text.onnx) | [`yolo_world/clip_text`](ci_test_spacemit_ort_cases.11.json#L2032) | 63.43 | 23.84 | 词元 `[4,77]` | 文本特征 `[4,512]`。类别固定时可预先计算并复用。 |
+| [YOLOE MobileCLIP](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yoloe/mobileclip.q.onnx) | [`yoloe/mobileclip`](ci_test_spacemit_ort_cases.11.json#L2117) | 63.43 | 5.96 | 词元 `[1,77]` | 文本特征 `[1,512]`。 |
+| [YOLOE26n Text](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/yoloe_detect/yoloe26n_text_sim.fp16.onnx) | [`yoloe26n/text`](ci_test_spacemit_ort_cases.11.json#L2204) | 65.01 | 5.96 | 词元 `[1,77]` | 文本特征 `[1,512]`。 |
+| [Chinese CLIP 文本编码器](https://archive.spacemit.com/spacemit-ai/model_zoo/embed/cn_clip_text.onnx) | [`cn_clip/text_encoder`](ci_test_spacemit_ort_cases.11.json#L3594) | 102.07 | 8.93 | 词元和注意力掩码 `[1,52]` | 文本特征 `[1,512]`。 |
 
 ## 统计口径
 
 - [分片 10](ci_test_spacemit_ort_cases.10.json) 的 43 个模型使用 K3 Default 4 线程输出作为回归参考（EP 43d0c4cc）。4 线程和 8 线程共用同一份输入及参考输出。通过回归检查只说明选定样本与基线一致，任务精度须另行评估。
+- [分片 11](ci_test_spacemit_ort_cases.11.json) 的 52 个模型采用 K3 Default T4 输出作为 T4 和 T8 的共同回归参考（EP 43d0c4cc）。同一规格有 FP16、INT8 或动态量化版时，本批的 FP32 版只保留在 Model Zoo。
+- LightGlue for ALIKED D9 和 LightGlue for SuperPoint D9 使用同一图像的特征构造小幅扰动样本。平移图像配对时，这两张图在 CPU 和 K3 均出现过非有限分数。
 - **参数量**（单位为百万）按推理图中权重、偏置、归一化参数及嵌入等常数张量的唯一元素数估算，排除量化参数与运行时缓冲区。
 - **计算量**（GFLOPs）按单次前向中卷积、转置卷积、Gemm、矩阵乘法、Einsum 与 LSTM 门控的乘加数（1 MAC = 2 FLOPs）估算，不含逐元素、归一化与数据搬运开销。动态模型按性能用例的输入尺寸统计。
