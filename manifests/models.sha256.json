@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "manifest_sha256": "d1b23cf3494fe822f93cb1dc2d66ddc1a713e98dfd89ab7732fef1142ff76c66",
-  "model_count": 281,
+  "manifest_sha256": "47157f4558a0ac238e348ebdfd826149e7db59e6fa464c02c3aef9f91ebb8051",
+  "model_count": 283,
   "models": {
     "action_stgcn_dynq": {
       "model_path": "action/stgcn/dynq/stgcn.dynq.onnx",
@@ -2183,6 +2183,16 @@
       "golden_datasets": 1,
       "golden_files": 3
     },
+    "ocr_ppocrv6_small_rec_fp16": {
+      "model_path": "ocr/ppocrv6_small/rec/fp16/PP-OCRv6_small_rec_48x320.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "e8396a6ce1f20aa035d209e938115526196146c0d89edb2aef3919d70494b17a",
+      "onnx_bytes": 10567480,
+      "data_path": "ocr/ppocrv6_small/rec/fp16",
+      "golden_sha256": "3b0ef871f33d973b1861d678ba33e1d93d3c285619a1872728df16e42b18753e",
+      "golden_datasets": 1,
+      "golden_files": 3
+    },
     "ocr_ppocrv6_tiny_det_fp16": {
       "model_path": "ocr/ppocrv6_tiny/det/fp16/PP-OCRv6_tiny_det_640x640.fp16.onnx",
       "data_type": "fp16",
@@ -2210,6 +2220,16 @@
       "onnx_bytes": 1222157,
       "data_path": "ocr/ppocrv6_tiny/rec/dynq",
       "golden_sha256": "f9d06dc1973623cc35ae6cd4375ecfbb45c2db5adb9ad1c0c0d172ab81079442",
+      "golden_datasets": 1,
+      "golden_files": 3
+    },
+    "ocr_ppocrv6_tiny_rec_fp16": {
+      "model_path": "ocr/ppocrv6_tiny/rec/fp16/PP-OCRv6_tiny_rec_48x320.fp16.onnx",
+      "data_type": "fp16",
+      "onnx_sha256": "f8e8eedb19e87a122e003474902d46099882953e1439a8e6f811e0dc47e35d1b",
+      "onnx_bytes": 2224974,
+      "data_path": "ocr/ppocrv6_tiny/rec/fp16",
+      "golden_sha256": "f0990980916d5d7a3edc47a142f2303bd9d5ea812ab193072a9d2b02d7714335",
       "golden_datasets": 1,
       "golden_files": 3
     },
