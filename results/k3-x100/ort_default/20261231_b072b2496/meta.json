@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "ep_commit": "b072b2496aba243128fd7603d07a1978fb4db941",
+  "ep_branch_or_tag": "2.1.0-a5",
+  "ep_commit_date": "2026-12-31T15:11:41+08:00",
+  "run_date": "2026-12-31T10:33:34Z",
+  "target": "k3-x100",
+  "os": "linux",
+  "backend": "ort_default",
+  "board": {
+    "host": "k3-dev-007",
+    "model": "SpacemiT K3 Pico ITX",
+    "os_distro": "Bianbu 4.0.1 (Resolute Raccoon)",
+    "kernel": "6.18.3-generic",
+    "gp_clock_mhz": 2200,
+    "ai_clock_mhz": 1800
+  },
+  "deps": {
+    "onnxruntime": "1.31.1+spacemit.a0",
+    "spine_runtime": "0.7.6",
+    "spine_kernel": "00a592aedc74"
+  },
+  "cases_sha256": "b381b0d8efec6862fcfd42fe8c976b214c6e399cf0a83105f0fbd1a30263a84a",
+  "models_manifest_sha256": "47157f4558a0ac238e348ebdfd826149e7db59e6fa464c02c3aef9f91ebb8051",
+  "summary": {
+    "planned": 16,
+    "passed": 16,
+    "warned": 0,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "accuracy_summary": {
+    "planned": 16,
+    "passed": 16,
+    "warned": 0,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0,
+    "executed": 16,
+    "discovered": 722,
+    "filtered_out": 706,
+    "status": "PASS"
+  },
+  "artifact_ref": "https://github.com/spacemit-com/spacemit-ep/releases/tag/2.1.0-a5",
+  "artifacts": {
+    "riscv64_release_sha256": "f828d810a1b22f16e765ade8142b7e389505b90158e91d25021b317c91b32256",
+    "spine_runtime_sha256": "deb7757884089a4e263799f57acdcc87b3f1cbf95c7ad9e75d0422cae9beefea"
+  }
+}
