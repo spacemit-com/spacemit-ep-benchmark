@@ -87,6 +87,156 @@
           }
         }
       ]
+    },
+    "ocr_ppocrv6_tiny_rec_fp16": {
+      "model_path": "ocr/ppocrv6_tiny/rec/fp16/PP-OCRv6_tiny_rec_48x320.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "data_path": "ocr/ppocrv6_tiny/rec/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "data_path": "ocr/ppocrv6_tiny/rec/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
+    },
+    "ocr_ppocrv6_small_rec_fp16": {
+      "model_path": "ocr/ppocrv6_small/rec/fp16/PP-OCRv6_small_rec_48x320.fp16.onnx",
+      "data_type": "fp16",
+      "skip": false,
+      "accuracy": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "data_path": "ocr/ppocrv6_small/rec/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "data_path": "ocr/ppocrv6_small/rec/fp16",
+          "rtol": 0.001,
+          "atol": 0.001,
+          "repeat": 2,
+          "cosine": 0.999
+        }
+      ],
+      "performance": [
+        {
+          "id": "k3_t4",
+          "target": "k3",
+          "threads": 4,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        },
+        {
+          "id": "k3_t8",
+          "target": "k3",
+          "threads": 8,
+          "concurrency": 1,
+          "executors": 1,
+          "timeout_seconds": 300,
+          "tags": [
+            "ocr",
+            "ppocrv6"
+          ],
+          "use_dataset_inputs": true,
+          "mode": "times",
+          "iterations": 10,
+          "samples": 3
+        }
+      ]
     }
   }
 }

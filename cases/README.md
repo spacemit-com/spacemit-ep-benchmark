@@ -252,14 +252,18 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 
 ## 文字识别
 
+PP-OCRv6 Tiny 和 Small 的 FP16 识别模型由 XSlim 2.2.0 从 PaddlePaddle 官方 ONNX 转换，固定批量为 1，输入和输出均为 FP32。两者分别复用对应 DynQ 用例的文本行输入，参考输出由 x86 ONNX Runtime 1.31.1 CPU 关闭图优化后运行各自的 FP16 模型生成。
+
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
 | [PP-OCRv6 Tiny 检测](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_tiny_det_640x640.fp16.onnx) | [`ocr/ppocrv6_tiny/det`](ci_test_spacemit_ort_cases.9.json#L4) | 0.43 | 2.65 | 图像 `[1,3,640,640]` | 文字概率图 `[1,1,640,640]`。 |
-| [PP-OCRv6 Tiny 识别](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_tiny_rec_48x320.dynq.onnx) | [`ocr/ppocrv6_tiny/rec`](ci_test_spacemit_ort_cases.9.json#L79) | 1.10 | 0.369 | 文本行图像 `[1,3,48,320]` | 字符概率 `[1,40,6906]`。 |
+| [PP-OCRv6 Tiny 识别 DynQ](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_tiny_rec_48x320.dynq.onnx) | [`ocr/ppocrv6_tiny/rec/dynq`](ci_test_spacemit_ort_cases.9.json#L79) | 1.10 | 0.369 | 文本行图像 `[1,3,48,320]` | 字符概率 `[1,40,6906]`。 |
+| [PP-OCRv6 Tiny 识别 FP16](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx/tree/2612ab37152ae0a677521bae4e1e3d4fb4cf7c30) | [`ocr/ppocrv6_tiny/rec/fp16`](ci_test_spacemit_ort_cases.12.json#L91) | 1.10 | 0.369 | 文本行图像 `[1,3,48,320]` | 字符概率 `[1,40,6906]`。 |
 | [PP-OCRv5 Mobile 检测](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv5_mobile_det.onnx) | [`ocr/ppocrv5_mobile/det`](ci_test_spacemit_ort_cases.10.json#L1129) | 1.17 | 4.60 | 图像 `[1,3,640,640]` | 文字概率图 `[1,1,640,640]`。 |
 | [PP-OCRv5 Mobile 识别](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv5_mobile_rec.onnx) | [`ocr/ppocrv5_mobile/rec`](ci_test_spacemit_ort_cases.10.json#L1218) | 4.11 | 1.52 | 图像 `[1,3,48,320]` | 字符概率 `[1,40,18385]`。 |
 | [PP-OCRv6 Small 检测](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_small_det_640x640.fp16.onnx) | [`ocr/ppocrv6_small/det`](ci_test_spacemit_ort_cases.10.json#L1307) | 2.45 | 8.67 | 图像 `[1,3,640,640]` | 文字概率图 `[1,1,640,640]`。 |
-| [PP-OCRv6 Small 识别](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_small_rec_48x320.dynq.onnx) | [`ocr/ppocrv6_small/rec`](ci_test_spacemit_ort_cases.10.json#L1382) | 5.27 | 2.18 | 图像 `[1,3,48,320]` | 字符概率 `[1,40,18710]`。 |
+| [PP-OCRv6 Small 识别 DynQ](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_small_rec_48x320.dynq.onnx) | [`ocr/ppocrv6_small/rec/dynq`](ci_test_spacemit_ort_cases.10.json#L1382) | 5.27 | 2.18 | 图像 `[1,3,48,320]` | 字符概率 `[1,40,18710]`。 |
+| [PP-OCRv6 Small 识别 FP16](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/tree/b8f84f0b80c529de40b4fbb3544b84fa7233a513) | [`ocr/ppocrv6_small/rec/fp16`](ci_test_spacemit_ort_cases.12.json#L166) | 5.27 | 2.18 | 文本行图像 `[1,3,48,320]` | 字符概率 `[1,40,18710]`。 |
 | [PP-OCRv6 Tiny 识别 B4](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_tiny_rec_b4_48x320.dynq.onnx) | [`ocr/ppocrv6_tiny/rec_b4`](ci_test_spacemit_ort_cases.10.json#L1457) | 1.10 | 1.48 | 图像 `[4,3,48,320]` | 字符概率 `[4,40,6906]`。 |
 | [PP-OCRv6 Medium 检测](https://archive.spacemit.com/spacemit-ai/model_zoo/ocr/PP-OCRv6_medium_dynamic.tar.gz) | [`ocr/ppocrv6_medium/det`](ci_test_spacemit_ort_cases.10.json#L2999) | 15.49 | 67.31 | 图像 `[1,3,640,640]` | 文字概率图 `[1,1,640,640]`。 |
 | [PP-OCRv6 Medium 识别](https://archive.spacemit.com/spacemit-ai/model_zoo/ocr/PP-OCRv6_medium_dynamic.tar.gz) | [`ocr/ppocrv6_medium/rec`](ci_test_spacemit_ort_cases.10.json#L3090) | 19.11 | 11.37 | 图像 `[1,3,48,320]` | 字符概率 `[1,40,18710]`。 |
