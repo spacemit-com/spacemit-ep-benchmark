@@ -252,8 +252,6 @@ YOLOv8 Seg 输入 `[1,3,640,640]`，输出 13 个张量。
 
 ## 文字识别
 
-PP-OCRv6 Tiny 和 Small 的 FP16 识别模型由 XSlim 2.2.0 从 PaddlePaddle 官方 ONNX 转换，固定批量为 1，输入和输出均为 FP32。两者分别复用对应 DynQ 用例的文本行输入，参考输出由 x86 ONNX Runtime 1.31.1 CPU 关闭图优化后运行各自的 FP16 模型生成。
-
 | 模型与来源 | 目录与用例 | 参数量 (M) | GFLOPs | 输入 | 输出与用途 |
 |---|---|---:|---:|---|---|
 | [PP-OCRv6 Tiny 检测](https://archive.spacemit.com/spacemit-ai/model_zoo/vision/ppocr/PP-OCRv6_tiny_det_640x640.fp16.onnx) | [`ocr/ppocrv6_tiny/det`](ci_test_spacemit_ort_cases.9.json#L4) | 0.43 | 2.65 | 图像 `[1,3,640,640]` | 文字概率图 `[1,1,640,640]`。 |
